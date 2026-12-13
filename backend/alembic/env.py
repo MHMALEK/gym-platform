@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 from app.core.config import settings
+from app.core.database import postgres_engine_kwargs
 from app.models import Base
 
 config = context.config
@@ -71,10 +72,12 @@ def do_run_migrations(connection: Connection) -> None:
 async def run_async_migrations() -> None:
     configuration = config.get_section(config.config_ini_section) or {}
     configuration["sqlalchemy.url"] = settings.database_url
+    kwargs = postgres_engine_kwargs(settings.database_url)
     connectable = async_engine_from_config(
         configuration,
         prefix="sqlalchemy.",
         poolclass=pool.NullPool,
+        connect_args=kwargs.get("connect_args", {}),
     )
 
     async with connectable.connect() as connection:
