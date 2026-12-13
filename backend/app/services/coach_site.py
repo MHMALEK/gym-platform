@@ -9,7 +9,9 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.media_util import asset_public_url
 from app.models.coach import Coach
+from app.models.media_asset import MediaAsset
 from app.schemas.coach_site import CoachSiteContent, CoachSiteServiceBlock
 
 _SLUG_FROM_NAME = re.compile(r"[^a-z0-9]+")
@@ -90,3 +92,12 @@ def serialize_site_content(content: CoachSiteContent) -> str:
 
 def merge_site_update(coach: Coach, content: CoachSiteContent) -> None:
     coach.site_content = serialize_site_content(content)
+
+
+async def coach_logo_url(db: AsyncSession, coach: Coach) -> str | None:
+    if not coach.logo_media_asset_id:
+        return None
+    asset = (
+        await db.execute(select(MediaAsset).where(MediaAsset.id == coach.logo_media_asset_id))
+    ).scalar_one_or_none()
+    return asset_public_url(asset.storage_provider, asset.storage_path) if asset else None

@@ -37,6 +37,11 @@ export type CoachSiteCoachRead = {
   site_published: boolean;
   content: CoachSiteContent;
   preview_path: string | null;
+  name: string;
+  tagline: string | null;
+  primary_color: string | null;
+  logo_url: string | null;
+  invite_code: string;
 };
 
 export type CoachPublicSiteRead = {
