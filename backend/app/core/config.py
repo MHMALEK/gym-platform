@@ -22,7 +22,16 @@ class Settings(BaseSettings):
     @field_validator("database_url", mode="after")
     @classmethod
     def resolve_sqlite_path(cls, v: str) -> str:
-        """Anchor relative SQLite file paths to the backend root so the DB is stable regardless of process cwd."""
+        """Normalize the URL as pasted from a provider dashboard, and anchor relative SQLite paths.
+
+        Supabase shows ``postgresql://…``; the app needs the asyncpg driver, so the scheme is
+        rewritten. Surrounding whitespace and quotes (common when pasting) are stripped.
+        """
+        v = v.strip().strip("\"'").strip()
+        for plain in ("postgresql://", "postgres://"):
+            if v.startswith(plain):
+                v = "postgresql+asyncpg://" + v[len(plain):]
+                break
         if not v.startswith("sqlite"):
             return v
         if "///" not in v:
