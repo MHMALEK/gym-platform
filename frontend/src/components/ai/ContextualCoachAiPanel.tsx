@@ -31,7 +31,7 @@ import { useTranslation } from "react-i18next";
 import { Link as RouterLink, useLocation } from "react-router-dom";
 
 import { useCoachAi } from "../../contexts/CoachAiContext";
-import { sendCoachChat, type CoachChatTurn } from "../../lib/coachAiChat";
+import { sendCoachChat } from "../../lib/coachAiChat";
 import { areaSupportsPlanBuild, resolveAiArea } from "../../lib/contextualAiConfig";
 import {
   AI_ACCENT,

@@ -5,11 +5,9 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { alpha, useTheme } from "@mui/material/styles";
 import {
-  Apple,
   Bot,
   ClipboardList,
   Dumbbell,
-  FileText,
   MessageCircle,
   Receipt,
   Sparkles,

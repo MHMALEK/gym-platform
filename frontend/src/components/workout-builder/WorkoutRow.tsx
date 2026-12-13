@@ -26,8 +26,6 @@ import {
   setCountInGroup,
 } from "../../lib/workoutLineModel";
 import { WorkoutFlex as Flex } from "../WorkoutFlex";
-import { blockAccent } from "./helpers";
-import { rowActionsRailStyle } from "./styles";
 import type { DragHandleBag, RowPresentation, WorkoutLine } from "./types";
 
 export type WorkoutRowProps = {
@@ -95,8 +93,6 @@ export function WorkoutRow({
       (setRunSegment === "runMiddle" || setRunSegment === "runLast")) ||
     isLegacyExtra;
   const isHeadRow = presentation === "exercise_head";
-  /** Set rows + legacy lines after the first one are visually "under" the head. */
-  const isUnderHead = isSetUnder || isLegacyExtra;
 
   const displayReps = isSetUnder ? effectiveNumeric(items, index, "reps") : row.reps;
   const displayDur = isSetUnder ? effectiveNumeric(items, index, "duration_sec") : row.duration_sec;
@@ -146,15 +142,6 @@ export function WorkoutRow({
     borderRadius: 0,
     marginBottom: 0,
     boxShadow: "none",
-  };
-
-  const labelTiny: CSSProperties = {
-    fontSize: 11,
-    fontWeight: 600,
-    letterSpacing: "0.02em",
-    display: "block",
-    marginBottom: 4,
-    color: "var(--app-text-muted)",
   };
 
   const showLinkInRail =

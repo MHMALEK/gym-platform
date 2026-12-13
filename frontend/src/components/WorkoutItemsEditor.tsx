@@ -48,7 +48,6 @@ import { loadExercisesGrouped } from "./workout-builder/api";
 import {
   BLOCK_OPTIONS,
   MERGE_INTO_PREFIX,
-  mergeIntoDroppableId,
 } from "./workout-builder/constants";
 import { workoutCollisionDetection } from "./workout-builder/dnd";
 import { ExercisePickerModal } from "./workout-builder/ExercisePickerModal";
