@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, Query, Response
 from sqlalchemy import func, select
 
 from app.api.clients import _enrich_client_workout_items
-from app.api.deps import CurrentClient, DbSession
+from app.api.deps import ActiveClient, CurrentClient, DbSession, client_access
 from app.models.client_coaching_plan import ClientCoachingPlan
 from app.models.coach import Coach
 from app.models.invoice import Invoice
@@ -90,7 +90,8 @@ def _client_invoice_read(inv: Invoice) -> ClientPortalInvoiceRead:
 async def read_client_me(client: CurrentClient, db: DbSession):
     coach_result = await db.execute(select(Coach).where(Coach.id == client.coach_id))
     coach = coach_result.scalar_one()
-    coaching_plan = await _coaching_plan_read(db, client.id)
+    access = client_access(client, coach)
+    coaching_plan = await _coaching_plan_read(db, client.id) if access == "active" else None
     return ClientMeRead(
         id=client.id,
         name=client.name,
@@ -100,13 +101,14 @@ async def read_client_me(client: CurrentClient, db: DbSession):
         coach_tagline=coach.tagline,
         status=client.status,
         account_status=client.account_status,
+        access=access,
         coaching_plan=coaching_plan,
     )
 
 
 @router.get("/invoices", response_model=dict)
 async def list_client_invoices(
-    client: CurrentClient,
+    client: ActiveClient,
     db: DbSession,
     limit: int = Query(50, ge=1, le=200),
     offset: int = Query(0, ge=0),
@@ -133,7 +135,7 @@ async def list_client_invoices(
 
 
 @router.get("/invoices/{invoice_id}", response_model=ClientPortalInvoiceRead)
-async def get_client_invoice(invoice_id: int, client: CurrentClient, db: DbSession):
+async def get_client_invoice(invoice_id: int, client: ActiveClient, db: DbSession):
     result = await db.execute(
         select(Invoice).where(Invoice.id == invoice_id, Invoice.client_id == client.id)
     )
@@ -144,7 +146,7 @@ async def get_client_invoice(invoice_id: int, client: CurrentClient, db: DbSessi
 
 
 @router.get("/invoices/{invoice_id}/pdf")
-async def download_client_invoice_pdf(invoice_id: int, client: CurrentClient, db: DbSession):
+async def download_client_invoice_pdf(invoice_id: int, client: ActiveClient, db: DbSession):
     result = await db.execute(
         select(Invoice).where(Invoice.id == invoice_id, Invoice.client_id == client.id)
     )
@@ -163,26 +165,26 @@ async def download_client_invoice_pdf(invoice_id: int, client: CurrentClient, db
 
 
 @router.get("/reminders", response_model=ClientReminderListResponse)
-async def list_client_reminders(client: CurrentClient, db: DbSession):
+async def list_client_reminders(client: ActiveClient, db: DbSession):
     items = await build_client_reminders(db, client)
     return ClientReminderListResponse(items=items)
 
 
 @router.get("/promotions", response_model=ClientPromotionListResponse)
-async def list_client_promotions(client: CurrentClient, db: DbSession):
+async def list_client_promotions(client: ActiveClient, db: DbSession):
     items = await build_client_promotions(db, client)
     return ClientPromotionListResponse(items=items)
 
 
 @router.get("/training/log-template", response_model=list[WorkoutEntryLog])
-async def training_log_template(client: CurrentClient, db: DbSession):
+async def training_log_template(client: ActiveClient, db: DbSession):
     plan = await _coaching_plan_read(db, client.id)
     return entries_from_plan_items(plan.workout_items)
 
 
 @router.get("/training/sessions", response_model=ClientWorkoutSessionListResponse)
 async def list_training_sessions(
-    client: CurrentClient,
+    client: ActiveClient,
     db: DbSession,
     limit: int = Query(30, ge=1, le=100),
     offset: int = Query(0, ge=0),
@@ -192,7 +194,7 @@ async def list_training_sessions(
 
 
 @router.get("/training/sessions/{session_id}", response_model=ClientWorkoutSessionRead)
-async def get_training_session(session_id: int, client: CurrentClient, db: DbSession):
+async def get_training_session(session_id: int, client: ActiveClient, db: DbSession):
     row = await read_client_session(db, client.id, session_id)
     if not row:
         raise HTTPException(status_code=404, detail="Session not found")
@@ -201,7 +203,7 @@ async def get_training_session(session_id: int, client: CurrentClient, db: DbSes
 
 @router.post("/training/sessions", response_model=ClientWorkoutSessionRead, status_code=201)
 async def create_training_session(
-    client: CurrentClient,
+    client: ActiveClient,
     db: DbSession,
     body: ClientWorkoutSessionCreate,
 ):
@@ -211,7 +213,7 @@ async def create_training_session(
 @router.patch("/training/sessions/{session_id}", response_model=ClientWorkoutSessionRead)
 async def patch_training_session(
     session_id: int,
-    client: CurrentClient,
+    client: ActiveClient,
     db: DbSession,
     body: ClientWorkoutSessionUpdate,
 ):
@@ -225,7 +227,7 @@ async def patch_training_session(
 
 @router.get("/messages", response_model=ChatMessageListResponse)
 async def list_client_messages(
-    client: CurrentClient,
+    client: ActiveClient,
     db: DbSession,
     limit: int = Query(100, ge=1, le=200),
 ):
@@ -238,7 +240,7 @@ async def list_client_messages(
 
 @router.post("/messages", response_model=ChatMessagePostResponse, status_code=201)
 async def post_client_message(
-    client: CurrentClient,
+    client: ActiveClient,
     db: DbSession,
     body: ChatMessageCreate,
 ):

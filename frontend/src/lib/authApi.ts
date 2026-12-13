@@ -20,6 +20,9 @@ export type ClientMe = {
   coach_tagline: string | null;
   status: string;
   account_status: string;
+  /** "active", or why the portal is locked. ClientShell shows a paused screen unless active. */
+  access: "active" | "client_inactive" | "coach_inactive";
+  /** Present whenever access is "active" (pages only mount then). */
   coaching_plan: {
     workout_plan: string | null;
     workout_rich_html: string | null;

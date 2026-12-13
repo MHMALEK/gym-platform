@@ -382,6 +382,11 @@ const translation = {
     clientPortal: "Client portal",
   },
   clientPortal: {
+    paused: {
+      title: "Access paused",
+      clientInactive: "{{coach}} has paused your access to the app. Message or call your coach to reactivate it.",
+      coachInactive: "{{coach}}'s account is not active right now, so the app is unavailable. Contact your coach.",
+    },
     title: "My coaching",
     welcome: "Hi, {{name}}",
     yourCoach: "Your coach",

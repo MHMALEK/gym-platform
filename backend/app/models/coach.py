@@ -20,6 +20,8 @@ class Coach(Base, TimestampMixin):
     public_slug: Mapped[str | None] = mapped_column(String(64), unique=True, index=True, nullable=True)
     site_content: Mapped[str | None] = mapped_column(Text, nullable=True)
     site_published: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False, server_default="false")
+    # active | suspended (set by the platform owner; suspends the coach and all their clients)
+    account_status: Mapped[str] = mapped_column(String(32), default="active", nullable=False, server_default="active")
 
     clients = relationship("Client", back_populates="coach", cascade="all, delete-orphan")
     chat_threads = relationship("ChatThread", back_populates="coach", cascade="all, delete-orphan")
