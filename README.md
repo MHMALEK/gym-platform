@@ -120,6 +120,26 @@ Without a key, AI endpoints return **503** — safe to skip in demos.
 
 Online/card payments are **not implemented** (`NoOpPaymentProvider`). Invoices support manual status updates and **PDF download**.
 
+## Tests
+
+Backend tests run against a fresh SQLite database migrated to head with Alembic, with dev auth bypass **off**. Identity tokens are faked as `test:<uid>:<email>`, so tests can create any number of coaches and clients.
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+Frontend checks:
+
+```bash
+cd frontend
+npm run lint
+npm run build
+```
+
+CI (`.github/workflows/ci.yml`) runs both on every pull request and on pushes to `main`.
+
 ## Environment variables
 
 | Component | File | Key settings |
