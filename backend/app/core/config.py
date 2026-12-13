@@ -51,6 +51,8 @@ class Settings(BaseSettings):
     # Server-side only. Enables Supabase Storage for media (signed direct uploads).
     supabase_service_role_key: str = ""
     supabase_storage_bucket: str = "media"
+    # Public demo only: migrate + seed a SQLite database on startup (see services/demo_bootstrap.py).
+    demo_auto_seed: bool = False
 
     # Comma-separated emails allowed to create a coach account. Empty = anyone.
     # Client signup (via a coach invite) is not affected.
