@@ -60,6 +60,12 @@ class CoachSiteCoachRead(BaseModel):
     site_published: bool = False
     content: CoachSiteContent
     preview_path: str | None = None
+    # Branding shown on the page, so the editor can preview exactly what visitors see.
+    name: str = ""
+    tagline: str | None = None
+    primary_color: str | None = None
+    logo_url: str | None = None
+    invite_code: str = ""
 
 
 class CoachPublicSiteRead(BaseModel):

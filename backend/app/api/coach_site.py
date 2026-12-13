@@ -3,25 +3,38 @@ from fastapi import APIRouter, HTTPException, status
 from app.api.deps import CurrentCoach, DbSession
 from app.schemas.coach_site import CoachSiteCoachRead, CoachSiteContent, CoachSiteUpdate
 from app.services.coach_site import (
+    coach_logo_url,
     ensure_unique_slug,
     merge_site_update,
     parse_site_content,
     slugify_name,
 )
+from app.services.invite_codes import ensure_coach_invite_code
 
 router = APIRouter(prefix="/me/site", tags=["me"])
 
 
-@router.get("", response_model=CoachSiteCoachRead)
-async def read_my_site(coach: CurrentCoach, db: DbSession):
-    content = parse_site_content(coach.site_content, coach=coach)
-    preview = f"/c/{coach.public_slug}" if coach.public_slug else None
+async def _site_read(db: DbSession, coach) -> CoachSiteCoachRead:
+    if not coach.invite_code:
+        await ensure_coach_invite_code(db, coach)
+        await db.commit()
+        await db.refresh(coach)
     return CoachSiteCoachRead(
         public_slug=coach.public_slug,
         site_published=bool(coach.site_published),
-        content=content,
-        preview_path=preview,
+        content=parse_site_content(coach.site_content, coach=coach),
+        preview_path=f"/c/{coach.public_slug}" if coach.public_slug else None,
+        name=coach.name,
+        tagline=coach.tagline,
+        primary_color=coach.primary_color,
+        logo_url=await coach_logo_url(db, coach),
+        invite_code=coach.invite_code or "",
     )
+
+
+@router.get("", response_model=CoachSiteCoachRead)
+async def read_my_site(coach: CurrentCoach, db: DbSession):
+    return await _site_read(db, coach)
 
 
 @router.patch("", response_model=CoachSiteCoachRead)
@@ -49,11 +62,4 @@ async def update_my_site(coach: CurrentCoach, db: DbSession, body: CoachSiteUpda
         merge_site_update(coach, content)
     await db.commit()
     await db.refresh(coach)
-    content = parse_site_content(coach.site_content, coach=coach)
-    preview = f"/c/{coach.public_slug}" if coach.public_slug else None
-    return CoachSiteCoachRead(
-        public_slug=coach.public_slug,
-        site_published=bool(coach.site_published),
-        content=content,
-        preview_path=preview,
-    )
+    return await _site_read(db, coach)
