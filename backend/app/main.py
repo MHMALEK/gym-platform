@@ -36,9 +36,14 @@ if _config_errors:
     raise RuntimeError("Refusing to start with unsafe production settings: " + "; ".join(_config_errors))
 
 
+# Local disk uploads are a dev convenience; production stores media in Supabase Storage.
+_serve_local_uploads = not settings.is_production
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    settings.media_upload_dir.mkdir(parents=True, exist_ok=True)
+    if _serve_local_uploads:
+        settings.media_upload_dir.mkdir(parents=True, exist_ok=True)
     yield
 
 
@@ -75,12 +80,13 @@ app.include_router(invoices.router, prefix=v1)
 app.include_router(billing.router, prefix=v1)
 app.include_router(plan_templates.router, prefix=v1)
 
-settings.media_upload_dir.mkdir(parents=True, exist_ok=True)
-app.mount(
-    "/uploads",
-    StaticFiles(directory=str(settings.media_upload_dir.resolve())),
-    name="uploads",
-)
+if _serve_local_uploads:
+    settings.media_upload_dir.mkdir(parents=True, exist_ok=True)
+    app.mount(
+        "/uploads",
+        StaticFiles(directory=str(settings.media_upload_dir.resolve())),
+        name="uploads",
+    )
 
 
 @app.get("/health")

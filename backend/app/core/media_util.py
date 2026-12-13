@@ -65,6 +65,18 @@ def build_public_url(rel_or_url_path: str) -> str:
     return path_part
 
 
+def supabase_public_url(path: str) -> str:
+    base = settings.supabase_url.rstrip("/")
+    return f"{base}/storage/v1/object/public/{settings.supabase_storage_bucket}/{path}"
+
+
+def asset_public_url(storage_provider: str, storage_path: str) -> str:
+    """Browser URL for a media asset, whichever store it lives in."""
+    if storage_provider == "supabase":
+        return supabase_public_url(storage_path)
+    return build_public_url(storage_path)
+
+
 def delete_local_file_if_exists(rel_path: str) -> None:
     if rel_path.startswith(("http://", "https://")):
         return

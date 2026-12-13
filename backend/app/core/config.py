@@ -48,6 +48,9 @@ class Settings(BaseSettings):
     supabase_url: str = ""
     supabase_jwt_secret: str = ""
     supabase_jwt_audience: str = "authenticated"
+    # Server-side only. Enables Supabase Storage for media (signed direct uploads).
+    supabase_service_role_key: str = ""
+    supabase_storage_bucket: str = "media"
 
     # Comma-separated emails allowed to create a coach account. Empty = anyone.
     # Client signup (via a coach invite) is not affected.
@@ -113,6 +116,10 @@ class Settings(BaseSettings):
     def coach_signup_allowed_emails(self) -> set[str]:
         return {e.strip().lower() for e in self.coach_signup_allowlist.split(",") if e.strip()}
 
+    @property
+    def supabase_storage_enabled(self) -> bool:
+        return bool(self.supabase_url and self.supabase_service_role_key)
+
     def production_config_errors(self) -> list[str]:
         """Settings that must never reach production. Empty list = OK."""
         if not self.is_production:
@@ -126,6 +133,8 @@ class Settings(BaseSettings):
             errors.append("SUPABASE_URL is required in production")
         if self.database_url.startswith("sqlite"):
             errors.append("DATABASE_URL must point to Postgres in production")
+        if not self.supabase_service_role_key:
+            errors.append("SUPABASE_SERVICE_ROLE_KEY is required in production (media storage)")
         return errors
 
 
