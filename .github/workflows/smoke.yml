@@ -1,18 +1,19 @@
 name: Production smoke test
 
-# Vercel reports each deployment to GitHub. When a production deployment of
-# this repo succeeds, check the live site; a failure here marks the commit red
-# and notifies the repo owner.
+# Vercel reports each deployment as a commit status. When the production
+# project's deployment of a main commit succeeds, check the live site; a
+# failure here marks the run red and notifies the repo owner.
 on:
-  deployment_status:
+  status:
   workflow_dispatch:
 
 jobs:
   smoke:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event.deployment_status.state == 'success' &&
-       github.event.deployment.environment == 'Production')
+      (github.event.state == 'success' &&
+       github.event.context == 'Vercel – gym-platform' &&
+       contains(github.event.branches.*.name, 'main'))
     runs-on: ubuntu-latest
     env:
       BASE: https://gym-platform-mhmaleks-projects.vercel.app
