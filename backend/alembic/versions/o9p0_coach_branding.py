@@ -21,20 +21,22 @@ def upgrade() -> None:
     op.add_column("coaches", sa.Column("tagline", sa.String(length=500), nullable=True))
     op.add_column("coaches", sa.Column("primary_color", sa.String(length=16), nullable=True))
     op.add_column("coaches", sa.Column("logo_media_asset_id", sa.Integer(), nullable=True))
-    op.create_foreign_key(
-        "fk_coaches_logo_media_asset_id",
-        "coaches",
-        "media_assets",
-        ["logo_media_asset_id"],
-        ["id"],
-        ondelete="SET NULL",
-    )
-    op.create_index("ix_coaches_logo_media_asset_id", "coaches", ["logo_media_asset_id"])
+    # SQLite: batch mode is required to add a foreign key.
+    with op.batch_alter_table("coaches") as batch:
+        batch.create_foreign_key(
+            "fk_coaches_logo_media_asset_id",
+            "media_assets",
+            ["logo_media_asset_id"],
+            ["id"],
+            ondelete="SET NULL",
+        )
+        batch.create_index("ix_coaches_logo_media_asset_id", ["logo_media_asset_id"])
 
 
 def downgrade() -> None:
-    op.drop_index("ix_coaches_logo_media_asset_id", table_name="coaches")
-    op.drop_constraint("fk_coaches_logo_media_asset_id", "coaches", type_="foreignkey")
-    op.drop_column("coaches", "logo_media_asset_id")
-    op.drop_column("coaches", "primary_color")
-    op.drop_column("coaches", "tagline")
+    with op.batch_alter_table("coaches") as batch:
+        batch.drop_index("ix_coaches_logo_media_asset_id")
+        batch.drop_constraint("fk_coaches_logo_media_asset_id", type_="foreignkey")
+        batch.drop_column("logo_media_asset_id")
+        batch.drop_column("primary_color")
+        batch.drop_column("tagline")
