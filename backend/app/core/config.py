@@ -137,6 +137,8 @@ class Settings(BaseSettings):
             errors.append("DATABASE_URL must point to Postgres in production")
         if not self.supabase_service_role_key:
             errors.append("SUPABASE_SERVICE_ROLE_KEY is required in production (media storage)")
+        if not self.coach_signup_allowed_emails:
+            errors.append("COACH_SIGNUP_ALLOWLIST is required in production (otherwise anyone can sign up as a coach)")
         return errors
 
 
