@@ -1,6 +1,5 @@
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
-import Chip from "@mui/material/Chip";
 import Collapse from "@mui/material/Collapse";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
@@ -38,7 +37,6 @@ type WorkoutBlock = {
 };
 
 const ACCENT = "var(--app-accent)";
-const ACCENT_SOFT = "color-mix(in srgb, var(--app-accent) 14%, transparent)";
 const ACCENT_FAINT = "color-mix(in srgb, var(--app-accent) 7%, transparent)";
 const ACCENT_BORDER = "color-mix(in srgb, var(--app-accent) 32%, var(--app-border))";
 

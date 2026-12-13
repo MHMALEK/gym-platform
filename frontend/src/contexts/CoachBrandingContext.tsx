@@ -14,7 +14,6 @@ import {
 } from "react";
 
 import { apiPrefix, authHeaders } from "../lib/api";
-import { useThemeMode } from "../theme/ThemeModeContext";
 
 export type CoachBrandingState = {
   name: string;

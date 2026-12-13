@@ -9,7 +9,6 @@ import { Link as RouterLink } from "react-router-dom";
 
 import { CoachingPlanPreview } from "../../../components/CoachingPlanPreview";
 import { useClientMe } from "../../../contexts/ClientMeContext";
-import { dietMealsFromApi } from "../../../lib/nutritionTotals";
 import { workoutLinesFromApiItems } from "../../../lib/workoutLineModel";
 
 export function ClientWorkoutPlanPage() {

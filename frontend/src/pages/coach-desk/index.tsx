@@ -1,7 +1,6 @@
 import AddIcon from "@mui/icons-material/AddRounded";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForwardRounded";
 import BookIcon from "@mui/icons-material/Book";
 import FitnessCenterIcon from "@mui/icons-material/FitnessCenter";
 import FormatListBulletedIcon from "@mui/icons-material/FormatListBulleted";
