@@ -28,7 +28,7 @@ class ClientBootstrapResponse(ORMBase):
     coach_id: int
     name: str
     email: str | None
-    firebase_uid: str
+    auth_uid: str
     created: bool
     coach_name: str
 

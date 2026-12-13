@@ -8,7 +8,7 @@ class Coach(Base, TimestampMixin):
     __tablename__ = "coaches"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
-    firebase_uid: Mapped[str] = mapped_column(String(128), unique=True, index=True, nullable=False)
+    auth_uid: Mapped[str] = mapped_column(String(128), unique=True, index=True, nullable=False)
     email: Mapped[str] = mapped_column(String(255), nullable=False)
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     tagline: Mapped[str | None] = mapped_column(String(500), nullable=True)

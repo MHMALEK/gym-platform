@@ -5,9 +5,7 @@ from sqlalchemy import delete, select
 
 from app.api.deps import CurrentCoach, DbSession
 from app.services.invite_codes import ensure_coach_invite_code
-from app.core.config import settings
 from app.core.media_util import build_public_url
-from app.core.security import init_firebase
 from app.models.coach import Coach
 from app.models.coach_api_key import CoachApiKey
 from app.models.coach_device_token import CoachDeviceToken
@@ -34,7 +32,7 @@ def _reject_api_key_auth_for_key_management(request: Request) -> None:
     if (request.headers.get("x-api-key") or "").strip():
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Manage API keys using Firebase login (Authorization: Bearer <ID token>), not X-API-Key.",
+            detail="Manage API keys while logged in (Authorization: Bearer <access token>), not X-API-Key.",
         )
 
 
@@ -185,33 +183,7 @@ async def remove_device_token(
 
 @router.post("/notifications/test", response_model=Message)
 async def send_test_notification(coach: CurrentCoach, db: DbSession):
-    if settings.dev_bypass_auth:
-        return Message(message="FCM test skipped (dev_bypass_auth)")
-    init_firebase()
-    try:
-        from firebase_admin import messaging
-    except Exception:
-        return Message(message="Firebase messaging not available")
-
-    result = await db.execute(
-        select(CoachDeviceToken).where(CoachDeviceToken.coach_id == coach.id)
-    )
-    tokens = [r.token for r in result.scalars().all()]
-    if not tokens:
+    result = await db.execute(select(CoachDeviceToken).where(CoachDeviceToken.coach_id == coach.id))
+    if not result.scalars().first():
         raise HTTPException(status_code=400, detail="No device tokens registered")
-    sent = 0
-    for t in tokens:
-        try:
-            messaging.send(
-                messaging.Message(
-                    token=t,
-                    notification=messaging.Notification(
-                        title="Gym Coach",
-                        body="Test notification",
-                    ),
-                )
-            )
-            sent += 1
-        except Exception as e:
-            logger.warning("FCM send failed for token …: %s", e)
-    return Message(message=f"sent to {sent} device(s)")
+    raise HTTPException(status_code=501, detail="Push notifications are not configured yet")

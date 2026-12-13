@@ -90,6 +90,11 @@ export function ClientLoginPage() {
               <LoadingButton type="submit" variant="contained" fullWidth sx={{ mt: 2 }} loading={isLoading}>
                 {t("login.signIn")}
               </LoadingButton>
+              <Typography variant="body2" sx={{ mt: 2, textAlign: "center" }}>
+                <Link component={RouterLink} to="/client/forgot-password">
+                  {t("login.forgotPassword")}
+                </Link>
+              </Typography>
             </Box>
           )}
           <Typography variant="body2" sx={{ mt: 2, textAlign: "center" }}>

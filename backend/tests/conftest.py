@@ -67,8 +67,8 @@ def fake_verify_token(id_token: str) -> dict:
 
 @pytest.fixture(autouse=True)
 def _fake_identity_provider(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(deps_module, "verify_firebase_token", fake_verify_token)
-    monkeypatch.setattr(utils_module, "verify_firebase_token", fake_verify_token)
+    monkeypatch.setattr(deps_module, "verify_access_token", fake_verify_token)
+    monkeypatch.setattr(utils_module, "verify_access_token", fake_verify_token)
 
 
 @pytest.fixture

@@ -65,6 +65,7 @@ import { DirectoryTrainingPlansPage } from "./pages/library/directory-training-p
 import { NutritionTemplateCreate } from "./pages/nutrition-templates/create";
 import { NutritionTemplateEdit } from "./pages/nutrition-templates/edit";
 import { NutritionTemplateList } from "./pages/nutrition-templates/list";
+import { ForgotPasswordPage, ResetPasswordPage } from "./pages/auth/PasswordPages";
 import { LoginPage } from "./pages/login";
 import { RegisterPage } from "./pages/register";
 import { ClientShell } from "./components/client/ClientShell";
@@ -157,6 +158,8 @@ function ClientApp() {
             </Authenticated>
           }
         />
+        <Route path="forgot-password" element={<ForgotPasswordPage audience="client" />} />
+        <Route path="reset-password" element={<ResetPasswordPage audience="client" />} />
         <Route
           element={
             <Authenticated key="client-app-gate" fallback={<Navigate to="/client/login" replace />}>
@@ -317,6 +320,8 @@ function CoachApp() {
             </Authenticated>
           }
         />
+        <Route path="/forgot-password" element={<ForgotPasswordPage audience="coach" />} />
+        <Route path="/reset-password" element={<ResetPasswordPage audience="coach" />} />
         <Route
           element={
             <Authenticated key="app-gate" fallback={<Navigate to="/login" replace />}>

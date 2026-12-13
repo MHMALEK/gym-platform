@@ -3,6 +3,9 @@ import { createRoot } from "react-dom/client";
 import "./i18n";
 import "./index.css";
 import App from "./App.tsx";
+import { keepAccessTokenInSync } from "./lib/supabase";
+
+keepAccessTokenInSync();
 
 if (import.meta.env.DEV) {
   // eslint-disable-next-line no-console -- intentional dev-only hint for stale-browser issues

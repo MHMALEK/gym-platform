@@ -1,72 +1,134 @@
 import type { AuthProvider } from "@refinedev/core";
-import { createUserWithEmailAndPassword, getAuth, signInWithEmailAndPassword, signOut } from "firebase/auth";
 
 import { apiBootstrap, apiWhoami, clearUserRole, getUserRole, setUserRole } from "./lib/authApi";
-import { apiPrefix, authHeaders } from "./lib/api";
-import { getFirebaseApp } from "./lib/firebase";
+import { apiErrorDetail, apiPrefix, authHeaders } from "./lib/api";
+import {
+  ACCESS_TOKEN_KEY,
+  authErrorMessage,
+  currentSession,
+  devAuth,
+  refreshAccessToken,
+  requireSupabase,
+  storeSession,
+} from "./lib/supabase";
 
-const devAuth = import.meta.env.VITE_DEV_AUTH === "true";
+const fail = (name: string, error: unknown) => ({
+  success: false as const,
+  error: { name, message: apiErrorDetail(error) ?? authErrorMessage(error) },
+});
+
+/** Create or load the coach profile; sign out again if the API refuses (e.g. invite-only signup). */
+async function bootstrapCoach() {
+  try {
+    await apiBootstrap();
+    setUserRole("coach");
+    return { success: true as const, redirectTo: "/desk" };
+  } catch (e) {
+    if (!devAuth) await requireSupabase().auth.signOut();
+    storeSession(null);
+    clearUserRole();
+    return fail("Sign-in refused", e);
+  }
+}
 
 export const authProvider: AuthProvider = {
   login: async ({ email, password }) => {
     if (devAuth) {
-      localStorage.setItem("access_token", "dev");
-      setUserRole("coach");
-      await apiBootstrap();
-      return { success: true, redirectTo: "/desk" };
+      localStorage.setItem(ACCESS_TOKEN_KEY, "dev");
+      return bootstrapCoach();
     }
-    const app = getFirebaseApp();
-    if (!app) {
-      return { success: false, error: { name: "Config", message: "Firebase env not set" } };
+    try {
+      const { data, error } = await requireSupabase().auth.signInWithPassword({
+        email: String(email),
+        password: String(password),
+      });
+      if (error) return fail("Sign-in failed", error);
+      storeSession(data.session);
+      return bootstrapCoach();
+    } catch (e) {
+      return fail("Sign-in failed", e);
     }
-    const auth = getAuth(app);
-    const cred = await signInWithEmailAndPassword(auth, email, password);
-    const token = await cred.user.getIdToken();
-    localStorage.setItem("access_token", token);
-    setUserRole("coach");
-    await apiBootstrap();
-    return { success: true, redirectTo: "/desk" };
   },
   register: async ({ email, password, name }) => {
     if (devAuth) {
-      localStorage.setItem("access_token", "dev");
-      setUserRole("coach");
-      await apiBootstrap();
-      return { success: true, redirectTo: "/desk" };
+      localStorage.setItem(ACCESS_TOKEN_KEY, "dev");
+      return bootstrapCoach();
     }
-    const app = getFirebaseApp();
-    if (!app) {
-      return { success: false, error: { name: "Config", message: "Firebase env not set" } };
+    try {
+      const fullName = typeof name === "string" ? name.trim() : "";
+      const { data, error } = await requireSupabase().auth.signUp({
+        email: String(email),
+        password: String(password),
+        options: {
+          emailRedirectTo: `${window.location.origin}/login`,
+          data: fullName ? { full_name: fullName } : {},
+        },
+      });
+      if (error) return fail("Sign-up failed", error);
+      if (!data.session) {
+        return {
+          success: true,
+          redirectTo: "/login",
+          successNotification: {
+            message: "Check your email",
+            description: "Confirm your email address, then sign in.",
+          },
+        };
+      }
+      storeSession(data.session);
+      return bootstrapCoach();
+    } catch (e) {
+      return fail("Sign-up failed", e);
     }
-    const auth = getAuth(app);
-    const cred = await createUserWithEmailAndPassword(auth, String(email), String(password));
-    if (name && typeof name === "string" && name.trim()) {
-      // Display name is optional; bootstrap uses email if name unset.
+  },
+  forgotPassword: async ({ email }) => {
+    try {
+      const { error } = await requireSupabase().auth.resetPasswordForEmail(String(email), {
+        redirectTo: `${window.location.origin}/reset-password`,
+      });
+      if (error) return fail("Could not send reset email", error);
+      return {
+        success: true,
+        successNotification: {
+          message: "Check your email",
+          description: "If an account exists for that address, a reset link is on its way.",
+        },
+      };
+    } catch (e) {
+      return fail("Could not send reset email", e);
     }
-    const token = await cred.user.getIdToken();
-    localStorage.setItem("access_token", token);
-    setUserRole("coach");
-    await apiBootstrap();
-    return { success: true, redirectTo: "/desk" };
+  },
+  updatePassword: async ({ password }) => {
+    try {
+      const { error } = await requireSupabase().auth.updateUser({ password: String(password) });
+      if (error) return fail("Could not update password", error);
+      await currentSession();
+      return {
+        success: true,
+        redirectTo: "/desk",
+        successNotification: { message: "Password updated" },
+      };
+    } catch (e) {
+      return fail("Could not update password", e);
+    }
   },
   logout: async () => {
     if (!devAuth) {
-      const app = getFirebaseApp();
-      if (app) {
-        try {
-          await signOut(getAuth(app));
-        } catch {
-          /* ignore */
-        }
+      try {
+        await requireSupabase().auth.signOut();
+      } catch {
+        /* already signed out */
       }
     }
-    localStorage.removeItem("access_token");
+    storeSession(null);
     clearUserRole();
     return { success: true, redirectTo: "/login" };
   },
   check: async () => {
-    const t = localStorage.getItem("access_token");
-    if (!t) {
+    if (!devAuth && !(await currentSession())) {
+      return { authenticated: false, redirectTo: "/login", logout: true };
+    }
+    if (!localStorage.getItem(ACCESS_TOKEN_KEY)) {
       return { authenticated: false, redirectTo: "/login", logout: true };
     }
     const role = getUserRole();
@@ -100,5 +162,10 @@ export const authProvider: AuthProvider = {
       avatar: u.logo_url ?? undefined,
     };
   },
-  onError: async () => ({ error: undefined }),
+  onError: async (error) => {
+    const status = (error as { statusCode?: number } | undefined)?.statusCode;
+    if (status !== 401) return {};
+    if (await refreshAccessToken()) return {};
+    return { logout: true, redirectTo: "/login" };
+  },
 };

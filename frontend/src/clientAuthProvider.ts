@@ -1,89 +1,151 @@
 import type { AuthProvider } from "@refinedev/core";
-import { createUserWithEmailAndPassword, getAuth, signInWithEmailAndPassword, signOut } from "firebase/auth";
 
+import { apiClientBootstrap, clearUserRole, DEV_CLIENT_TOKEN, setUserRole } from "./lib/authApi";
+import { apiErrorDetail, apiPrefix, authHeaders } from "./lib/api";
 import {
-  apiClientBootstrap,
-  clearUserRole,
-  DEV_CLIENT_TOKEN,
-  setUserRole,
-} from "./lib/authApi";
-import { apiPrefix, authHeaders } from "./lib/api";
-import { getFirebaseApp } from "./lib/firebase";
+  ACCESS_TOKEN_KEY,
+  authErrorMessage,
+  currentSession,
+  devAuth,
+  refreshAccessToken,
+  requireSupabase,
+  storeSession,
+} from "./lib/supabase";
 
-const devAuth = import.meta.env.VITE_DEV_AUTH === "true";
+const fail = (name: string, error: unknown) => ({
+  success: false as const,
+  error: { name, message: apiErrorDetail(error) ?? authErrorMessage(error) },
+});
+
+/**
+ * Link the signed-in user to their coach. The invite code is only needed the
+ * first time; it is kept in the user's metadata at sign-up so it survives the
+ * email-confirmation round trip.
+ */
+async function bootstrapClient(body: { invite_code?: string; name?: string }) {
+  try {
+    await apiClientBootstrap(body);
+    setUserRole("client");
+    return { success: true as const, redirectTo: "/client" };
+  } catch (e) {
+    if (!devAuth) await requireSupabase().auth.signOut();
+    storeSession(null);
+    clearUserRole();
+    return fail("Sign-in refused", e);
+  }
+}
+
+function metadataString(meta: Record<string, unknown> | undefined, key: string): string | undefined {
+  const v = meta?.[key];
+  return typeof v === "string" && v.trim() ? v.trim() : undefined;
+}
 
 export const clientAuthProvider: AuthProvider = {
   login: async ({ email, password, invite_code: inviteCode }) => {
     if (devAuth) {
-      localStorage.setItem("access_token", DEV_CLIENT_TOKEN);
-      setUserRole("client");
-      await apiClientBootstrap({
-        invite_code: typeof inviteCode === "string" ? inviteCode : undefined,
+      localStorage.setItem(ACCESS_TOKEN_KEY, DEV_CLIENT_TOKEN);
+      return bootstrapClient({ invite_code: typeof inviteCode === "string" ? inviteCode : undefined });
+    }
+    try {
+      const { data, error } = await requireSupabase().auth.signInWithPassword({
+        email: String(email),
+        password: String(password),
       });
-      return { success: true, redirectTo: "/client" };
+      if (error) return fail("Sign-in failed", error);
+      storeSession(data.session);
+      const meta = data.user?.user_metadata;
+      return bootstrapClient({
+        invite_code: metadataString(meta, "invite_code"),
+        name: metadataString(meta, "full_name"),
+      });
+    } catch (e) {
+      return fail("Sign-in failed", e);
     }
-    const app = getFirebaseApp();
-    if (!app) {
-      return { success: false, error: { name: "Config", message: "Firebase env not set" } };
-    }
-    const auth = getAuth(app);
-    const cred = await signInWithEmailAndPassword(auth, email, password);
-    const token = await cred.user.getIdToken();
-    localStorage.setItem("access_token", token);
-    setUserRole("client");
-    await apiClientBootstrap({});
-    return { success: true, redirectTo: "/client" };
   },
   register: async ({ email, password, name, invite_code: inviteCode }) => {
     const code = String(inviteCode ?? "").trim();
-    if (!code && !devAuth) {
-      return {
-        success: false,
-        error: { name: "Invite", message: "Coach invite code is required" },
-      };
-    }
+    const fullName = typeof name === "string" ? name.trim() : "";
     if (devAuth) {
-      localStorage.setItem("access_token", DEV_CLIENT_TOKEN);
-      setUserRole("client");
-      await apiClientBootstrap({
-        invite_code: code || undefined,
-        name: typeof name === "string" ? name : undefined,
+      localStorage.setItem(ACCESS_TOKEN_KEY, DEV_CLIENT_TOKEN);
+      return bootstrapClient({ invite_code: code || undefined, name: fullName || undefined });
+    }
+    if (!code) {
+      return { success: false, error: { name: "Invite", message: "Coach invite code is required" } };
+    }
+    try {
+      const { data, error } = await requireSupabase().auth.signUp({
+        email: String(email),
+        password: String(password),
+        options: {
+          emailRedirectTo: `${window.location.origin}/client/login`,
+          data: { invite_code: code, ...(fullName ? { full_name: fullName } : {}) },
+        },
       });
-      return { success: true, redirectTo: "/client" };
+      if (error) return fail("Sign-up failed", error);
+      if (!data.session) {
+        return {
+          success: true,
+          redirectTo: "/client/login",
+          successNotification: {
+            message: "Check your email",
+            description: "Confirm your email address, then sign in to join your coach.",
+          },
+        };
+      }
+      storeSession(data.session);
+      return bootstrapClient({ invite_code: code, name: fullName || undefined });
+    } catch (e) {
+      return fail("Sign-up failed", e);
     }
-    const app = getFirebaseApp();
-    if (!app) {
-      return { success: false, error: { name: "Config", message: "Firebase env not set" } };
+  },
+  forgotPassword: async ({ email }) => {
+    try {
+      const { error } = await requireSupabase().auth.resetPasswordForEmail(String(email), {
+        redirectTo: `${window.location.origin}/client/reset-password`,
+      });
+      if (error) return fail("Could not send reset email", error);
+      return {
+        success: true,
+        successNotification: {
+          message: "Check your email",
+          description: "If an account exists for that address, a reset link is on its way.",
+        },
+      };
+    } catch (e) {
+      return fail("Could not send reset email", e);
     }
-    const auth = getAuth(app);
-    const cred = await createUserWithEmailAndPassword(auth, String(email), String(password));
-    const token = await cred.user.getIdToken();
-    localStorage.setItem("access_token", token);
-    setUserRole("client");
-    await apiClientBootstrap({
-      invite_code: code,
-      name: typeof name === "string" ? name : undefined,
-    });
-    return { success: true, redirectTo: "/client" };
+  },
+  updatePassword: async ({ password }) => {
+    try {
+      const { error } = await requireSupabase().auth.updateUser({ password: String(password) });
+      if (error) return fail("Could not update password", error);
+      await currentSession();
+      return {
+        success: true,
+        redirectTo: "/client",
+        successNotification: { message: "Password updated" },
+      };
+    } catch (e) {
+      return fail("Could not update password", e);
+    }
   },
   logout: async () => {
     if (!devAuth) {
-      const app = getFirebaseApp();
-      if (app) {
-        try {
-          await signOut(getAuth(app));
-        } catch {
-          /* ignore */
-        }
+      try {
+        await requireSupabase().auth.signOut();
+      } catch {
+        /* already signed out */
       }
     }
-    localStorage.removeItem("access_token");
+    storeSession(null);
     clearUserRole();
     return { success: true, redirectTo: "/client/login" };
   },
   check: async () => {
-    const t = localStorage.getItem("access_token");
-    if (!t) {
+    if (!devAuth && !(await currentSession())) {
+      return { authenticated: false, redirectTo: "/client/login", logout: true };
+    }
+    if (!localStorage.getItem(ACCESS_TOKEN_KEY)) {
       return { authenticated: false, redirectTo: "/client/login", logout: true };
     }
     if (localStorage.getItem("user_role") === "coach") {
@@ -102,5 +164,10 @@ export const clientAuthProvider: AuthProvider = {
     const u = await res.json();
     return { id: u.id, name: u.name, email: u.email ?? undefined };
   },
-  onError: async () => ({ error: undefined }),
+  onError: async (error) => {
+    const status = (error as { statusCode?: number } | undefined)?.statusCode;
+    if (status !== 401) return {};
+    if (await refreshAccessToken()) return {};
+    return { logout: true, redirectTo: "/client/login" };
+  },
 };

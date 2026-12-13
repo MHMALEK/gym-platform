@@ -236,7 +236,7 @@ def _client_read(c: Client, *, last_invoice: Invoice | None = None) -> ClientRea
     return ClientRead(
         id=c.id,
         coach_id=c.coach_id,
-        has_account=bool(c.firebase_uid),
+        has_account=bool(c.auth_uid),
         name=c.name,
         email=c.email,
         phone=c.phone,

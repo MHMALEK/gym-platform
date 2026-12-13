@@ -131,6 +131,11 @@ export function LoginPage() {
                 {t("login.signIn")}
               </LoadingButton>
               <Typography variant="body2" sx={{ mt: 2, textAlign: "center" }}>
+                <Link component={RouterLink} to="/forgot-password">
+                  {t("login.forgotPassword")}
+                </Link>
+              </Typography>
+              <Typography variant="body2" sx={{ mt: 1, textAlign: "center" }}>
                 {t("register.noAccount")}{" "}
                 <Link component={RouterLink} to="/register">
                   {t("register.signUp")}
