@@ -29,12 +29,12 @@ from app.services.workout_blocks import block_sequences_for_ordered_items, injec
 
 
 async def ensure_dev_coach(db: AsyncSession) -> Coach:
-    result = await db.execute(select(Coach).where(Coach.firebase_uid == settings.dev_firebase_uid))
+    result = await db.execute(select(Coach).where(Coach.auth_uid == settings.dev_coach_uid))
     coach = result.scalar_one_or_none()
     if coach:
         return coach
     coach = Coach(
-        firebase_uid=settings.dev_firebase_uid,
+        auth_uid=settings.dev_coach_uid,
         email=settings.dev_coach_email,
         name=settings.dev_coach_name,
     )
@@ -214,7 +214,7 @@ async def seed_coach_demo_data(db: AsyncSession, coach: Coach) -> DemoSeedSummar
         {
             "name": settings.dev_client_name or "Sara Demo",
             "email": settings.dev_client_email,
-            "firebase_uid": settings.dev_client_firebase_uid,
+            "auth_uid": settings.dev_client_uid,
             "account_status": "good_standing",
             "assign_plans": True,
             "invoice": {"amount": Decimal("149.00"), "due": today + timedelta(days=3), "status": "pending"},
@@ -224,7 +224,7 @@ async def seed_coach_demo_data(db: AsyncSession, coach: Coach) -> DemoSeedSummar
         {
             "name": "Ali Rahimi",
             "email": "ali.demo@example.com",
-            "firebase_uid": None,
+            "auth_uid": None,
             "account_status": "payment_issue",
             "assign_plans": False,
             "invoice": {"amount": Decimal("99.00"), "due": today - timedelta(days=5), "status": "overdue"},
@@ -234,7 +234,7 @@ async def seed_coach_demo_data(db: AsyncSession, coach: Coach) -> DemoSeedSummar
         {
             "name": "Neda Karimi",
             "email": "neda.demo@example.com",
-            "firebase_uid": None,
+            "auth_uid": None,
             "account_status": "onboarding",
             "assign_plans": False,
             "invoice": None,
@@ -252,7 +252,7 @@ async def seed_coach_demo_data(db: AsyncSession, coach: Coach) -> DemoSeedSummar
             coach_id=coach.id,
             name=spec["name"],
             email=spec["email"],
-            firebase_uid=spec["firebase_uid"],
+            auth_uid=spec["auth_uid"],
             status="active",
             account_status=spec["account_status"],
             subscription_plan_template_id=membership.id,
@@ -291,7 +291,7 @@ async def seed_coach_demo_data(db: AsyncSession, coach: Coach) -> DemoSeedSummar
                 body="Welcome! Your workout and nutrition plans are ready — message me anytime.",
             )
             message_count += 1
-            if spec["firebase_uid"]:
+            if spec["auth_uid"]:
                 await append_client_message(
                     db,
                     thread_id=thread.id,

@@ -12,7 +12,7 @@ class CoachRead(ORMBase):
     id: int
     email: str
     name: str
-    firebase_uid: str
+    auth_uid: str
     invite_code: str | None = None
     tagline: str | None = None
     primary_color: str | None = None
@@ -51,7 +51,7 @@ class CoachBootstrapResponse(ORMBase):
     id: int
     email: str
     name: str
-    firebase_uid: str
+    auth_uid: str
     created: bool
 
 

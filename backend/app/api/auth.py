@@ -2,7 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import func, select
 
 from app.api.deps import DbSession
-from app.api.utils import get_firebase_claims
+from app.api.utils import get_auth_claims
+from app.core.config import settings
 from app.models.client import Client
 from app.models.coach import Coach
 from app.schemas.auth_session import (
@@ -29,17 +30,17 @@ def _normalize_invite_code(raw: str | None) -> str | None:
 @router.get("/whoami")
 async def whoami(
     db: DbSession,
-    claims: dict = Depends(get_firebase_claims),
+    claims: dict = Depends(get_auth_claims),
 ):
     uid = claims["uid"]
-    coach_result = await db.execute(select(Coach).where(Coach.firebase_uid == uid))
+    coach_result = await db.execute(select(Coach).where(Coach.auth_uid == uid))
     coach = coach_result.scalar_one_or_none()
     if coach:
         return AuthWhoamiCoach(id=coach.id, name=coach.name, email=coach.email)
     client_result = await db.execute(
         select(Client, Coach.name)
         .join(Coach, Client.coach_id == Coach.id)
-        .where(Client.firebase_uid == uid)
+        .where(Client.auth_uid == uid)
     )
     row = client_result.one_or_none()
     if row:
@@ -69,16 +70,16 @@ async def coach_preview(invite_code: str, db: DbSession):
 @router.post("/bootstrap", response_model=CoachBootstrapResponse)
 async def bootstrap(
     db: DbSession,
-    claims: dict = Depends(get_firebase_claims),
+    claims: dict = Depends(get_auth_claims),
 ):
     uid = claims["uid"]
-    client_result = await db.execute(select(Client).where(Client.firebase_uid == uid))
+    client_result = await db.execute(select(Client).where(Client.auth_uid == uid))
     if client_result.scalar_one_or_none() is not None:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="This account is registered as a client. Use the client portal.",
         )
-    result = await db.execute(select(Coach).where(Coach.firebase_uid == uid))
+    result = await db.execute(select(Coach).where(Coach.auth_uid == uid))
     existing = result.scalar_one_or_none()
     if existing:
         await ensure_coach_invite_code(db, existing)
@@ -88,11 +89,17 @@ async def bootstrap(
             id=existing.id,
             email=existing.email,
             name=existing.name,
-            firebase_uid=existing.firebase_uid,
+            auth_uid=existing.auth_uid,
             created=False,
         )
+    allowed = settings.coach_signup_allowed_emails
+    if allowed and (claims.get("email") or "").strip().lower() not in allowed:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Coach sign-up is invite-only. Ask the platform owner to add your email.",
+        )
     coach = Coach(
-        firebase_uid=uid,
+        auth_uid=uid,
         email=claims.get("email") or "",
         name=claims.get("name") or claims.get("email") or "Coach",
     )
@@ -105,7 +112,7 @@ async def bootstrap(
         id=coach.id,
         email=coach.email,
         name=coach.name,
-        firebase_uid=coach.firebase_uid,
+        auth_uid=coach.auth_uid,
         created=True,
     )
 
@@ -114,13 +121,13 @@ async def bootstrap(
 async def client_bootstrap(
     body: ClientBootstrapRequest,
     db: DbSession,
-    claims: dict = Depends(get_firebase_claims),
+    claims: dict = Depends(get_auth_claims),
 ):
     uid = claims["uid"]
     email = (claims.get("email") or "").strip().lower() or None
     display_name = (body.name or claims.get("name") or claims.get("email") or "Client").strip()
 
-    coach_result = await db.execute(select(Coach).where(Coach.firebase_uid == uid))
+    coach_result = await db.execute(select(Coach).where(Coach.auth_uid == uid))
     if coach_result.scalar_one_or_none() is not None:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
@@ -130,7 +137,7 @@ async def client_bootstrap(
     existing_result = await db.execute(
         select(Client, Coach.name)
         .join(Coach, Client.coach_id == Coach.id)
-        .where(Client.firebase_uid == uid)
+        .where(Client.auth_uid == uid)
     )
     existing_row = existing_result.one_or_none()
     if existing_row:
@@ -140,7 +147,7 @@ async def client_bootstrap(
             coach_id=client.coach_id,
             name=client.name,
             email=client.email,
-            firebase_uid=client.firebase_uid or uid,
+            auth_uid=client.auth_uid or uid,
             created=False,
             coach_name=coach_name,
         )
@@ -162,14 +169,14 @@ async def client_bootstrap(
             select(Client)
             .where(
                 Client.coach_id == coach.id,
-                Client.firebase_uid.is_(None),
+                Client.auth_uid.is_(None),
                 func.lower(Client.email) == email,
             )
             .limit(1)
         )
         linkable = link_result.scalar_one_or_none()
         if linkable:
-            linkable.firebase_uid = uid
+            linkable.auth_uid = uid
             if not linkable.name.strip():
                 linkable.name = display_name
             await db.commit()
@@ -179,14 +186,14 @@ async def client_bootstrap(
                 coach_id=linkable.coach_id,
                 name=linkable.name,
                 email=linkable.email,
-                firebase_uid=uid,
+                auth_uid=uid,
                 created=False,
                 coach_name=coach.name,
             )
 
     client = Client(
         coach_id=coach.id,
-        firebase_uid=uid,
+        auth_uid=uid,
         name=display_name,
         email=email,
         status="active",
@@ -200,7 +207,7 @@ async def client_bootstrap(
         coach_id=client.coach_id,
         name=client.name,
         email=client.email,
-        firebase_uid=uid,
+        auth_uid=uid,
         created=True,
         coach_name=coach.name,
     )

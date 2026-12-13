@@ -29,12 +29,15 @@ from app.api import (
     training_plans,
 )
 from app.core.config import settings
-from app.core.security import init_firebase
+
+
+_config_errors = settings.production_config_errors()
+if _config_errors:
+    raise RuntimeError("Refusing to start with unsafe production settings: " + "; ".join(_config_errors))
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    init_firebase()
     settings.media_upload_dir.mkdir(parents=True, exist_ok=True)
     yield
 

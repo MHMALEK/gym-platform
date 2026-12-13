@@ -19,6 +19,7 @@ import type {
 } from "@refinedev/core";
 
 import { apiPrefix, authHeaders, httpErrorFromResponse } from "./lib/api";
+import { accessToken } from "./lib/supabase";
 
 function pathForResource(resource: string): string {
   const m: Record<string, string> = {
@@ -218,7 +219,7 @@ export const dataProvider: DataProvider = {
     const m = method.toUpperCase();
     const isForm = typeof FormData !== "undefined" && payload instanceof FormData;
     const h: Record<string, string> = {};
-    const t = localStorage.getItem("access_token");
+    const t = accessToken();
     if (t) h.Authorization = `Bearer ${t}`;
     if (!isForm && m !== "GET" && m !== "HEAD") {
       h["Content-Type"] = "application/json";

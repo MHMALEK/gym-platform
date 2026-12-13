@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.core.database import get_db
-from app.core.security import verify_firebase_token
+from app.core.security import verify_access_token
 from app.models.client import Client
 from app.models.coach import Coach
 from app.models.coach_api_key import CoachApiKey
@@ -24,7 +24,7 @@ def _extract_bearer_token(authorization: str | None) -> str | None:
 
 
 async def _get_dev_coach(db: AsyncSession) -> Coach:
-    result = await db.execute(select(Coach).where(Coach.firebase_uid == settings.dev_firebase_uid))
+    result = await db.execute(select(Coach).where(Coach.auth_uid == settings.dev_coach_uid))
     coach = result.scalar_one_or_none()
     if not coach:
         raise HTTPException(
@@ -35,7 +35,7 @@ async def _get_dev_coach(db: AsyncSession) -> Coach:
 
 
 async def _get_dev_client(db: AsyncSession) -> Client:
-    result = await db.execute(select(Client).where(Client.firebase_uid == settings.dev_client_firebase_uid))
+    result = await db.execute(select(Client).where(Client.auth_uid == settings.dev_client_uid))
     client = result.scalar_one_or_none()
     if not client:
         raise HTTPException(
@@ -129,19 +129,19 @@ async def get_current_coach(
         return await _coach_from_api_key_raw(db, token)
 
     try:
-        claims = verify_firebase_token(token)
+        claims = verify_access_token(token)
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=str(e)) from e
 
     uid = claims["uid"]
-    client_result = await db.execute(select(Client).where(Client.firebase_uid == uid))
+    client_result = await db.execute(select(Client).where(Client.auth_uid == uid))
     if client_result.scalar_one_or_none() is not None:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Client accounts cannot access coach routes.",
         )
 
-    result = await db.execute(select(Coach).where(Coach.firebase_uid == uid))
+    result = await db.execute(select(Coach).where(Coach.auth_uid == uid))
     coach = result.scalar_one_or_none()
     if not coach:
         raise HTTPException(
@@ -174,19 +174,19 @@ async def get_current_client(
         )
 
     try:
-        claims = verify_firebase_token(token)
+        claims = verify_access_token(token)
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=str(e)) from e
 
     uid = claims["uid"]
-    coach_result = await db.execute(select(Coach).where(Coach.firebase_uid == uid))
+    coach_result = await db.execute(select(Coach).where(Coach.auth_uid == uid))
     if coach_result.scalar_one_or_none() is not None:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Coach accounts cannot access client routes.",
         )
 
-    result = await db.execute(select(Client).where(Client.firebase_uid == uid))
+    result = await db.execute(select(Client).where(Client.auth_uid == uid))
     client = result.scalar_one_or_none()
     if not client:
         raise HTTPException(

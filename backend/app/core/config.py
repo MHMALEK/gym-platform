@@ -39,21 +39,32 @@ class Settings(BaseSettings):
         resolved = (_BACKEND_ROOT / file_path).resolve()
         return f"{prefix}///{resolved.as_posix()}{query}"
 
-    # Firebase Admin SDK: path to service account JSON, or set GOOGLE_APPLICATION_CREDENTIALS
-    firebase_credentials_path: str | None = None
+    # "development" or "production". Production refuses unsafe settings at startup.
+    environment: str = "development"
+
+    # Supabase Auth. Access tokens are verified against the project's JWKS
+    # (asymmetric signing keys). supabase_jwt_secret is only needed for projects
+    # still on the legacy shared HS256 secret.
+    supabase_url: str = ""
+    supabase_jwt_secret: str = ""
+    supabase_jwt_audience: str = "authenticated"
+
+    # Comma-separated emails allowed to create a coach account. Empty = anyone.
+    # Client signup (via a coach invite) is not affected.
+    coach_signup_allowlist: str = ""
 
     # HMAC-pepper for hashing coach API keys (MCP / machine clients). Set in production.
     api_key_pepper: str = "change-me-in-production"
 
-    # Dev only: skip Firebase verification (set false in production)
+    # Dev only: skip token verification (never in production)
     dev_bypass_auth: bool = False
     # Dev only: when dev_bypass_auth is True, allow requests with no Authorization/X-API-Key or
     # X-API-Key in dev_mcp_api_key_aliases (comma-separated) to resolve the dev coach for MCP tests.
     dev_mcp_api_key_aliases: str = "dev,test,bypass"
-    dev_firebase_uid: str = "dev-coach-uid"
+    dev_coach_uid: str = "dev-coach-uid"
     dev_coach_email: str = "dev@example.com"
     dev_coach_name: str = "Dev Coach"
-    dev_client_firebase_uid: str = "dev-client-uid"
+    dev_client_uid: str = "dev-client-uid"
     dev_client_email: str = "client@example.com"
     dev_client_name: str = "Dev Client"
 
@@ -93,6 +104,29 @@ class Settings(BaseSettings):
     openai_chat_model: str = "gpt-4.1"
     ai_coach_chat_max_messages: int = 32
     ai_coach_chat_max_chars: int = 48_000
+
+    @property
+    def is_production(self) -> bool:
+        return self.environment.strip().lower() == "production"
+
+    @property
+    def coach_signup_allowed_emails(self) -> set[str]:
+        return {e.strip().lower() for e in self.coach_signup_allowlist.split(",") if e.strip()}
+
+    def production_config_errors(self) -> list[str]:
+        """Settings that must never reach production. Empty list = OK."""
+        if not self.is_production:
+            return []
+        errors: list[str] = []
+        if self.dev_bypass_auth:
+            errors.append("DEV_BYPASS_AUTH must be false in production")
+        if self.api_key_pepper == "change-me-in-production":
+            errors.append("API_KEY_PEPPER must be set to a secret value in production")
+        if not self.supabase_url:
+            errors.append("SUPABASE_URL is required in production")
+        if self.database_url.startswith("sqlite"):
+            errors.append("DATABASE_URL must point to Postgres in production")
+        return errors
 
 
 settings = Settings()

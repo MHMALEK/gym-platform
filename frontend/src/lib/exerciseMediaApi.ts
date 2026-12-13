@@ -1,6 +1,6 @@
 import type { ExerciseMediaItemDTO, MediaAssetDTO, MediaRole } from "../types/media";
 import { apiPrefix, authBearerHeaders, authHeaders, httpErrorFromResponse } from "./api";
-import { canUseFirebaseStorage, uploadMediaViaFirebaseAndRegister } from "./firebaseStorageUpload";
+import { accessToken } from "./supabase";
 import { registerRemoteMedia as registerRemoteMediaRequest } from "./mediaRegisterApi";
 
 export type { ExerciseMediaItemDTO, MediaAssetDTO, MediaRole } from "../types/media";
@@ -19,11 +19,7 @@ export function mediaSrc(publicUrl: string): string {
 }
 
 export async function uploadMediaFile(file: File): Promise<MediaAssetDTO> {
-  if (canUseFirebaseStorage()) {
-    return uploadMediaViaFirebaseAndRegister(file);
-  }
-
-  const token = localStorage.getItem("access_token");
+  const token = accessToken();
   const fd = new FormData();
   fd.append("file", file);
   const headers: Record<string, string> = {};

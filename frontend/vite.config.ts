@@ -1,8 +1,27 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 
-export default defineConfig({
-  plugins: [react()],
+/**
+ * Production builds must use real sign-in. Dev auth lets anyone act as the
+ * shared dev coach, so it is only allowed when explicitly opted in (public demo).
+ */
+function refuseDevAuthInProduction(mode: string): Plugin {
+  return {
+    name: "refuse-dev-auth-in-production",
+    apply: "build",
+    configResolved() {
+      const env = loadEnv(mode, process.cwd(), "VITE_");
+      if (mode === "production" && env.VITE_DEV_AUTH === "true" && env.VITE_ALLOW_DEV_AUTH !== "true") {
+        throw new Error(
+          "VITE_DEV_AUTH=true in a production build. Use Supabase sign-in, or set VITE_ALLOW_DEV_AUTH=true for the public demo only.",
+        );
+      }
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => ({
+  plugins: [react(), refuseDevAuthInProduction(mode)],
   server: {
     port: 5173,
     /** Avoid stale HTML/JS when switching branches or ports during local dev. */
@@ -35,4 +54,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

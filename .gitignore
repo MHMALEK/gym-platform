@@ -1,6 +1,6 @@
 backend/.venv/
 backend/.pip_vendor/
-backend/dev.db
+backend/*.db
 backend/uploads/
 backend/vendor-fpdf2/
 backend/**/__pycache__/
