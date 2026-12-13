@@ -42,3 +42,39 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+
+  migrations:
+    # Tests run on SQLite; production is Postgres. Run the whole migration chain
+    # up and down on a real Postgres so dialect-specific breakage fails CI.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/ci
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Upgrade from empty
+        run: python -m alembic upgrade head
+      - name: Down one and back
+        run: python -m alembic downgrade -1 && python -m alembic upgrade head
+      - name: Down to base and back
+        run: python -m alembic downgrade base && python -m alembic upgrade head

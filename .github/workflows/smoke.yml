@@ -1,0 +1,40 @@
+name: Production smoke test
+
+# Vercel reports each deployment to GitHub. When a production deployment of
+# this repo succeeds, check the live site; a failure here marks the commit red
+# and notifies the repo owner.
+on:
+  deployment_status:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    env:
+      BASE: https://gym-platform-mhmaleks-projects.vercel.app
+    steps:
+      - name: Check live endpoints
+        run: |
+          set -u
+          fail=0
+          check() { # path expected_status expected_content_type
+            local out code ctype
+            out=$(curl -s -o /dev/null -m 60 -w "%{http_code} %{content_type}" --retry 3 --retry-delay 5 --retry-all-errors "$BASE$1" || true)
+            code=${out%% *}; ctype=${out#* }
+            if [[ "$code" == "$2" && "$ctype" == "$3"* ]]; then
+              echo "ok    $1 -> $code $ctype"
+            else
+              echo "FAIL  $1 -> $code $ctype (want $2 $3)"; fail=1
+            fi
+          }
+          check /health 200 application/json
+          check /api/v1/me 401 application/json
+          check /api/v1/public/site/__smoke_test__ 404 application/json   # touches the database
+          check / 200 text/html
+          check /login 200 text/html
+          check /c/some-coach 200 text/html
+          exit $fail
