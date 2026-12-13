@@ -59,3 +59,17 @@ def test_production_config_errors(overrides, needle):
 def test_development_skips_production_checks():
     s = Settings(_env_file=None, environment="development", dev_bypass_auth=True)
     assert s.production_config_errors() == []
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        "postgresql://u:p@h.pooler.supabase.com:6543/postgres",
+        "postgres://u:p@h.pooler.supabase.com:6543/postgres",
+        '  "postgresql://u:p@h.pooler.supabase.com:6543/postgres"\n',
+        "postgresql+asyncpg://u:p@h.pooler.supabase.com:6543/postgres",
+    ],
+)
+def test_database_url_is_normalized_to_asyncpg(raw):
+    s = Settings(_env_file=None, database_url=raw)
+    assert s.database_url == "postgresql+asyncpg://u:p@h.pooler.supabase.com:6543/postgres"
