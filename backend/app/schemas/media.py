@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field, HttpUrl, field_validator
 from app.schemas.common import ORMBase
 
 MediaRole = Literal["gallery", "thumbnail", "primary_video"]
-StorageProvider = Literal["local", "firebase", "external", "s3"]
+StorageProvider = Literal["local", "supabase", "firebase", "external", "s3"]
 
 
 class MediaAssetRead(ORMBase):
@@ -21,9 +21,9 @@ class MediaAssetRead(ORMBase):
 
 
 class MediaRegister(BaseModel):
-    """Register metadata after a client-side upload (e.g. Firebase Storage) or external CDN URL."""
+    """Register an externally hosted file (e.g. a CDN URL)."""
 
-    storage_provider: Literal["firebase", "external", "s3"]
+    storage_provider: Literal["external", "s3"]
     public_url: HttpUrl
     content_type: str = Field(..., max_length=128)
     byte_size: int = Field(0, ge=0)
@@ -35,6 +35,27 @@ class MediaRegister(BaseModel):
         if not v or len(v) > 128:
             raise ValueError("Invalid content type")
         return v.lower().strip()
+
+
+class MediaStorageConfig(BaseModel):
+    direct_upload: bool
+    max_bytes: int
+
+
+class MediaUploadUrlRequest(BaseModel):
+    content_type: str = Field(..., max_length=128)
+    byte_size: int = Field(..., ge=1)
+
+
+class MediaUploadUrlResponse(BaseModel):
+    upload_url: str
+    token: str
+    path: str
+
+
+class MediaUploadComplete(BaseModel):
+    path: str = Field(..., max_length=512)
+    original_filename: str | None = Field(None, max_length=255)
 
 
 class ExerciseMediaLinkCreate(BaseModel):

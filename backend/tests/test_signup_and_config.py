@@ -31,6 +31,7 @@ def _prod(**overrides):
         api_key_pepper="a-real-secret",
         supabase_url="https://proj.supabase.co",
         database_url="postgresql+asyncpg://u:p@db.example/postgres",
+        supabase_service_role_key="service-role",
     )
     values.update(overrides)
     return Settings(_env_file=None, **values)
@@ -47,6 +48,7 @@ def test_production_config_ok():
         ({"api_key_pepper": "change-me-in-production"}, "API_KEY_PEPPER"),
         ({"supabase_url": ""}, "SUPABASE_URL"),
         ({"database_url": "sqlite+aiosqlite:///./x.db"}, "Postgres"),
+        ({"supabase_service_role_key": ""}, "SUPABASE_SERVICE_ROLE_KEY"),
     ],
 )
 def test_production_config_errors(overrides, needle):

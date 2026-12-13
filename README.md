@@ -144,21 +144,21 @@ CI (`.github/workflows/ci.yml`) runs both on every pull request and on pushes to
 
 | Component | File | Key settings |
 |-----------|------|--------------|
-| Backend | `backend/.env.example` | `DATABASE_URL`, `DEV_BYPASS_AUTH`, `CORS_ORIGINS`, `OPENAI_API_KEY` |
-| Coach web | `frontend/.env.development` | `VITE_DEV_AUTH=true`, `VITE_API_URL` |
+| Backend | `backend/.env.example` | `DATABASE_URL`, `DEV_BYPASS_AUTH`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `CORS_ORIGINS`, `OPENAI_API_KEY` |
+| Coach web | `frontend/.env.development` | `VITE_DEV_AUTH=true`, `VITE_API_URL`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` |
 | Client mobile | `client-mobile/.env.example` | `EXPO_PUBLIC_API_URL`, `EXPO_PUBLIC_DEV_AUTH`, `EXPO_PUBLIC_DEV_INVITE_CODE` |
 | Coach mobile | `mobile/.env.example` | `EXPO_PUBLIC_API_URL`, `EXPO_PUBLIC_DEV_AUTH` |
 | MCP | `mcp/README.md` | `GYM_COACH_API_KEY`, `GYM_COACH_API_BASE_URL` |
 
-## Firebase (production)
+## Supabase (production)
 
-1. Create a Firebase project; enable **Authentication** (e.g. email/password).
-2. Enable **Storage** and deploy rules: `firebase deploy --only storage` (uses [`firebase/storage.rules`](firebase/storage.rules)).
-3. Download a **service account** JSON → set `FIREBASE_CREDENTIALS_PATH` on the API.
-4. Copy [`frontend/.env.example`](frontend/.env.example) to production env. Set `VITE_DEV_AUTH=false`, fill `VITE_FIREBASE_*`, and set `VITE_FIREBASE_STORAGE_BUCKET`.
-5. Set `DEV_BYPASS_AUTH=false` on the backend. Use Postgres (`DATABASE_URL=postgresql+asyncpg://…`).
-6. Add your deployed frontend origin to `CORS_ORIGINS`.
-7. Build and deploy the SPA: `cd frontend && npm run build` → host `frontend/dist` (e.g. Firebase Hosting).
+Auth, Postgres and media storage all run on one Supabase project; the app is hosted on Vercel.
+
+1. Create a Supabase project. Under **Authentication → URL configuration**, set the site URL to your app origin and allow `<origin>/**` as a redirect (password reset and email confirmation links land on `/reset-password`, `/client/reset-password` and the login pages).
+2. Backend env: `ENVIRONMENT=production`, `DATABASE_URL=postgresql+asyncpg://…` (the Supabase pooler URL), `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (server-side only; used to sign uploads), `API_KEY_PEPPER`, `COACH_SIGNUP_ALLOWLIST`, `CORS_ORIGINS`. The API refuses to start if any of these is unsafe or missing.
+3. Frontend env: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (the publishable key). Leave `VITE_DEV_AUTH` unset.
+4. Media: the API creates a public-read `media` bucket on first upload (50 MB limit, images and mp4/webm only). Browsers upload straight to Storage with a signed URL under `coaches/<coach_id>/`, then the API registers the object using the size and type Storage reports. Disk uploads (`/media/upload`, `/uploads`) exist for local development only.
+5. Run migrations against the production database: `cd backend && DATABASE_URL=… alembic upgrade head`.
 
 ## Project layout
 

@@ -5,7 +5,7 @@ from sqlalchemy import delete, select
 
 from app.api.deps import CurrentCoach, DbSession
 from app.services.invite_codes import ensure_coach_invite_code
-from app.core.media_util import build_public_url
+from app.core.media_util import asset_public_url
 from app.models.coach import Coach
 from app.models.coach_api_key import CoachApiKey
 from app.models.coach_device_token import CoachDeviceToken
@@ -97,7 +97,7 @@ async def _coach_read(db: DbSession, coach: Coach, insights: DashboardSummary | 
         res = await db.execute(select(MediaAsset).where(MediaAsset.id == coach.logo_media_asset_id))
         asset = res.scalar_one_or_none()
         if asset:
-            logo_url = build_public_url(asset.storage_path)
+            logo_url = asset_public_url(asset.storage_provider, asset.storage_path)
     base = CoachRead.model_validate(coach, from_attributes=True)
     return base.model_copy(update={"logo_url": logo_url, "insights": insights})
 

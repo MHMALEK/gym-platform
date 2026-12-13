@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import select
 
 from app.api.deps import DbSession
-from app.core.media_util import build_public_url
+from app.core.media_util import asset_public_url
 from app.models.coach import Coach
 from app.models.media_asset import MediaAsset
 from app.schemas.coach_site import CoachPublicSiteRead
@@ -28,7 +28,7 @@ async def read_public_coach_site(slug: str, db: DbSession):
     if coach.logo_media_asset_id:
         asset = (await db.execute(select(MediaAsset).where(MediaAsset.id == coach.logo_media_asset_id))).scalar_one_or_none()
         if asset:
-            logo_url = build_public_url(asset.storage_path)
+            logo_url = asset_public_url(asset.storage_provider, asset.storage_path)
     content = parse_site_content(coach.site_content, coach=coach)
     return CoachPublicSiteRead(
         slug=coach.public_slug or normalized,

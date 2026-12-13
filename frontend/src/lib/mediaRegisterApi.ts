@@ -7,7 +7,7 @@ async function parseErr(res: Response): Promise<never> {
 }
 
 export async function registerRemoteMedia(body: {
-  storage_provider: "firebase" | "external" | "s3";
+  storage_provider: "external" | "s3";
   public_url: string;
   content_type: string;
   byte_size?: number;
