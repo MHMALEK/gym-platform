@@ -32,7 +32,6 @@ def _prod(**overrides):
         supabase_url="https://proj.supabase.co",
         database_url="postgresql+asyncpg://u:p@db.example/postgres",
         supabase_service_role_key="service-role",
-        coach_signup_allowlist="coach@example.com",
     )
     values.update(overrides)
     return Settings(_env_file=None, **values)
@@ -50,7 +49,6 @@ def test_production_config_ok():
         ({"supabase_url": ""}, "SUPABASE_URL"),
         ({"database_url": "sqlite+aiosqlite:///./x.db"}, "Postgres"),
         ({"supabase_service_role_key": ""}, "SUPABASE_SERVICE_ROLE_KEY"),
-        ({"coach_signup_allowlist": " , "}, "COACH_SIGNUP_ALLOWLIST"),
     ],
 )
 def test_production_config_errors(overrides, needle):
