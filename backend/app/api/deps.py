@@ -96,7 +96,7 @@ async def _coach_from_api_key_raw(db: AsyncSession, raw: str) -> Coach:
     return coach
 
 
-async def get_current_coach(
+async def _resolve_coach(
     authorization: Annotated[str | None, Header()] = None,
     x_api_key: Annotated[str | None, Header(alias="X-API-Key")] = None,
     db: AsyncSession = Depends(get_db),
@@ -196,6 +196,45 @@ async def get_current_client(
     return client
 
 
+COACH_ACTIVE = "active"
+CLIENT_ACTIVE = "active"
+
+
+def _forbidden(code: str, message: str) -> HTTPException:
+    return HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail={"code": code, "message": message})
+
+
+async def get_current_coach(coach: Annotated[Coach, Depends(_resolve_coach)]) -> Coach:
+    if (coach.account_status or COACH_ACTIVE) != COACH_ACTIVE:
+        raise _forbidden("coach_suspended", "This coach account is suspended. Contact support.")
+    return coach
+
+
+def client_access(client: Client, coach: Coach) -> str:
+    """'active', or why the client cannot use the portal right now."""
+    if (coach.account_status or COACH_ACTIVE) != COACH_ACTIVE:
+        return "coach_inactive"
+    if client.status != CLIENT_ACTIVE:
+        return "client_inactive"
+    return "active"
+
+
+async def get_active_client(
+    client: Annotated[Client, Depends(get_current_client)],
+    db: AsyncSession = Depends(get_db),
+) -> Client:
+    coach = (await db.execute(select(Coach).where(Coach.id == client.coach_id))).scalar_one()
+    access = client_access(client, coach)
+    if access == "coach_inactive":
+        raise _forbidden("coach_inactive", "Your coach's account is not active right now.")
+    if access == "client_inactive":
+        raise _forbidden("client_inactive", "Your coach has paused your access. Contact your coach to reactivate it.")
+    return client
+
+
 CurrentCoach = Annotated[Coach, Depends(get_current_coach)]
+# Signed-in client, whatever their status (only for reading their own access state).
 CurrentClient = Annotated[Client, Depends(get_current_client)]
+# Signed-in client allowed to use the portal.
+ActiveClient = Annotated[Client, Depends(get_active_client)]
 DbSession = Annotated[AsyncSession, Depends(get_db)]

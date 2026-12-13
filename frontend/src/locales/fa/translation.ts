@@ -381,6 +381,11 @@ const translation = {
     clientPortal: "پورتال مراجع",
   },
   clientPortal: {
+    paused: {
+      title: "دسترسی متوقف شده",
+      clientInactive: "{{coach}} دسترسی شما به برنامه را متوقف کرده است. برای فعال‌سازی دوباره با مربی خود تماس بگیرید.",
+      coachInactive: "حساب {{coach}} در حال حاضر فعال نیست و برنامه در دسترس نیست. با مربی خود تماس بگیرید.",
+    },
     title: "مربیگری من",
     welcome: "سلام، {{name}}",
     yourCoach: "مربی شما",

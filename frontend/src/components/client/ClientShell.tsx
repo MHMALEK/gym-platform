@@ -1,4 +1,6 @@
 import LogoutIcon from "@mui/icons-material/Logout";
+import PauseCircleOutlineIcon from "@mui/icons-material/PauseCircleOutline";
+import Button from "@mui/material/Button";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import BottomNavigation from "@mui/material/BottomNavigation";
@@ -32,7 +34,12 @@ function ClientShellInner({ children }: { children?: ReactNode }) {
 
   return (
     <Box sx={{ minHeight: "100vh", bgcolor: "background.default", pb: 8 }}>
-      <AppBar position="sticky" color="default" elevation={0} sx={{ borderBottom: 1, borderColor: "divider" }}>
+      <AppBar
+        position="sticky"
+        color="default"
+        elevation={0}
+        sx={{ borderBottom: 1, borderColor: "divider" }}
+      >
         <Toolbar sx={{ gap: 1 }}>
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <Typography variant="subtitle1" fontWeight={700} noWrap>
@@ -42,52 +49,97 @@ function ClientShellInner({ children }: { children?: ReactNode }) {
               {me?.name}
             </Typography>
           </Box>
-          <IconButton aria-label={t("clientPortal.signOut")} onClick={() => logout()} size="small">
+          <IconButton
+            aria-label={t("clientPortal.signOut")}
+            onClick={() => logout()}
+            size="small"
+          >
             <LogoutIcon fontSize="small" />
           </IconButton>
         </Toolbar>
       </AppBar>
 
-      <Box component="main" sx={{ p: { xs: 2, md: 3 }, maxWidth: 900, mx: "auto" }}>
-        {children ?? <Outlet />}
-      </Box>
-
-      <Paper
-        sx={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: (t) => t.zIndex.appBar }}
-        elevation={8}
-      >
-        <BottomNavigation
-          showLabels
-          value={navValue}
-          onChange={(_, value: string) => {
-            if (value === "home") navigate("/client");
-            if (value === "messages") navigate("/client/messages");
-            if (value === "plans") navigate("/client/plans/workout");
-            if (value === "invoices") navigate("/client/invoices");
-          }}
+      {me && me.access !== "active" ? (
+        <Box
+          component="main"
+          sx={{ p: 3, maxWidth: 480, mx: "auto", textAlign: "center", pt: 8 }}
         >
-          <BottomNavigationAction
-            label={t("clientPortal.nav.home")}
-            value="home"
-            icon={<Home size={20} strokeWidth={2} />}
+          <PauseCircleOutlineIcon
+            color="disabled"
+            sx={{ fontSize: 64, mb: 2 }}
           />
-          <BottomNavigationAction
-            label={t("clientPortal.nav.plans")}
-            value="plans"
-            icon={<ClipboardList size={20} strokeWidth={2} />}
-          />
-          <BottomNavigationAction
-            label={t("clientPortal.nav.messages")}
-            value="messages"
-            icon={<MessageCircle size={20} strokeWidth={2} />}
-          />
-          <BottomNavigationAction
-            label={t("clientPortal.nav.invoices")}
-            value="invoices"
-            icon={<FileText size={20} strokeWidth={2} />}
-          />
-        </BottomNavigation>
-      </Paper>
+          <Typography variant="h5" fontWeight={800} sx={{ mb: 1 }}>
+            {t("clientPortal.paused.title")}
+          </Typography>
+          <Typography color="text.secondary" sx={{ mb: 3 }}>
+            {me.access === "coach_inactive"
+              ? t("clientPortal.paused.coachInactive", { coach: me.coach_name })
+              : t("clientPortal.paused.clientInactive", {
+                  coach: me.coach_name,
+                })}
+          </Typography>
+          <Button
+            variant="outlined"
+            startIcon={<LogoutIcon />}
+            onClick={() => logout()}
+            sx={{ textTransform: "none" }}
+          >
+            {t("clientPortal.signOut")}
+          </Button>
+        </Box>
+      ) : (
+        <>
+          <Box
+            component="main"
+            sx={{ p: { xs: 2, md: 3 }, maxWidth: 900, mx: "auto" }}
+          >
+            {children ?? <Outlet />}
+          </Box>
+
+          <Paper
+            sx={{
+              position: "fixed",
+              bottom: 0,
+              left: 0,
+              right: 0,
+              zIndex: (t) => t.zIndex.appBar,
+            }}
+            elevation={8}
+          >
+            <BottomNavigation
+              showLabels
+              value={navValue}
+              onChange={(_, value: string) => {
+                if (value === "home") navigate("/client");
+                if (value === "messages") navigate("/client/messages");
+                if (value === "plans") navigate("/client/plans/workout");
+                if (value === "invoices") navigate("/client/invoices");
+              }}
+            >
+              <BottomNavigationAction
+                label={t("clientPortal.nav.home")}
+                value="home"
+                icon={<Home size={20} strokeWidth={2} />}
+              />
+              <BottomNavigationAction
+                label={t("clientPortal.nav.plans")}
+                value="plans"
+                icon={<ClipboardList size={20} strokeWidth={2} />}
+              />
+              <BottomNavigationAction
+                label={t("clientPortal.nav.messages")}
+                value="messages"
+                icon={<MessageCircle size={20} strokeWidth={2} />}
+              />
+              <BottomNavigationAction
+                label={t("clientPortal.nav.invoices")}
+                value="invoices"
+                icon={<FileText size={20} strokeWidth={2} />}
+              />
+            </BottomNavigation>
+          </Paper>
+        </>
+      )}
     </Box>
   );
 }

@@ -65,7 +65,10 @@ class ClientMeRead(BaseModel):
     coach_tagline: str | None = None
     status: str
     account_status: str
-    coaching_plan: ClientCoachingPlanRead
+    # "active", "client_inactive" (coach paused this client) or "coach_inactive" (coach suspended)
+    access: str = "active"
+    # Withheld unless access is "active".
+    coaching_plan: ClientCoachingPlanRead | None = None
 
 
 class ClientPortalInvoiceRead(BaseModel):
