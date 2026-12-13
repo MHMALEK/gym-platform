@@ -1,7 +1,7 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -95,20 +95,20 @@ async def health():
 
 
 # Built coach/client web app. Present after `npm run build` copies frontend/dist here.
+# Client-side routes (/login, /c/<slug>, /client/register?invite=…) must load index.html,
+# so every unknown GET outside the API falls back to it.
 _spa_dir = Path(__file__).resolve().parent.parent / "spa"
 if (_spa_dir / "index.html").is_file():
-    try:
-        # Vercel promotes this mount to the CDN. Local FastAPI has no frontend().
-        app.frontend("/", directory=str(_spa_dir), fallback="index.html")
-    except AttributeError:
-        _assets_dir = _spa_dir / "assets"
-        if _assets_dir.is_dir():
-            app.mount("/assets", StaticFiles(directory=str(_assets_dir)), name="spa-assets")
+    _assets_dir = _spa_dir / "assets"
+    if _assets_dir.is_dir():
+        app.mount("/assets", StaticFiles(directory=str(_assets_dir)), name="spa-assets")
 
-        @app.get("/{full_path:path}", include_in_schema=False)
-        async def spa_fallback(full_path: str):
-            root = _spa_dir.resolve()
-            candidate = (root / full_path).resolve()
-            if candidate.is_file() and str(candidate).startswith(str(root)):
-                return FileResponse(candidate)
-            return FileResponse(root / "index.html")
+    @app.get("/{full_path:path}", include_in_schema=False)
+    async def spa_fallback(full_path: str):
+        if full_path.startswith(("api/", "uploads/")):
+            raise HTTPException(status_code=404, detail="Not Found")
+        root = _spa_dir.resolve()
+        candidate = (root / full_path).resolve()
+        if candidate.is_file() and candidate.is_relative_to(root):
+            return FileResponse(candidate)
+        return FileResponse(root / "index.html")
