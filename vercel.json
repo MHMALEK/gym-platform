@@ -5,5 +5,11 @@
     "index.py": {
       "maxDuration": 60
     }
+  },
+  "git": {
+    "deploymentEnabled": {
+      "main": true,
+      "*": false
+    }
   }
 }
