@@ -18,6 +18,8 @@ class TrainingPlan(Base, TimestampMixin):
     venue_type: Mapped[str] = mapped_column(String(32), nullable=False, default="mixed", server_default="mixed")
     # JSON list of {"title", "notes"}; items point into it with day_index.
     days_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # Stable key for platform starter programs (coach_id is NULL); see app/data/programs.json.
+    catalog_code: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
 
     coach = relationship("Coach", back_populates="training_plans", foreign_keys=[coach_id])
     items = relationship(

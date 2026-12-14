@@ -83,6 +83,7 @@ async def _copy_training_plan(db: AsyncSession, coach_id: int, catalog: Training
         workout_rich_html=catalog.workout_rich_html,
         source_catalog_plan_id=catalog.id,
         venue_type=catalog.venue_type,
+        days_json=catalog.days_json,
     )
     db.add(plan)
     await db.flush()
@@ -94,6 +95,7 @@ async def _copy_training_plan(db: AsyncSession, coach_id: int, catalog: Training
                 training_plan_id=plan.id,
                 exercise_id=it.exercise_id,
                 sort_order=it.sort_order,
+                day_index=it.day_index,
                 sets=it.sets,
                 reps=it.reps,
                 duration_sec=it.duration_sec,
