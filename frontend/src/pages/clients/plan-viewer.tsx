@@ -15,7 +15,7 @@ import { Link, useParams } from "react-router-dom";
 
 import { CoachingPlanPreview } from "../../components/CoachingPlanPreview";
 import { apiPrefix, authHeaders } from "../../lib/api";
-import { dietMealsFromApi, type DietMeal } from "../../lib/nutritionTotals";
+import { dietMealsFromApi, targetsFromApi, type DietMeal } from "../../lib/nutritionTotals";
 import { workoutLinesFromApiItems } from "../../lib/workoutLineModel";
 import type { CoachingPayload } from "./ClientCoachingPlansEditor";
 
@@ -166,7 +166,9 @@ export function ClientPlanViewerPage() {
           workoutLines={lines}
           workoutDays={payload?.workout_days}
           dietMeals={meals}
+          dietTargets={targetsFromApi(payload?.diet_targets)}
           dietNotes={payload?.diet_plan}
+          dietTemplateNotes={payload?.diet_template_notes}
         />
       )}
     </Box>

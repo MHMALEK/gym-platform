@@ -1,6 +1,6 @@
 from pydantic import BaseModel, Field
 
-from app.schemas.client import DietMeal
+from app.schemas.client import DietMeal, NutritionTargets
 from app.schemas.common import ORMBase
 
 
@@ -8,6 +8,7 @@ class NutritionTemplateCreate(BaseModel):
     name: str = Field(min_length=1, max_length=255)
     description: str | None = None
     notes_plan: str | None = None
+    targets: NutritionTargets | None = None
     meals: list[DietMeal] = Field(default_factory=list, max_length=64)
 
 
@@ -15,6 +16,7 @@ class NutritionTemplateUpdate(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=255)
     description: str | None = None
     notes_plan: str | None = None
+    targets: NutritionTargets | None = None
     meals: list[DietMeal] | None = Field(default=None, max_length=64)
 
 
@@ -33,5 +35,6 @@ class NutritionTemplateRead(ORMBase):
     name: str
     description: str | None
     notes_plan: str | None = None
+    targets: NutritionTargets | None = None
     meals: list[DietMeal] = Field(default_factory=list)
     source_catalog_template_id: int | None = None

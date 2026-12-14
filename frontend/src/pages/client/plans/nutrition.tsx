@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import { CoachingPlanPreview } from "../../../components/CoachingPlanPreview";
 import { useClientMe } from "../../../contexts/ClientMeContext";
-import { dietMealsFromApi } from "../../../lib/nutritionTotals";
+import { dietMealsFromApi, targetsFromApi } from "../../../lib/nutritionTotals";
 import { workoutLinesFromApiItems } from "../../../lib/workoutLineModel";
 
 export function ClientNutritionPlanPage() {
@@ -44,8 +44,11 @@ export function ClientNutritionPlanPage() {
       workoutNotes={null}
       workoutLines={workoutLinesFromApiItems([])}
       dietMeals={meals}
+      dietTargets={targetsFromApi(plan.diet_targets)}
       dietNotes={plan.diet_plan}
+      dietTemplateNotes={plan.diet_template_notes}
       showDiet
+      showWorkout={false}
     />
   );
 }

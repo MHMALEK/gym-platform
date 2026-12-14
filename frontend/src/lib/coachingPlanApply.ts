@@ -1,7 +1,8 @@
-import { dietMealsFromApi, normalizeDietMealsForApi } from "./nutritionTotals";
+import { dietMealsFromApi, normalizeDietMealsForApi, normalizeTargetsForApi, targetsFromApi } from "./nutritionTotals";
 
 export type NutritionTemplateCoachingPartial = {
   diet_meals: ReturnType<typeof normalizeDietMealsForApi>;
+  diet_targets: ReturnType<typeof normalizeTargetsForApi>;
 };
 
 export async function fetchNutritionTemplateCoachingPartial(
@@ -15,9 +16,10 @@ export async function fetchNutritionTemplateCoachingPartial(
   if (!res.ok) {
     return { ok: false, message: await res.text() };
   }
-  const json = (await res.json()) as { meals?: unknown[] };
+  const json = (await res.json()) as { meals?: unknown[]; targets?: unknown };
   const diet_meals = normalizeDietMealsForApi(dietMealsFromApi(json.meals ?? []));
-  return { ok: true, partial: { diet_meals } };
+  const diet_targets = normalizeTargetsForApi(targetsFromApi(json.targets));
+  return { ok: true, partial: { diet_meals, diet_targets } };
 }
 
 export async function putClientCoachingPlans(
@@ -67,6 +69,7 @@ export async function clearClientNutritionAssignment(
     {
       assigned_nutrition_template_id: null,
       diet_meals: [],
+      diet_targets: null,
     },
     apiBase,
     getHeaders,
@@ -133,6 +136,7 @@ export async function assignNutritionTemplateToClients(
   if (!loaded.ok) return loaded;
   const body: Record<string, unknown> = {
     diet_meals: loaded.partial.diet_meals,
+    diet_targets: loaded.partial.diet_targets,
     assigned_nutrition_template_id: templateId,
   };
   for (const clientId of clientIds) {

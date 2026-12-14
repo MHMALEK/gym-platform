@@ -21,6 +21,7 @@ class ClientCoachingPlan(Base, TimestampMixin):
     program_venue: Mapped[str] = mapped_column(String(32), nullable=False, default="mixed", server_default="mixed")
     diet_plan: Mapped[str | None] = mapped_column(Text, nullable=True)
     diet_meals_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    diet_targets_json: Mapped[str | None] = mapped_column(Text, nullable=True)
     workout_items_json: Mapped[str | None] = mapped_column(Text, nullable=True)
     workout_days_json: Mapped[str | None] = mapped_column(Text, nullable=True)
     # Fingerprint of the workout as last applied from the assigned plan; a mismatch

@@ -10,7 +10,12 @@ from app.schemas.nutrition_template import (
     NutritionTemplateSummary,
     NutritionTemplateUpdate,
 )
-from app.services.diet_meals_json import diet_meals_to_json_column, parse_diet_meals_raw
+from app.services.diet_meals_json import (
+    diet_meals_to_json_column,
+    parse_diet_meals_raw,
+    parse_targets_raw,
+    targets_to_json_column,
+)
 
 router = APIRouter(prefix="/nutrition-templates", tags=["nutrition-templates"])
 
@@ -22,6 +27,7 @@ def _to_read(row: NutritionTemplate) -> NutritionTemplateRead:
         name=row.name,
         description=row.description,
         notes_plan=row.notes_plan,
+        targets=parse_targets_raw(row.targets_json),
         meals=parse_diet_meals_raw(row.meals_json),
         source_catalog_template_id=row.source_catalog_template_id,
     )
@@ -92,6 +98,7 @@ async def create_nutrition_template(
         description=body.description.strip() if body.description else None,
         notes_plan=body.notes_plan.strip() if body.notes_plan else None,
         meals_json=diet_meals_to_json_column(body.meals),
+        targets_json=targets_to_json_column(body.targets),
         source_catalog_template_id=None,
     )
     db.add(row)
@@ -129,6 +136,8 @@ async def update_nutrition_template(
         row.description = data["description"].strip() if data["description"] else None
     if "notes_plan" in data:
         row.notes_plan = data["notes_plan"].strip() if data["notes_plan"] else None
+    if "targets" in data:
+        row.targets_json = targets_to_json_column(body.targets)
     if "meals" in data:
         meals = data["meals"]
         if meals is not None:
@@ -175,6 +184,7 @@ async def copy_nutrition_template_from_catalog(
         description=src.description,
         notes_plan=src.notes_plan,
         meals_json=src.meals_json,
+        targets_json=src.targets_json,
         source_catalog_template_id=catalog_id,
     )
     db.add(row)

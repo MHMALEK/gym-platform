@@ -253,3 +253,55 @@ def _retire_legacy_plan(conn: Connection) -> None:
     ).all():
         conn.execute(sa.delete(plan_items_t).where(plan_items_t.c.training_plan_id == plan_id))
         conn.execute(sa.delete(t).where(t.c.id == plan_id))
+
+
+nutrition_t = sa.table(
+    "nutrition_templates",
+    sa.column("id"),
+    sa.column("coach_id"),
+    sa.column("name"),
+    sa.column("description"),
+    sa.column("notes_plan"),
+    sa.column("meals_json"),
+    sa.column("targets_json"),
+    sa.column("catalog_code"),
+    sa.column("created_at"),
+    sa.column("updated_at"),
+)
+
+
+def load_nutrition_templates() -> list[dict]:
+    return json.loads((DATA_DIR / "nutrition_templates.json").read_text(encoding="utf-8"))
+
+
+def seed_nutrition(conn: Connection) -> int:
+    """Upsert platform nutrition templates by catalog_code; adopts the first three by their old names."""
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
+    t = nutrition_t
+    count = 0
+    for tpl in load_nutrition_templates():
+        meals = [{**m, "sort_order": i} for i, m in enumerate(tpl["meals"])]
+        values = {
+            "name": tpl["name"],
+            "description": tpl.get("description"),
+            "notes_plan": tpl.get("notes_plan"),
+            "meals_json": json.dumps(meals),
+            "targets_json": json.dumps(tpl["targets"]) if tpl.get("targets") else None,
+            "catalog_code": tpl["code"],
+            "updated_at": now,
+        }
+        row_id = conn.execute(
+            sa.select(t.c.id).where(t.c.coach_id.is_(None), t.c.catalog_code == tpl["code"])
+        ).scalar()
+        if row_id is None and tpl.get("legacy_name"):
+            row_id = conn.execute(
+                sa.select(t.c.id)
+                .where(t.c.coach_id.is_(None), t.c.catalog_code.is_(None), t.c.name == tpl["legacy_name"])
+                .limit(1)
+            ).scalar()
+        if row_id is None:
+            conn.execute(sa.insert(t).values(coach_id=None, created_at=now, **values))
+        else:
+            conn.execute(sa.update(t).where(t.c.id == row_id).values(**values))
+        count += 1
+    return count

@@ -29,6 +29,8 @@ export type ClientMe = {
     program_venue?: string | null;
     diet_plan: string | null;
     diet_meals: unknown[];
+    diet_targets?: unknown;
+    diet_template_notes?: string | null;
     workout_items: unknown[];
     workout_days?: { title: string; notes?: string | null }[];
     updated_at: string | null;

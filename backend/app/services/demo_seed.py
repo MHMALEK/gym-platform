@@ -122,6 +122,7 @@ async def _copy_nutrition_template(db: AsyncSession, coach_id: int, catalog: Nut
         description=catalog.description,
         notes_plan=catalog.notes_plan,
         meals_json=catalog.meals_json,
+        targets_json=catalog.targets_json,
         source_catalog_template_id=catalog.id,
     )
     db.add(row)
@@ -171,6 +172,7 @@ async def _assign_coaching_plan(
         row.assigned_nutrition_template_id = nutrition.id
         row.diet_plan = nutrition.notes_plan
         row.diet_meals_json = nutrition.meals_json
+        row.diet_targets_json = nutrition.targets_json
     db.add(row)
 
 

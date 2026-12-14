@@ -1,0 +1,1302 @@
+[
+ {
+  "code": "balanced_day",
+  "legacy_name": "Balanced day (catalog)",
+  "name": "Balanced day",
+  "description": "Four meals with a mix of lean protein, whole grains, fruit and vegetables. A good default for most clients.",
+  "notes_plan": "Swap foods for similar ones the client enjoys; keep the portions roughly the same. Drink water through the day.",
+  "meals": [
+   {
+    "name": "Breakfast",
+    "time": "07:30",
+    "variant": null,
+    "notes": null,
+    "foods": [
+     {
+      "description": "Rolled oats",
+      "quantity": 60,
+      "unit": "g",
+      "calories": 228,
+      "protein_g": 8,
+      "carbs_g": 40,
+      "fat_g": 4
+     },
+     {
+      "description": "Greek yogurt, 2%",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 146,
+      "protein_g": 20,
+      "carbs_g": 8,
+      "fat_g": 4
+     },
+     {
+      "description": "Blueberries",
+      "quantity": 100,
+      "unit": "g",
+      "calories": 57,
+      "protein_g": 1,
+      "carbs_g": 14,
+      "fat_g": 0
+     }
+    ]
+   },
+   {
+    "name": "Lunch",
+    "time": "12:30",
+    "variant": null,
+    "notes": null,
+    "foods": [
+     {
+      "description": "Chicken breast, cooked",
+      "quantity": 150,
+      "unit": "g",
+      "calories": 248,
+      "protein_g": 46,
+      "carbs_g": 0,
+      "fat_g": 5
+     },
+     {
+      "description": "Brown rice, cooked",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 224,
+      "protein_g": 5,
+      "carbs_g": 46,
+      "fat_g": 2
+     },
+     {
+      "description": "Mixed salad leaves and tomato",
+      "quantity": 100,
+      "unit": "g",
+      "calories": 20,
+      "protein_g": 1,
+      "carbs_g": 4,
+      "fat_g": 0
+     },
+     {
+      "description": "Olive oil",
+      "quantity": 1,
+      "unit": "tbsp",
+      "calories": 119,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 14
+     }
+    ]
+   },
+   {
+    "name": "Snack",
+    "time": "16:00",
+    "variant": null,
+    "notes": null,
+    "foods": [
+     {
+      "description": "Apple",
+      "quantity": 1,
+      "unit": "piece",
+      "calories": 94,
+      "protein_g": 0,
+      "carbs_g": 25,
+      "fat_g": 0
+     },
+     {
+      "description": "Almonds",
+      "quantity": 30,
+      "unit": "g",
+      "calories": 174,
+      "protein_g": 6,
+      "carbs_g": 6,
+      "fat_g": 15
+     }
+    ]
+   },
+   {
+    "name": "Dinner",
+    "time": "19:30",
+    "variant": null,
+    "notes": null,
+    "foods": [
+     {
+      "description": "Salmon fillet, cooked",
+      "quantity": 150,
+      "unit": "g",
+      "calories": 309,
+      "protein_g": 33,
+      "carbs_g": 0,
+      "fat_g": 19
+     },
+     {
+      "description": "Potatoes, boiled",
+      "quantity": 250,
+      "unit": "g",
+      "calories": 218,
+      "protein_g": 5,
+      "carbs_g": 50,
+      "fat_g": 0
+     },
+     {
+      "description": "Broccoli, steamed",
+      "quantity": 150,
+      "unit": "g",
+      "calories": 53,
+      "protein_g": 4,
+      "carbs_g": 10,
+      "fat_g": 1
+     }
+    ]
+   }
+  ],
+  "targets": {
+   "calories": 1900,
+   "protein_g": 130,
+   "carbs_g": 205,
+   "fat_g": 65,
+   "water_ml": 2500
+  }
+ },
+ {
+  "code": "high_protein_day",
+  "legacy_name": "High protein day (catalog)",
+  "name": "High protein day",
+  "description": "Five eating occasions built around protein for recovery and fullness. Suits strength-focused clients.",
+  "notes_plan": "Spread protein evenly across the day. Adjust carbs and fats to the client's preferences.",
+  "meals": [
+   {
+    "name": "Breakfast",
+    "time": "07:00",
+    "variant": null,
+    "notes": null,
+    "foods": [
+     {
+      "description": "Eggs",
+      "quantity": 3,
+      "unit": "piece",
+      "calories": 215,
+      "protein_g": 19,
+      "carbs_g": 1,
+      "fat_g": 15
+     },
+     {
+      "description": "Wholegrain toast",
+      "quantity": 2,
+      "unit": "slice",
+      "calories": 160,
+      "protein_g": 8,
+      "carbs_g": 28,
+      "fat_g": 2
+     },
+     {
+      "description": "Orange",
+      "quantity": 1,
+      "unit": "piece",
+      "calories": 62,
+      "protein_g": 1,
+      "carbs_g": 15,
+      "fat_g": 0
+     }
+    ]
+   },
+   {
+    "name": "Lunch",
+    "time": "12:00",
+    "variant": null,
+    "notes": null,
+    "foods": [
+     {
+      "description": "Lean beef mince (5% fat), cooked",
+      "quantity": 150,
+      "unit": "g",
+      "calories": 280,
+      "protein_g": 38,
+      "carbs_g": 0,
+      "fat_g": 14
+     },
+     {
+      "description": "White rice, cooked",
+      "quantity": 250,
+      "unit": "g",
+      "calories": 325,
+      "protein_g": 7,
+      "carbs_g": 71,
+      "fat_g": 1
+     },
+     {
+      "description": "Mixed vegetables",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 80,
+      "protein_g": 4,
+      "carbs_g": 14,
+      "fat_g": 1
+     }
+    ]
+   },
+   {
+    "name": "Snack",
+    "time": "15:30",
+    "variant": null,
+    "notes": null,
+    "foods": [
+     {
+      "description": "Cottage cheese, low fat",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 160,
+      "protein_g": 24,
+      "carbs_g": 7,
+      "fat_g": 4
+     },
+     {
+      "description": "Blueberries",
+      "quantity": 100,
+      "unit": "g",
+      "calories": 57,
+      "protein_g": 1,
+      "carbs_g": 14,
+      "fat_g": 0
+     }
+    ]
+   },
+   {
+    "name": "Post-workout",
+    "time": "18:00",
+    "variant": null,
+    "notes": null,
+    "foods": [
+     {
+      "description": "Whey protein",
+      "quantity": 1,
+      "unit": "scoop",
+      "calories": 120,
+      "protein_g": 24,
+      "carbs_g": 3,
+      "fat_g": 2
+     },
+     {
+      "description": "Banana",
+      "quantity": 1,
+      "unit": "piece",
+      "calories": 107,
+      "protein_g": 1,
+      "carbs_g": 27,
+      "fat_g": 0
+     },
+     {
+      "description": "Semi-skimmed milk",
+      "quantity": 250,
+      "unit": "ml",
+      "calories": 125,
+      "protein_g": 9,
+      "carbs_g": 12,
+      "fat_g": 4
+     }
+    ]
+   },
+   {
+    "name": "Dinner",
+    "time": "20:00",
+    "variant": null,
+    "notes": null,
+    "foods": [
+     {
+      "description": "Chicken breast, cooked",
+      "quantity": 150,
+      "unit": "g",
+      "calories": 248,
+      "protein_g": 46,
+      "carbs_g": 0,
+      "fat_g": 5
+     },
+     {
+      "description": "Sweet potato, baked",
+      "quantity": 250,
+      "unit": "g",
+      "calories": 225,
+      "protein_g": 5,
+      "carbs_g": 52,
+      "fat_g": 0
+     },
+     {
+      "description": "Broccoli, steamed",
+      "quantity": 150,
+      "unit": "g",
+      "calories": 53,
+      "protein_g": 4,
+      "carbs_g": 10,
+      "fat_g": 1
+     },
+     {
+      "description": "Olive oil",
+      "quantity": 1,
+      "unit": "tbsp",
+      "calories": 119,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 14
+     }
+    ]
+   }
+  ],
+  "targets": {
+   "calories": 2350,
+   "protein_g": 190,
+   "carbs_g": 255,
+   "fat_g": 65,
+   "water_ml": 3000
+  }
+ },
+ {
+  "code": "light_day",
+  "legacy_name": "Light day (catalog)",
+  "name": "Light day",
+  "description": "Three lighter meals plus a snack. Useful as a rest-day outline or a gentle calorie deficit.",
+  "notes_plan": "Not medical advice. Check the client's health context before using a lower-calorie plan.",
+  "meals": [
+   {
+    "name": "Breakfast",
+    "time": "08:00",
+    "variant": null,
+    "notes": null,
+    "foods": [
+     {
+      "description": "Greek yogurt, 2%",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 146,
+      "protein_g": 20,
+      "carbs_g": 8,
+      "fat_g": 4
+     },
+     {
+      "description": "Blueberries",
+      "quantity": 100,
+      "unit": "g",
+      "calories": 57,
+      "protein_g": 1,
+      "carbs_g": 14,
+      "fat_g": 0
+     },
+     {
+      "description": "Granola",
+      "quantity": 40,
+      "unit": "g",
+      "calories": 180,
+      "protein_g": 4,
+      "carbs_g": 26,
+      "fat_g": 7
+     }
+    ]
+   },
+   {
+    "name": "Lunch",
+    "time": "13:00",
+    "variant": null,
+    "notes": null,
+    "foods": [
+     {
+      "description": "Tuna in water, drained",
+      "quantity": 120,
+      "unit": "g",
+      "calories": 130,
+      "protein_g": 29,
+      "carbs_g": 0,
+      "fat_g": 1
+     },
+     {
+      "description": "Wholegrain wrap",
+      "quantity": 1,
+      "unit": "piece",
+      "calories": 180,
+      "protein_g": 6,
+      "carbs_g": 30,
+      "fat_g": 4
+     },
+     {
+      "description": "Mixed salad leaves and tomato",
+      "quantity": 100,
+      "unit": "g",
+      "calories": 20,
+      "protein_g": 1,
+      "carbs_g": 4,
+      "fat_g": 0
+     }
+    ]
+   },
+   {
+    "name": "Snack",
+    "time": "16:00",
+    "variant": null,
+    "notes": null,
+    "foods": [
+     {
+      "description": "Apple",
+      "quantity": 1,
+      "unit": "piece",
+      "calories": 94,
+      "protein_g": 0,
+      "carbs_g": 25,
+      "fat_g": 0
+     }
+    ]
+   },
+   {
+    "name": "Dinner",
+    "time": "19:00",
+    "variant": null,
+    "notes": null,
+    "foods": [
+     {
+      "description": "Cod fillet, cooked",
+      "quantity": 180,
+      "unit": "g",
+      "calories": 189,
+      "protein_g": 41,
+      "carbs_g": 0,
+      "fat_g": 2
+     },
+     {
+      "description": "Mixed vegetables",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 80,
+      "protein_g": 4,
+      "carbs_g": 14,
+      "fat_g": 1
+     },
+     {
+      "description": "Potatoes, boiled",
+      "quantity": 250,
+      "unit": "g",
+      "calories": 218,
+      "protein_g": 5,
+      "carbs_g": 50,
+      "fat_g": 0
+     }
+    ]
+   }
+  ],
+  "targets": {
+   "calories": 1300,
+   "protein_g": 110,
+   "carbs_g": 170,
+   "fat_g": 20,
+   "water_ml": 2500
+  }
+ },
+ {
+  "code": "fat_loss",
+  "name": "Fat loss (training and rest days)",
+  "description": "A moderate deficit with high protein. Training days carry more carbs around the session; rest days are lighter.",
+  "notes_plan": "Aim for steady weekly loss of about 0.5–1% of body weight. If the client is always hungry or losing faster, add food.",
+  "meals": [
+   {
+    "name": "Breakfast",
+    "time": "07:30",
+    "variant": "Training day",
+    "notes": null,
+    "foods": [
+     {
+      "description": "Eggs",
+      "quantity": 2,
+      "unit": "piece",
+      "calories": 143,
+      "protein_g": 13,
+      "carbs_g": 1,
+      "fat_g": 10
+     },
+     {
+      "description": "Wholegrain toast",
+      "quantity": 2,
+      "unit": "slice",
+      "calories": 160,
+      "protein_g": 8,
+      "carbs_g": 28,
+      "fat_g": 2
+     },
+     {
+      "description": "Orange",
+      "quantity": 1,
+      "unit": "piece",
+      "calories": 62,
+      "protein_g": 1,
+      "carbs_g": 15,
+      "fat_g": 0
+     }
+    ]
+   },
+   {
+    "name": "Lunch",
+    "time": "12:30",
+    "variant": "Training day",
+    "notes": null,
+    "foods": [
+     {
+      "description": "Chicken breast, cooked",
+      "quantity": 150,
+      "unit": "g",
+      "calories": 248,
+      "protein_g": 46,
+      "carbs_g": 0,
+      "fat_g": 5
+     },
+     {
+      "description": "Brown rice, cooked",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 224,
+      "protein_g": 5,
+      "carbs_g": 46,
+      "fat_g": 2
+     },
+     {
+      "description": "Mixed salad leaves and tomato",
+      "quantity": 100,
+      "unit": "g",
+      "calories": 20,
+      "protein_g": 1,
+      "carbs_g": 4,
+      "fat_g": 0
+     }
+    ]
+   },
+   {
+    "name": "Pre-workout",
+    "time": "16:30",
+    "variant": "Training day",
+    "notes": null,
+    "foods": [
+     {
+      "description": "Rice cakes",
+      "quantity": 2,
+      "unit": "piece",
+      "calories": 70,
+      "protein_g": 1,
+      "carbs_g": 15,
+      "fat_g": 0
+     },
+     {
+      "description": "Banana",
+      "quantity": 1,
+      "unit": "piece",
+      "calories": 107,
+      "protein_g": 1,
+      "carbs_g": 27,
+      "fat_g": 0
+     }
+    ]
+   },
+   {
+    "name": "Dinner",
+    "time": "19:30",
+    "variant": "Training day",
+    "notes": null,
+    "foods": [
+     {
+      "description": "Cod fillet, cooked",
+      "quantity": 180,
+      "unit": "g",
+      "calories": 189,
+      "protein_g": 41,
+      "carbs_g": 0,
+      "fat_g": 2
+     },
+     {
+      "description": "Potatoes, boiled",
+      "quantity": 250,
+      "unit": "g",
+      "calories": 218,
+      "protein_g": 5,
+      "carbs_g": 50,
+      "fat_g": 0
+     },
+     {
+      "description": "Broccoli, steamed",
+      "quantity": 150,
+      "unit": "g",
+      "calories": 53,
+      "protein_g": 4,
+      "carbs_g": 10,
+      "fat_g": 1
+     },
+     {
+      "description": "Olive oil",
+      "quantity": 1,
+      "unit": "tbsp",
+      "calories": 119,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 14
+     }
+    ]
+   },
+   {
+    "name": "Breakfast",
+    "time": "08:00",
+    "variant": "Rest day",
+    "notes": null,
+    "foods": [
+     {
+      "description": "Greek yogurt, 2%",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 146,
+      "protein_g": 20,
+      "carbs_g": 8,
+      "fat_g": 4
+     },
+     {
+      "description": "Blueberries",
+      "quantity": 100,
+      "unit": "g",
+      "calories": 57,
+      "protein_g": 1,
+      "carbs_g": 14,
+      "fat_g": 0
+     }
+    ]
+   },
+   {
+    "name": "Lunch",
+    "time": "12:30",
+    "variant": "Rest day",
+    "notes": null,
+    "foods": [
+     {
+      "description": "Tuna in water, drained",
+      "quantity": 120,
+      "unit": "g",
+      "calories": 130,
+      "protein_g": 29,
+      "carbs_g": 0,
+      "fat_g": 1
+     },
+     {
+      "description": "Mixed salad leaves and tomato",
+      "quantity": 100,
+      "unit": "g",
+      "calories": 20,
+      "protein_g": 1,
+      "carbs_g": 4,
+      "fat_g": 0
+     },
+     {
+      "description": "Avocado",
+      "quantity": 70,
+      "unit": "g",
+      "calories": 112,
+      "protein_g": 1,
+      "carbs_g": 6,
+      "fat_g": 10
+     }
+    ]
+   },
+   {
+    "name": "Snack",
+    "time": "16:00",
+    "variant": "Rest day",
+    "notes": null,
+    "foods": [
+     {
+      "description": "Cottage cheese, low fat",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 160,
+      "protein_g": 24,
+      "carbs_g": 7,
+      "fat_g": 4
+     },
+     {
+      "description": "Apple",
+      "quantity": 1,
+      "unit": "piece",
+      "calories": 94,
+      "protein_g": 0,
+      "carbs_g": 25,
+      "fat_g": 0
+     }
+    ]
+   },
+   {
+    "name": "Dinner",
+    "time": "19:30",
+    "variant": "Rest day",
+    "notes": null,
+    "foods": [
+     {
+      "description": "Chicken breast, cooked",
+      "quantity": 150,
+      "unit": "g",
+      "calories": 248,
+      "protein_g": 46,
+      "carbs_g": 0,
+      "fat_g": 5
+     },
+     {
+      "description": "Mixed vegetables",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 80,
+      "protein_g": 4,
+      "carbs_g": 14,
+      "fat_g": 1
+     },
+     {
+      "description": "Olive oil",
+      "quantity": 1,
+      "unit": "tbsp",
+      "calories": 119,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 14
+     }
+    ]
+   }
+  ],
+  "targets": {
+   "calories": 1600,
+   "protein_g": 125,
+   "carbs_g": 195,
+   "fat_g": 35,
+   "water_ml": 3000
+  }
+ },
+ {
+  "code": "muscle_gain",
+  "name": "Muscle gain (training and rest days)",
+  "description": "A small surplus for building muscle. More carbs on training days, slightly more fats on rest days.",
+  "notes_plan": "Aim for about 0.25–0.5% body-weight gain per week. If weight climbs faster, trim the snacks first.",
+  "meals": [
+   {
+    "name": "Breakfast",
+    "time": "07:00",
+    "variant": "Training day",
+    "notes": null,
+    "foods": [
+     {
+      "description": "Rolled oats",
+      "quantity": 60,
+      "unit": "g",
+      "calories": 228,
+      "protein_g": 8,
+      "carbs_g": 40,
+      "fat_g": 4
+     },
+     {
+      "description": "Semi-skimmed milk",
+      "quantity": 250,
+      "unit": "ml",
+      "calories": 125,
+      "protein_g": 9,
+      "carbs_g": 12,
+      "fat_g": 4
+     },
+     {
+      "description": "Banana",
+      "quantity": 1,
+      "unit": "piece",
+      "calories": 107,
+      "protein_g": 1,
+      "carbs_g": 27,
+      "fat_g": 0
+     },
+     {
+      "description": "Peanut butter",
+      "quantity": 1,
+      "unit": "tbsp",
+      "calories": 94,
+      "protein_g": 4,
+      "carbs_g": 3,
+      "fat_g": 8
+     }
+    ]
+   },
+   {
+    "name": "Lunch",
+    "time": "12:00",
+    "variant": "Training day",
+    "notes": null,
+    "foods": [
+     {
+      "description": "Chicken breast, cooked",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 330,
+      "protein_g": 62,
+      "carbs_g": 0,
+      "fat_g": 7
+     },
+     {
+      "description": "White rice, cooked",
+      "quantity": 250,
+      "unit": "g",
+      "calories": 325,
+      "protein_g": 7,
+      "carbs_g": 71,
+      "fat_g": 1
+     },
+     {
+      "description": "Mixed vegetables",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 80,
+      "protein_g": 4,
+      "carbs_g": 14,
+      "fat_g": 1
+     },
+     {
+      "description": "Olive oil",
+      "quantity": 1,
+      "unit": "tbsp",
+      "calories": 119,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 14
+     }
+    ]
+   },
+   {
+    "name": "Pre-workout",
+    "time": "15:30",
+    "variant": "Training day",
+    "notes": null,
+    "foods": [
+     {
+      "description": "Wholegrain wrap",
+      "quantity": 1,
+      "unit": "piece",
+      "calories": 180,
+      "protein_g": 6,
+      "carbs_g": 30,
+      "fat_g": 4
+     },
+     {
+      "description": "Turkey breast slices",
+      "quantity": 100,
+      "unit": "g",
+      "calories": 105,
+      "protein_g": 20,
+      "carbs_g": 2,
+      "fat_g": 2
+     },
+     {
+      "description": "Apple",
+      "quantity": 1,
+      "unit": "piece",
+      "calories": 94,
+      "protein_g": 0,
+      "carbs_g": 25,
+      "fat_g": 0
+     }
+    ]
+   },
+   {
+    "name": "Post-workout",
+    "time": "18:30",
+    "variant": "Training day",
+    "notes": null,
+    "foods": [
+     {
+      "description": "Whey protein",
+      "quantity": 1,
+      "unit": "scoop",
+      "calories": 120,
+      "protein_g": 24,
+      "carbs_g": 3,
+      "fat_g": 2
+     },
+     {
+      "description": "Semi-skimmed milk",
+      "quantity": 250,
+      "unit": "ml",
+      "calories": 125,
+      "protein_g": 9,
+      "carbs_g": 12,
+      "fat_g": 4
+     },
+     {
+      "description": "Banana",
+      "quantity": 1,
+      "unit": "piece",
+      "calories": 107,
+      "protein_g": 1,
+      "carbs_g": 27,
+      "fat_g": 0
+     }
+    ]
+   },
+   {
+    "name": "Dinner",
+    "time": "20:30",
+    "variant": "Training day",
+    "notes": null,
+    "foods": [
+     {
+      "description": "Lean beef mince (5% fat), cooked",
+      "quantity": 150,
+      "unit": "g",
+      "calories": 280,
+      "protein_g": 38,
+      "carbs_g": 0,
+      "fat_g": 14
+     },
+     {
+      "description": "Wholewheat pasta, cooked",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 300,
+      "protein_g": 12,
+      "carbs_g": 60,
+      "fat_g": 2
+     },
+     {
+      "description": "Tomato sauce",
+      "quantity": 100,
+      "unit": "g",
+      "calories": 40,
+      "protein_g": 1,
+      "carbs_g": 7,
+      "fat_g": 1
+     }
+    ]
+   },
+   {
+    "name": "Breakfast",
+    "time": "08:00",
+    "variant": "Rest day",
+    "notes": null,
+    "foods": [
+     {
+      "description": "Eggs",
+      "quantity": 3,
+      "unit": "piece",
+      "calories": 215,
+      "protein_g": 19,
+      "carbs_g": 1,
+      "fat_g": 15
+     },
+     {
+      "description": "Wholegrain toast",
+      "quantity": 2,
+      "unit": "slice",
+      "calories": 160,
+      "protein_g": 8,
+      "carbs_g": 28,
+      "fat_g": 2
+     },
+     {
+      "description": "Avocado",
+      "quantity": 70,
+      "unit": "g",
+      "calories": 112,
+      "protein_g": 1,
+      "carbs_g": 6,
+      "fat_g": 10
+     }
+    ]
+   },
+   {
+    "name": "Lunch",
+    "time": "12:30",
+    "variant": "Rest day",
+    "notes": null,
+    "foods": [
+     {
+      "description": "Salmon fillet, cooked",
+      "quantity": 150,
+      "unit": "g",
+      "calories": 309,
+      "protein_g": 33,
+      "carbs_g": 0,
+      "fat_g": 19
+     },
+     {
+      "description": "Quinoa, cooked",
+      "quantity": 185,
+      "unit": "g",
+      "calories": 222,
+      "protein_g": 8,
+      "carbs_g": 39,
+      "fat_g": 4
+     },
+     {
+      "description": "Mixed salad leaves and tomato",
+      "quantity": 100,
+      "unit": "g",
+      "calories": 20,
+      "protein_g": 1,
+      "carbs_g": 4,
+      "fat_g": 0
+     },
+     {
+      "description": "Olive oil",
+      "quantity": 1,
+      "unit": "tbsp",
+      "calories": 119,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 14
+     }
+    ]
+   },
+   {
+    "name": "Snack",
+    "time": "16:00",
+    "variant": "Rest day",
+    "notes": null,
+    "foods": [
+     {
+      "description": "Greek yogurt, 2%",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 146,
+      "protein_g": 20,
+      "carbs_g": 8,
+      "fat_g": 4
+     },
+     {
+      "description": "Granola",
+      "quantity": 40,
+      "unit": "g",
+      "calories": 180,
+      "protein_g": 4,
+      "carbs_g": 26,
+      "fat_g": 7
+     },
+     {
+      "description": "Almonds",
+      "quantity": 30,
+      "unit": "g",
+      "calories": 174,
+      "protein_g": 6,
+      "carbs_g": 6,
+      "fat_g": 15
+     }
+    ]
+   },
+   {
+    "name": "Dinner",
+    "time": "19:30",
+    "variant": "Rest day",
+    "notes": null,
+    "foods": [
+     {
+      "description": "Chicken breast, cooked",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 330,
+      "protein_g": 62,
+      "carbs_g": 0,
+      "fat_g": 7
+     },
+     {
+      "description": "Sweet potato, baked",
+      "quantity": 250,
+      "unit": "g",
+      "calories": 225,
+      "protein_g": 5,
+      "carbs_g": 52,
+      "fat_g": 0
+     },
+     {
+      "description": "Broccoli, steamed",
+      "quantity": 150,
+      "unit": "g",
+      "calories": 53,
+      "protein_g": 4,
+      "carbs_g": 10,
+      "fat_g": 1
+     }
+    ]
+   }
+  ],
+  "targets": {
+   "calories": 2750,
+   "protein_g": 205,
+   "carbs_g": 335,
+   "fat_g": 70,
+   "water_ml": 3500
+  }
+ },
+ {
+  "code": "vegetarian",
+  "name": "Vegetarian day",
+  "description": "Plant-forward with eggs and dairy. Protein from tofu, legumes, dairy and eggs.",
+  "notes_plan": "For a vegan client, swap dairy for soy yogurt and soy milk and the eggs for extra tofu.",
+  "meals": [
+   {
+    "name": "Breakfast",
+    "time": "07:30",
+    "variant": null,
+    "notes": null,
+    "foods": [
+     {
+      "description": "Greek yogurt, 2%",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 146,
+      "protein_g": 20,
+      "carbs_g": 8,
+      "fat_g": 4
+     },
+     {
+      "description": "Granola",
+      "quantity": 40,
+      "unit": "g",
+      "calories": 180,
+      "protein_g": 4,
+      "carbs_g": 26,
+      "fat_g": 7
+     },
+     {
+      "description": "Blueberries",
+      "quantity": 100,
+      "unit": "g",
+      "calories": 57,
+      "protein_g": 1,
+      "carbs_g": 14,
+      "fat_g": 0
+     }
+    ]
+   },
+   {
+    "name": "Lunch",
+    "time": "12:30",
+    "variant": null,
+    "notes": null,
+    "foods": [
+     {
+      "description": "Lentils, cooked",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 232,
+      "protein_g": 18,
+      "carbs_g": 40,
+      "fat_g": 1
+     },
+     {
+      "description": "Quinoa, cooked",
+      "quantity": 185,
+      "unit": "g",
+      "calories": 222,
+      "protein_g": 8,
+      "carbs_g": 39,
+      "fat_g": 4
+     },
+     {
+      "description": "Feta",
+      "quantity": 30,
+      "unit": "g",
+      "calories": 79,
+      "protein_g": 4,
+      "carbs_g": 1,
+      "fat_g": 6
+     },
+     {
+      "description": "Mixed salad leaves and tomato",
+      "quantity": 100,
+      "unit": "g",
+      "calories": 20,
+      "protein_g": 1,
+      "carbs_g": 4,
+      "fat_g": 0
+     },
+     {
+      "description": "Olive oil",
+      "quantity": 1,
+      "unit": "tbsp",
+      "calories": 119,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 14
+     }
+    ]
+   },
+   {
+    "name": "Snack",
+    "time": "16:00",
+    "variant": null,
+    "notes": null,
+    "foods": [
+     {
+      "description": "Edamame",
+      "quantity": 150,
+      "unit": "g",
+      "calories": 180,
+      "protein_g": 17,
+      "carbs_g": 13,
+      "fat_g": 8
+     },
+     {
+      "description": "Orange",
+      "quantity": 1,
+      "unit": "piece",
+      "calories": 62,
+      "protein_g": 1,
+      "carbs_g": 15,
+      "fat_g": 0
+     }
+    ]
+   },
+   {
+    "name": "Dinner",
+    "time": "19:30",
+    "variant": null,
+    "notes": null,
+    "foods": [
+     {
+      "description": "Firm tofu",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 290,
+      "protein_g": 32,
+      "carbs_g": 6,
+      "fat_g": 17
+     },
+     {
+      "description": "Brown rice, cooked",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 224,
+      "protein_g": 5,
+      "carbs_g": 46,
+      "fat_g": 2
+     },
+     {
+      "description": "Mixed vegetables",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 80,
+      "protein_g": 4,
+      "carbs_g": 14,
+      "fat_g": 1
+     }
+    ]
+   },
+   {
+    "name": "Evening snack",
+    "time": "21:30",
+    "variant": null,
+    "notes": null,
+    "foods": [
+     {
+      "description": "Cottage cheese, low fat",
+      "quantity": 200,
+      "unit": "g",
+      "calories": 160,
+      "protein_g": 24,
+      "carbs_g": 7,
+      "fat_g": 4
+     }
+    ]
+   }
+  ],
+  "targets": {
+   "calories": 2050,
+   "protein_g": 140,
+   "carbs_g": 235,
+   "fat_g": 70,
+   "water_ml": 2500
+  }
+ }
+]

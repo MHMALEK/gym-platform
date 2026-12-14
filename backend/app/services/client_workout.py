@@ -9,11 +9,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.client_coaching_plan import ClientCoachingPlan
 from app.models.exercise import Exercise
+from app.models.nutrition_template import NutritionTemplate
 from app.models.training_plan import TrainingPlan
 from app.schemas.client import ClientCoachingPlanRead, ClientWorkoutItemRead, ClientWorkoutItemWrite
 from app.schemas.exercise import exercise_to_read
 from app.schemas.workout_days import PlanDay, complete_days, days_to_json, parse_days_json
-from app.services.diet_meals_json import parse_diet_meals_raw
+from app.services.diet_meals_json import parse_diet_meals_raw, parse_targets_raw
 from app.services.exercise_muscles import EXERCISE_DETAIL_LOADERS
 from app.services.workout_blocks import block_sequences_for_ordered_items, inject_block_sequences_into_item_dicts
 
@@ -83,12 +84,21 @@ async def coaching_plan_read(db: AsyncSession, row: ClientCoachingPlan | None) -
     items = await enrich_workout_items(db, row.workout_items_json)
     days = parse_days_json(row.workout_days_json)
     pv = row.program_venue if row.program_venue in ("mixed", "home", "commercial_gym") else "mixed"
+    template_notes = None
+    if row.assigned_nutrition_template_id is not None:
+        template_notes = (
+            await db.execute(
+                select(NutritionTemplate.notes_plan).where(NutritionTemplate.id == row.assigned_nutrition_template_id)
+            )
+        ).scalar_one_or_none()
     return ClientCoachingPlanRead(
         workout_plan=row.workout_plan,
         workout_rich_html=row.workout_rich_html,
         program_venue=pv,  # type: ignore[arg-type]
         diet_plan=row.diet_plan,
         diet_meals=parse_diet_meals_raw(row.diet_meals_json),
+        diet_targets=parse_targets_raw(row.diet_targets_json),
+        diet_template_notes=template_notes,
         workout_items=items,
         workout_days=complete_days(days, (it.day_index for it in items)) if items or days else [],
         updated_at=row.updated_at,
