@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 
 from app.api.deps import CurrentCoach, DbSession
 from app.schemas.ai_coach_chat import CoachChatRequest, CoachChatResponse
+from app.services.ai_client import ai_http_error
 from app.services.ai_coach_chat import run_coach_chat
 from app.services.coach_tool_registry import invoke_coach_tool, list_mcp_tools
 
@@ -37,8 +38,15 @@ async def call_mcp_tool(body: McpToolCallRequest, coach: CurrentCoach, db: DbSes
     if name not in meta:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Unknown tool: {name}")
     allow_mutating = bool(meta[name].get("mutating"))
+    args = dict(body.arguments)
+    confirmed = args.pop("confirm", None) is True
+    if allow_mutating and not confirmed:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"{name} changes data. Ask the coach to approve, then call it again with confirm: true.",
+        )
     try:
-        result = await invoke_coach_tool(db, coach, name, body.arguments, allow_mutating=allow_mutating)
+        result = await invoke_coach_tool(db, coach, name, args, allow_mutating=allow_mutating)
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)[:500]) from e
     if isinstance(result, dict) and result.get("error") == "unknown_tool":
@@ -54,10 +62,6 @@ async def mcp_assistant_chat(body: CoachChatRequest, coach: CurrentCoach, db: Db
     loc = (body.locale or "").strip() or None
     try:
         text = await run_coach_chat(db, coach, msgs, optional_context=ctx, locale=loc)
-    except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)) from e
-    except RuntimeError as e:
-        if "not configured" in str(e).lower():
-            raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(e)) from e
-        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=str(e)) from e
+    except Exception as e:
+        raise ai_http_error(e) from e
     return CoachChatResponse(message=text)

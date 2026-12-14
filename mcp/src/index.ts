@@ -36,7 +36,7 @@ function registerBackendTool(def: McpToolDefinition): void {
   const inputSchema = schemaFromTool(def);
   const mutating = Boolean(def.mutating);
   const description = mutating
-    ? `${def.description} [WRITES DATA — confirm with the coach before calling.]`
+    ? `${def.description} [WRITES DATA — ask the coach first, then call with confirm: true.]`
     : def.description;
 
   server.registerTool(
