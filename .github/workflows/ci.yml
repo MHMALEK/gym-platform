@@ -24,6 +24,9 @@ jobs:
           cache-dependency-path: |
             backend/requirements.txt
             backend/requirements-dev.txt
+      - name: Vercel function installs the same dependencies
+        run: diff <(sort ../requirements.txt) <(sort requirements.txt)
+        shell: bash
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest -q
 
