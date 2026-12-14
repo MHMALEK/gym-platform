@@ -2,13 +2,13 @@
 
 All-in-one coaching platform: **coach dashboard** (web + mobile), **client portal** (web + mobile), and a **REST API** (FastAPI). Manage clients, membership products, custom exercises, training plans, nutrition templates, invoices, messaging, and client workout logging.
 
-Auth is **Firebase** in production. Local development uses **dev bypass** (no Firebase required).
+Auth, Postgres and media storage run on **Supabase** in production. Local development uses **dev bypass** (no Supabase required).
 
 ## Live demo
 
 [https://gym-platform-zeta-flax.vercel.app](https://gym-platform-zeta-flax.vercel.app)
 
-The public site is a shared demo on Vercel’s free plan, with Postgres on Supabase’s free plan. Open **Coach login** and choose **Continue (dev login)**. There is no Firebase project on this deployment, so email/password sign-up is not wired up. Anyone using that button shares the same demo workspace.
+The public site is a shared demo on Vercel’s free plan, with Postgres on Supabase’s free plan. Open **Coach login** and choose **Continue (dev login)**. The demo has no real sign-up; it only uses dev login. Anyone using that button shares the same demo workspace.
 
 The licensed Hub landing assets are not in git, so the public homepage is the built-in landing page. Local `npm run dev` still uses the Hub landing when those assets are on your machine.
 
@@ -114,7 +114,11 @@ Requires `OPENAI_API_KEY` in `backend/.env`. OpenAI-compatible providers (e.g. *
 | Dashboard AI digest | Dashboard |
 | MCP `coach_assistant` | [`mcp/README.md`](mcp/README.md) |
 
-Without a key, AI endpoints return **503** — safe to skip in demos.
+Without a key, AI endpoints return **503** — safe to skip in demos. Upstream failures and timeouts return **502**.
+
+Model per feature: `OPENAI_MODEL` (plan draft), `OPENAI_CHAT_MODEL` (assistant), `OPENAI_DIGEST_MODEL` (dashboard digest).
+
+**Live eval** (spends real API credit, a few cents per run): `cd backend && OPENAI_API_KEY=... python -m evals.ai_eval --chat-model gpt-4.1-mini --draft-model gpt-4.1-nano`. It seeds a throwaway demo workspace, runs 25 scenarios (English and Persian) and reports pass rate, p95 latency and cost per request.
 
 ## Payments
 
@@ -184,6 +188,8 @@ Business data (clients, invoices, memberships) is **not** seeded by migrations �
 ## Docs index
 
 - [`DEMO.md`](DEMO.md) — demo setup, scripted walkthrough, troubleshooting
+- [`docs/operations.md`](docs/operations.md) — release, migrations, smoke test, backups, rollback
+- [`docs/coach-guide.md`](docs/coach-guide.md) — one-page guide for coaches
 - [`frontend/README.md`](frontend/README.md) — coach web + client portal dev notes
 - [`client-mobile/README.md`](client-mobile/README.md) — Expo client app setup
 - [`mcp/README.md`](mcp/README.md) — MCP server for Cursor / Claude Desktop
