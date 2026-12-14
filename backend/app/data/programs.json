@@ -1,0 +1,898 @@
+[
+ {
+  "code": "beginner_full_body_3x",
+  "name": "Beginner full body (3×/week)",
+  "venue_type": "commercial_gym",
+  "description": "Three full-body sessions a week built on the main lifts. Add a little weight when every set feels solid.",
+  "days": [
+   {
+    "title": "Day A",
+    "notes": "Rest at least one day between sessions. Leave 2–3 reps in reserve.",
+    "items": [
+     {
+      "code": "goblet_squat",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 90
+     },
+     {
+      "code": "db_bench_press",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 90
+     },
+     {
+      "code": "lat_pulldown",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 75
+     },
+     {
+      "code": "db_romanian_deadlift",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 90
+     },
+     {
+      "code": "plank",
+      "sets": 3,
+      "duration_sec": 30,
+      "rest_sec": 45
+     }
+    ]
+   },
+   {
+    "title": "Day B",
+    "notes": "Same effort as Day A: smooth reps, no grinding.",
+    "items": [
+     {
+      "code": "leg_press",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 90
+     },
+     {
+      "code": "machine_shoulder_press",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 75
+     },
+     {
+      "code": "seated_cable_row",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 75
+     },
+     {
+      "code": "glute_bridge",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 60
+     },
+     {
+      "code": "dead_bug",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 45,
+      "notes": "10 per side"
+     }
+    ]
+   },
+   {
+    "title": "Day C",
+    "notes": "Finish with an easy 10-minute walk or bike.",
+    "items": [
+     {
+      "code": "back_squat",
+      "sets": 3,
+      "reps": 8,
+      "rest_sec": 120
+     },
+     {
+      "code": "incline_db_bench_press",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 90
+     },
+     {
+      "code": "one_arm_db_row",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 60,
+      "notes": "10 per arm"
+     },
+     {
+      "code": "db_reverse_lunge",
+      "sets": 2,
+      "reps": 10,
+      "rest_sec": 60,
+      "notes": "10 per leg"
+     },
+     {
+      "code": "side_plank",
+      "sets": 2,
+      "duration_sec": 25,
+      "rest_sec": 30,
+      "notes": "Each side"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "upper_lower_4x",
+  "name": "Upper / lower (4×/week)",
+  "venue_type": "commercial_gym",
+  "description": "Two upper and two lower days. The first of each pair is heavier, the second has more volume.",
+  "days": [
+   {
+    "title": "Upper 1 – strength",
+    "notes": "Heavy: 2 reps in reserve on the first two lifts.",
+    "items": [
+     {
+      "code": "barbell_bench_press",
+      "sets": 4,
+      "reps": 6,
+      "rest_sec": 150
+     },
+     {
+      "code": "barbell_row",
+      "sets": 4,
+      "reps": 6,
+      "rest_sec": 120
+     },
+     {
+      "code": "overhead_press",
+      "sets": 3,
+      "reps": 8,
+      "rest_sec": 120
+     },
+     {
+      "code": "lat_pulldown",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 90
+     },
+     {
+      "code": "barbell_curl",
+      "sets": 2,
+      "reps": 10,
+      "rest_sec": 60
+     },
+     {
+      "code": "cable_triceps_pushdown",
+      "sets": 2,
+      "reps": 12,
+      "rest_sec": 60
+     }
+    ]
+   },
+   {
+    "title": "Lower 1 – strength",
+    "notes": "Warm up the squat with 3–4 lighter sets.",
+    "items": [
+     {
+      "code": "back_squat",
+      "sets": 4,
+      "reps": 6,
+      "rest_sec": 180
+     },
+     {
+      "code": "romanian_deadlift",
+      "sets": 3,
+      "reps": 8,
+      "rest_sec": 150
+     },
+     {
+      "code": "leg_press",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 120
+     },
+     {
+      "code": "lying_leg_curl",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 75
+     },
+     {
+      "code": "standing_calf_raise_machine",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 60
+     }
+    ]
+   },
+   {
+    "title": "Upper 2 – volume",
+    "notes": "Moderate loads, controlled tempo.",
+    "items": [
+     {
+      "code": "incline_db_bench_press",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 90
+     },
+     {
+      "code": "chest_supported_db_row",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 90
+     },
+     {
+      "code": "db_lateral_raise",
+      "sets": 3,
+      "reps": 15,
+      "rest_sec": 60
+     },
+     {
+      "code": "cable_fly",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 60
+     },
+     {
+      "code": "face_pull",
+      "sets": 3,
+      "reps": 15,
+      "rest_sec": 60
+     },
+     {
+      "code": "hammer_curl",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 60
+     }
+    ]
+   },
+   {
+    "title": "Lower 2 – volume",
+    "notes": "Keep 2–3 reps in reserve on the lunges.",
+    "items": [
+     {
+      "code": "db_bulgarian_split_squat",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 90,
+      "notes": "10 per leg"
+     },
+     {
+      "code": "barbell_hip_thrust",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 120
+     },
+     {
+      "code": "leg_extension",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 60
+     },
+     {
+      "code": "seated_leg_curl",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 60
+     },
+     {
+      "code": "hanging_knee_raise",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "push_pull_legs_6x",
+  "name": "Push / pull / legs (6×/week)",
+  "venue_type": "commercial_gym",
+  "description": "Run the three days twice a week. For lifters with at least a year of consistent training.",
+  "days": [
+   {
+    "title": "Push",
+    "notes": "Chest, shoulders, triceps.",
+    "items": [
+     {
+      "code": "barbell_bench_press",
+      "sets": 4,
+      "reps": 6,
+      "rest_sec": 150
+     },
+     {
+      "code": "db_shoulder_press",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 90
+     },
+     {
+      "code": "incline_db_bench_press",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 90
+     },
+     {
+      "code": "db_lateral_raise",
+      "sets": 3,
+      "reps": 15,
+      "rest_sec": 60
+     },
+     {
+      "code": "cable_triceps_pushdown",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 60
+     },
+     {
+      "code": "db_overhead_triceps_extension",
+      "sets": 2,
+      "reps": 12,
+      "rest_sec": 60
+     }
+    ]
+   },
+   {
+    "title": "Pull",
+    "notes": "Back, rear delts, biceps.",
+    "items": [
+     {
+      "code": "conventional_deadlift",
+      "sets": 3,
+      "reps": 5,
+      "rest_sec": 180
+     },
+     {
+      "code": "pull_up",
+      "sets": 3,
+      "reps": 8,
+      "rest_sec": 120,
+      "notes": "Use the assisted machine if needed"
+     },
+     {
+      "code": "seated_cable_row",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 90
+     },
+     {
+      "code": "face_pull",
+      "sets": 3,
+      "reps": 15,
+      "rest_sec": 60
+     },
+     {
+      "code": "barbell_curl",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 60
+     },
+     {
+      "code": "hammer_curl",
+      "sets": 2,
+      "reps": 12,
+      "rest_sec": 60
+     }
+    ]
+   },
+   {
+    "title": "Legs",
+    "notes": "Quads, hamstrings, glutes, calves.",
+    "items": [
+     {
+      "code": "back_squat",
+      "sets": 4,
+      "reps": 6,
+      "rest_sec": 180
+     },
+     {
+      "code": "romanian_deadlift",
+      "sets": 3,
+      "reps": 8,
+      "rest_sec": 150
+     },
+     {
+      "code": "leg_press",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 120
+     },
+     {
+      "code": "seated_leg_curl",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 75
+     },
+     {
+      "code": "db_walking_lunge",
+      "sets": 2,
+      "reps": 12,
+      "rest_sec": 90,
+      "notes": "12 per leg"
+     },
+     {
+      "code": "seated_calf_raise",
+      "sets": 4,
+      "reps": 12,
+      "rest_sec": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "home_dumbbell_3x",
+  "name": "Home dumbbells (3×/week)",
+  "venue_type": "home",
+  "description": "Full body with a pair of adjustable dumbbells and a bench or sturdy chair.",
+  "days": [
+   {
+    "title": "Day 1",
+    "notes": "Pick a weight you could lift 2–3 more times.",
+    "items": [
+     {
+      "code": "goblet_squat",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 75
+     },
+     {
+      "code": "db_floor_press",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 75
+     },
+     {
+      "code": "one_arm_db_row",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 60,
+      "notes": "Per arm"
+     },
+     {
+      "code": "db_romanian_deadlift",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 75
+     },
+     {
+      "code": "dead_bug",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 45
+     }
+    ]
+   },
+   {
+    "title": "Day 2",
+    "notes": "Short rests; keep moving.",
+    "items": [
+     {
+      "code": "db_reverse_lunge",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 60,
+      "notes": "Per leg"
+     },
+     {
+      "code": "db_shoulder_press",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 75
+     },
+     {
+      "code": "renegade_row",
+      "sets": 3,
+      "reps": 8,
+      "rest_sec": 75,
+      "notes": "Per arm"
+     },
+     {
+      "code": "db_hip_thrust",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 60
+     },
+     {
+      "code": "side_plank",
+      "sets": 2,
+      "duration_sec": 30,
+      "rest_sec": 30,
+      "notes": "Each side"
+     }
+    ]
+   },
+   {
+    "title": "Day 3",
+    "notes": "Finish with 5 minutes of mobility.",
+    "items": [
+     {
+      "code": "db_bulgarian_split_squat",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 75,
+      "notes": "Per leg"
+     },
+     {
+      "code": "db_bench_press",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 75
+     },
+     {
+      "code": "db_pullover",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 60
+     },
+     {
+      "code": "db_bicep_curl",
+      "sets": 2,
+      "reps": 12,
+      "rest_sec": 45
+     },
+     {
+      "code": "db_overhead_triceps_extension",
+      "sets": 2,
+      "reps": 12,
+      "rest_sec": 45
+     },
+     {
+      "code": "db_farmer_carry",
+      "sets": 3,
+      "duration_sec": 40,
+      "rest_sec": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "bodyweight_only",
+  "name": "Bodyweight only (3×/week)",
+  "venue_type": "home",
+  "description": "No equipment beyond a door frame bar or a sturdy table for rows. Progress by moving to the harder variation.",
+  "days": [
+   {
+    "title": "Day 1",
+    "notes": "Stop each set one or two reps before form breaks.",
+    "items": [
+     {
+      "code": "bodyweight_squat",
+      "sets": 3,
+      "reps": 15,
+      "rest_sec": 60
+     },
+     {
+      "code": "push_up",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 60,
+      "notes": "Incline push-ups if needed"
+     },
+     {
+      "code": "inverted_row",
+      "sets": 3,
+      "reps": 8,
+      "rest_sec": 75
+     },
+     {
+      "code": "glute_bridge",
+      "sets": 3,
+      "reps": 15,
+      "rest_sec": 45
+     },
+     {
+      "code": "plank",
+      "sets": 3,
+      "duration_sec": 30,
+      "rest_sec": 30
+     }
+    ]
+   },
+   {
+    "title": "Day 2",
+    "notes": "Control the lowering phase on every rep.",
+    "items": [
+     {
+      "code": "reverse_lunge",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 60,
+      "notes": "Per leg"
+     },
+     {
+      "code": "pike_push_up",
+      "sets": 3,
+      "reps": 8,
+      "rest_sec": 75
+     },
+     {
+      "code": "chin_up",
+      "sets": 3,
+      "reps": 5,
+      "rest_sec": 90,
+      "notes": "Or slow negatives"
+     },
+     {
+      "code": "single_leg_glute_bridge",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 45,
+      "notes": "Per leg"
+     },
+     {
+      "code": "hollow_body_hold",
+      "sets": 3,
+      "duration_sec": 20,
+      "rest_sec": 40
+     }
+    ]
+   },
+   {
+    "title": "Day 3",
+    "notes": "Faster pace today.",
+    "items": [
+     {
+      "code": "jump_squat",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 60
+     },
+     {
+      "code": "diamond_push_up",
+      "sets": 3,
+      "reps": 8,
+      "rest_sec": 60
+     },
+     {
+      "code": "superman",
+      "sets": 3,
+      "duration_sec": 20,
+      "rest_sec": 40
+     },
+     {
+      "code": "walking_lunge",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 60,
+      "notes": "Per leg"
+     },
+     {
+      "code": "mountain_climber",
+      "sets": 3,
+      "duration_sec": 30,
+      "rest_sec": 30
+     },
+     {
+      "code": "side_plank",
+      "sets": 2,
+      "duration_sec": 25,
+      "rest_sec": 30,
+      "notes": "Each side"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "fat_loss_circuits",
+  "name": "Conditioning circuits (3×/week)",
+  "venue_type": "mixed",
+  "description": "Work for the time given, move straight to the next exercise, rest 90 seconds after each round. Three to four rounds.",
+  "days": [
+   {
+    "title": "Circuit A",
+    "notes": "3–4 rounds. Rest 90 s between rounds.",
+    "items": [
+     {
+      "code": "kb_swing",
+      "sets": 1,
+      "duration_sec": 40,
+      "rest_sec": 15
+     },
+     {
+      "code": "push_up",
+      "sets": 1,
+      "duration_sec": 40,
+      "rest_sec": 15
+     },
+     {
+      "code": "goblet_squat",
+      "sets": 1,
+      "duration_sec": 40,
+      "rest_sec": 15
+     },
+     {
+      "code": "rowing_machine",
+      "sets": 1,
+      "duration_sec": 60,
+      "rest_sec": 15
+     },
+     {
+      "code": "mountain_climber",
+      "sets": 1,
+      "duration_sec": 30,
+      "rest_sec": 90
+     }
+    ]
+   },
+   {
+    "title": "Circuit B",
+    "notes": "3–4 rounds. Rest 90 s between rounds.",
+    "items": [
+     {
+      "code": "db_reverse_lunge",
+      "sets": 1,
+      "duration_sec": 40,
+      "rest_sec": 15
+     },
+     {
+      "code": "renegade_row",
+      "sets": 1,
+      "duration_sec": 40,
+      "rest_sec": 15
+     },
+     {
+      "code": "jumping_jacks",
+      "sets": 1,
+      "duration_sec": 40,
+      "rest_sec": 15
+     },
+     {
+      "code": "db_shoulder_press",
+      "sets": 1,
+      "duration_sec": 40,
+      "rest_sec": 15
+     },
+     {
+      "code": "plank",
+      "sets": 1,
+      "duration_sec": 40,
+      "rest_sec": 90
+     }
+    ]
+   },
+   {
+    "title": "Intervals",
+    "notes": "Easy 5 min warm-up, then 8 rounds of hard/easy, then cool down.",
+    "items": [
+     {
+      "code": "air_bike",
+      "sets": 8,
+      "duration_sec": 20,
+      "rest_sec": 40,
+      "notes": "Hard 20 s, easy 40 s"
+     },
+     {
+      "code": "incline_walk",
+      "sets": 1,
+      "duration_sec": 900,
+      "notes": "Steady pace you can talk at"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "glutes_lower_body",
+  "name": "Glutes and lower body (3×/week)",
+  "venue_type": "commercial_gym",
+  "description": "Lower-body focus with an upper-body day to keep things balanced.",
+  "days": [
+   {
+    "title": "Glutes and hamstrings",
+    "notes": "Pause one second at the top of every thrust.",
+    "items": [
+     {
+      "code": "barbell_hip_thrust",
+      "sets": 4,
+      "reps": 10,
+      "rest_sec": 120
+     },
+     {
+      "code": "romanian_deadlift",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 120
+     },
+     {
+      "code": "cable_pull_through",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 75
+     },
+     {
+      "code": "lying_leg_curl",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 60
+     },
+     {
+      "code": "band_lateral_walk",
+      "sets": 3,
+      "reps": 15,
+      "rest_sec": 45,
+      "notes": "15 steps each way"
+     }
+    ]
+   },
+   {
+    "title": "Upper body",
+    "notes": "Moderate effort.",
+    "items": [
+     {
+      "code": "lat_pulldown",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 90
+     },
+     {
+      "code": "db_bench_press",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 90
+     },
+     {
+      "code": "seated_cable_row",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 75
+     },
+     {
+      "code": "db_lateral_raise",
+      "sets": 3,
+      "reps": 15,
+      "rest_sec": 60
+     },
+     {
+      "code": "pallof_press",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 45,
+      "notes": "Per side"
+     }
+    ]
+   },
+   {
+    "title": "Glutes and quads",
+    "notes": "Stay upright on the split squats to bias the quads; lean slightly to bias the glutes.",
+    "items": [
+     {
+      "code": "db_bulgarian_split_squat",
+      "sets": 3,
+      "reps": 10,
+      "rest_sec": 90,
+      "notes": "Per leg"
+     },
+     {
+      "code": "leg_press",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 90
+     },
+     {
+      "code": "cable_glute_kickback",
+      "sets": 3,
+      "reps": 12,
+      "rest_sec": 45,
+      "notes": "Per leg"
+     },
+     {
+      "code": "hip_abduction_machine",
+      "sets": 3,
+      "reps": 15,
+      "rest_sec": 45
+     },
+     {
+      "code": "db_step_up",
+      "sets": 2,
+      "reps": 10,
+      "rest_sec": 60,
+      "notes": "Per leg"
+     }
+    ]
+   }
+  ]
+ }
+]

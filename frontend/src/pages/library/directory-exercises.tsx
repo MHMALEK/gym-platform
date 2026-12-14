@@ -44,9 +44,10 @@ export function DirectoryExercisesPage() {
     (nextQ: string, nextVenue?: string, nextCategory = category, nextEquipment = equipment, nextMuscle = muscleGroupId) => {
       const f: { field: string; operator: "eq"; value: string }[] = [];
       if (nextQ.trim()) f.push({ field: "q", operator: "eq", value: nextQ.trim() });
-      if (nextVenue) f.push({ field: "venue_type", operator: "eq", value: nextVenue });
-      if (nextCategory.trim()) f.push({ field: "category", operator: "eq", value: nextCategory.trim() });
-      if (nextEquipment.trim()) f.push({ field: "equipment", operator: "eq", value: nextEquipment.trim() });
+      // "Home" means anything that works at home, which includes exercises marked for both.
+      if (nextVenue) f.push({ field: "venue_compat", operator: "eq", value: nextVenue });
+      if (nextCategory) f.push({ field: "category", operator: "eq", value: nextCategory });
+      if (nextEquipment) f.push({ field: "equipment", operator: "eq", value: nextEquipment });
       if (nextMuscle) f.push({ field: "muscle_group_id", operator: "eq", value: nextMuscle });
       setFilters(f, "replace");
     },
@@ -54,10 +55,11 @@ export function DirectoryExercisesPage() {
   );
 
   const venueFilterOptions = [
-    { value: "both", label: t("workouts.venue.both") },
-    { value: "home", label: t("workouts.venue.home") },
-    { value: "commercial_gym", label: t("workouts.venue.commercial_gym") },
+    { value: "home", label: t("library.venueHome") },
+    { value: "commercial_gym", label: t("library.venueGym") },
   ];
+  const categoryOptions = CATEGORIES.map((c) => ({ value: c, label: t(`library.categories.${c}`) }));
+  const equipmentOptions = EQUIPMENT.map((c) => ({ value: c, label: t(`library.equipmentTypes.${c}`) }));
 
   const copyToMine = useCallback(
     async (id: number) => {
@@ -108,74 +110,44 @@ export function DirectoryExercisesPage() {
               }}
               sx={{ maxWidth: 360 }}
             />
-            <TextField
-              size="small"
-              label="Category"
+            <FilterSelect
+              label={t("library.filterCategory")}
               value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") applyFilters(q, venue);
+              options={categoryOptions}
+              onChange={(v) => {
+                setCategory(v);
+                applyFilters(q, venue, v);
               }}
-              sx={{ width: 150 }}
             />
-            <TextField
-              size="small"
-              label="Equipment"
+            <FilterSelect
+              label={t("library.filterEquipment")}
               value={equipment}
-              onChange={(e) => setEquipment(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") applyFilters(q, venue);
+              options={equipmentOptions}
+              onChange={(v) => {
+                setEquipment(v);
+                applyFilters(q, venue, category, v);
               }}
-              sx={{ width: 160 }}
             />
-            <FormControl size="small" sx={{ minWidth: 200 }}>
-              <InputLabel id="dir-ex-venue">{t("library.filterVenue")}</InputLabel>
-              <Select
-                labelId="dir-ex-venue"
-                label={t("library.filterVenue")}
-                value={venue ?? ""}
-                displayEmpty
-                onChange={(e) => {
-                  const v = e.target.value as string | undefined;
-                  const next = v || undefined;
-                  setVenue(next);
-                  applyFilters(q, next);
-                }}
-              >
-                <MenuItem value="">
-                  <em>—</em>
-                </MenuItem>
-                {venueFilterOptions.map((o) => (
-                  <MenuItem key={o.value} value={o.value}>
-                    {o.label}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-            <FormControl size="small" sx={{ minWidth: 200 }}>
-              <InputLabel id="dir-ex-muscle">Muscle</InputLabel>
-              <Select
-                labelId="dir-ex-muscle"
-                label="Muscle"
-                value={muscleGroupId}
-                onChange={(e) => {
-                  const next = e.target.value;
-                  setMuscleGroupId(next);
-                  applyFilters(q, venue, category, equipment, next);
-                }}
-              >
-                <MenuItem value="">
-                  <em>—</em>
-                </MenuItem>
-                {(muscleGroups?.data ?? []).map((row) => (
-                  <MenuItem key={row.id as number} value={String(row.id)}>
-                    {String(row.label)}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
+            <FilterSelect
+              label={t("library.filterVenue")}
+              value={venue ?? ""}
+              options={venueFilterOptions}
+              onChange={(v) => {
+                setVenue(v || undefined);
+                applyFilters(q, v || undefined);
+              }}
+            />
+            <FilterSelect
+              label={t("library.filterMuscle")}
+              value={muscleGroupId}
+              options={(muscleGroups?.data ?? []).map((row) => ({ value: String(row.id), label: String(row.label) }))}
+              onChange={(v) => {
+                setMuscleGroupId(v);
+                applyFilters(q, venue, category, equipment, v);
+              }}
+            />
             <Button variant="contained" onClick={() => applyFilters(q, venue)}>
-              Apply
+              {t("library.search")}
             </Button>
           </Stack>
           <Link to="/exercises">{t("library.goToMyExercises")}</Link>
@@ -192,5 +164,37 @@ export function DirectoryExercisesPage() {
         />
       </Stack>
     </List>
+  );
+}
+
+const CATEGORIES = ["strength", "core", "cardio", "conditioning", "mobility"] as const;
+const EQUIPMENT = ["barbell", "dumbbell", "machine", "cable", "kettlebell", "band", "bodyweight", "cardio_machine", "other"] as const;
+
+function FilterSelect({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  options: { value: string; label: string }[];
+  onChange: (value: string) => void;
+}) {
+  const id = `dir-ex-${label.replace(/\W+/g, "-").toLowerCase()}`;
+  return (
+    <FormControl size="small" sx={{ minWidth: 160 }}>
+      <InputLabel id={id}>{label}</InputLabel>
+      <Select labelId={id} label={label} value={value} onChange={(e) => onChange(String(e.target.value))}>
+        <MenuItem value="">
+          <em>—</em>
+        </MenuItem>
+        {options.map((o) => (
+          <MenuItem key={o.value} value={o.value}>
+            {o.label}
+          </MenuItem>
+        ))}
+      </Select>
+    </FormControl>
   );
 }

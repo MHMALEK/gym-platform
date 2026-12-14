@@ -1,0 +1,4521 @@
+[
+ {
+  "code": "back_squat",
+  "name": "Barbell back squat",
+  "equipment": "barbell",
+  "description": "A squat with the bar resting across your upper back, lowering until your thighs are at least parallel to the floor. It builds strength in the thighs and hips.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "adductors",
+   "hamstrings",
+   "core",
+   "lower_back"
+  ],
+  "setup_notes": "Set the bar at upper-chest height in a rack and duck under it so it rests on your upper traps. Unrack, step back, and set your feet about shoulder-width apart with toes turned out slightly.",
+  "instructions": [
+   "Take a big breath and brace your midsection.",
+   "Push your hips back and bend your knees together.",
+   "Lower until your thighs are parallel or just below.",
+   "Drive up through the whole foot, keeping your chest tall.",
+   "Lock out the hips and reset before the next rep."
+  ],
+  "correct_form_cues": "Knees track over your toes. Keep your chest up and back flat. Keep your whole foot planted.",
+  "tips": "Pause for a second at the bottom to build control and strength out of the hole. Breathe in at the top and hold through the rep.",
+  "common_mistakes": "Knees caving inward. Heels lifting off the floor. Hips shooting up faster than the chest on the way up.",
+  "safety_notes": "Set the safety pins just below your bottom position so you can drop the bar safely if you fail a rep.",
+  "video_query": "barbell back squat form"
+ },
+ {
+  "code": "front_squat",
+  "name": "Barbell front squat",
+  "equipment": "barbell",
+  "description": "A squat with the bar held on the front of your shoulders in a front-rack position. It places more demand on the quads and upper back than a back squat.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "advanced",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "core",
+   "upper_back",
+   "adductors"
+  ],
+  "setup_notes": "Set the bar at mid-chest height and rest it on your front delts with fingertips under the bar and elbows high. Stand with feet about shoulder-width apart.",
+  "instructions": [
+   "Unrack the bar and step back.",
+   "Brace and drop straight down between your hips, elbows pointing forward.",
+   "Lower until your thighs are at least parallel.",
+   "Drive up while keeping your elbows high and torso upright.",
+   "Stand fully and reset."
+  ],
+  "correct_form_cues": "Elbows stay high. Torso stays tall. Knees push out over your toes.",
+  "tips": "If your wrists are tight, use a lighter load or lifting straps in a cross-grip rack position. Work on upper-back and ankle mobility to hold depth.",
+  "common_mistakes": "Elbows dropping so the bar rolls forward. Rounding the upper back. Heels coming off the floor.",
+  "safety_notes": "Keep the bar close to your throat without pressing on it and be ready to let it roll forward off your shoulders if you fail.",
+  "video_query": "barbell front squat form"
+ },
+ {
+  "code": "conventional_deadlift",
+  "name": "Conventional deadlift",
+  "equipment": "barbell",
+  "description": "A hip-hinge lift where you pull a loaded barbell from the floor to a standing position with your hands just outside your legs. It trains the whole back of the body and your grip.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "glutes",
+   "hamstrings",
+   "lower_back"
+  ],
+  "secondary_muscles": [
+   "quads",
+   "lats",
+   "traps",
+   "forearms"
+  ],
+  "setup_notes": "Stand with the bar over the middle of your feet and feet about hip-width apart. Hinge down and grip the bar just outside your knees.",
+  "instructions": [
+   "Pull the slack out of the bar and brace your core.",
+   "Push the floor away with your legs while keeping your back flat.",
+   "Drag the bar close to your legs past the knees.",
+   "Stand tall by squeezing your glutes at the top.",
+   "Lower the bar under control by hinging at the hips first."
+  ],
+  "correct_form_cues": "Bar stays in contact with your legs. Back stays flat. Lats stay tight.",
+  "tips": "Think of pushing the floor away rather than pulling the bar up. Use a mixed or hook grip once a double overhand grip limits you.",
+  "common_mistakes": "Bar drifting away from the body. Hips rising before the chest. Leaning back or hyperextending at lockout.",
+  "safety_notes": "Do not round your lower back under load; lower the weight if you lose a flat spine.",
+  "video_query": "conventional deadlift form"
+ },
+ {
+  "code": "romanian_deadlift",
+  "name": "Romanian deadlift",
+  "equipment": "barbell",
+  "description": "A hip hinge with soft knees where the barbell slides down your thighs while your hips travel back. It targets the hamstrings and glutes.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "hamstrings",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "lower_back",
+   "forearms",
+   "core",
+   "upper_back"
+  ],
+  "setup_notes": "Unrack or pick up the bar and stand with feet hip-width apart, holding it at hip height with an overhand grip. Keep a slight, fixed bend in your knees.",
+  "instructions": [
+   "Brace your core and pull your shoulder blades down.",
+   "Push your hips straight back while the bar slides down your thighs.",
+   "Lower until you feel a strong hamstring stretch, usually mid-shin.",
+   "Drive your hips forward to stand tall.",
+   "Squeeze your glutes at the top without leaning back."
+  ],
+  "correct_form_cues": "Hips go back, not down. Knees stay softly bent. Bar stays close to your legs.",
+  "tips": "Stop where your back would start to round; flexibility sets your range, not the floor. Keep a controlled lowering tempo of about two to three seconds.",
+  "common_mistakes": "Turning it into a squat by bending the knees more. Rounding the lower back. Letting the bar drift forward.",
+  "safety_notes": "Keep your spine neutral throughout and cut the range if your back starts to round.",
+  "video_query": "barbell romanian deadlift form"
+ },
+ {
+  "code": "sumo_deadlift",
+  "name": "Sumo deadlift",
+  "equipment": "barbell",
+  "description": "A deadlift with a wide stance and the hands inside the knees, so the torso stays more upright. It works the glutes, inner thighs and quads along with the back.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "glutes",
+   "quads",
+   "adductors"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "lower_back",
+   "upper_back",
+   "forearms"
+  ],
+  "setup_notes": "Stand with feet wide and toes pointed out, with the bar over mid-foot. Hinge down and grip the bar inside your knees with arms straight.",
+  "instructions": [
+   "Push your knees out over your toes and raise your chest.",
+   "Pull the slack out of the bar and brace.",
+   "Push the floor apart with your feet as you stand.",
+   "Keep the bar against your legs as you lock out.",
+   "Lower with control by pushing your hips back."
+  ],
+  "correct_form_cues": "Knees track out over toes. Chest stays up. Bar stays against your shins and thighs.",
+  "tips": "Pick a stance width that lets your shins stay near vertical at the start. Spread the floor apart rather than only lifting.",
+  "common_mistakes": "Hips shooting up first so the lift becomes a stiff-leg pull. Knees collapsing inward. Starting with the bar too far in front.",
+  "safety_notes": "Warm up the hips and adductors first, since the wide stance stresses the groin.",
+  "video_query": "sumo deadlift form"
+ },
+ {
+  "code": "barbell_bench_press",
+  "name": "Barbell bench press",
+  "equipment": "barbell",
+  "description": "A horizontal press where you lower a barbell to your chest while lying on a bench and press it back up. It builds the chest, front shoulders and triceps.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "chest",
+   "triceps",
+   "shoulders"
+  ],
+  "secondary_muscles": [],
+  "setup_notes": "Lie on the bench with eyes under the bar, feet flat on the floor, and shoulder blades pulled back and down. Grip the bar slightly wider than shoulder width.",
+  "instructions": [
+   "Unrack the bar and hold it over your shoulders.",
+   "Lower it under control to your mid-chest.",
+   "Keep your forearms vertical at the bottom.",
+   "Press the bar up and slightly back to the start.",
+   "Lock out your elbows and re-rack only when finished."
+  ],
+  "correct_form_cues": "Shoulder blades stay pinched. Feet stay planted. Wrists stay stacked over elbows.",
+  "tips": "Tuck your elbows to about 45 to 70 degrees from your torso. Use a spotter or safeties for heavy sets.",
+  "common_mistakes": "Bouncing the bar off the chest. Flaring elbows straight out. Lifting the hips off the bench.",
+  "safety_notes": "Use a spotter or set safety arms, and never use a thumbless grip.",
+  "video_query": "barbell bench press form"
+ },
+ {
+  "code": "incline_barbell_bench_press",
+  "name": "Incline barbell bench press",
+  "equipment": "barbell",
+  "description": "A bench press performed on an incline bench of about 30 degrees, shifting emphasis to the upper chest and front shoulders.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "chest",
+   "shoulders",
+   "triceps"
+  ],
+  "secondary_muscles": [],
+  "setup_notes": "Set the bench to about 30 degrees and lie back with eyes under the bar. Plant your feet and pull your shoulder blades together.",
+  "instructions": [
+   "Unrack the bar over your upper chest.",
+   "Lower it under control to your upper chest.",
+   "Keep your forearms vertical.",
+   "Press up until your elbows lock out.",
+   "Re-rack the bar when the set is done."
+  ],
+  "correct_form_cues": "Shoulder blades stay pinched. Bar touches the upper chest. Elbows sit slightly tucked.",
+  "tips": "A steeper incline makes it more of a shoulder press, so stay at 30 to 45 degrees. Start lighter than your flat bench.",
+  "common_mistakes": "Setting the bench too steep. Flaring elbows. Pressing the bar out in front of the shoulders.",
+  "safety_notes": "Use a spotter or safeties, since an incline bar path is harder to bail from.",
+  "video_query": "incline barbell bench press form"
+ },
+ {
+  "code": "close_grip_bench_press",
+  "name": "Close-grip bench press",
+  "equipment": "barbell",
+  "description": "A bench press with the hands about shoulder-width apart, which shifts more work to the triceps while still training the chest.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "triceps",
+   "chest"
+  ],
+  "secondary_muscles": [
+   "shoulders"
+  ],
+  "setup_notes": "Lie on the bench as for a regular press and grip the bar with hands about shoulder-width apart, not narrower. Pull your shoulder blades back.",
+  "instructions": [
+   "Unrack the bar over your chest.",
+   "Lower it to the lower chest with elbows close to your sides.",
+   "Pause briefly without bouncing.",
+   "Press the bar up until your arms are straight.",
+   "Keep your wrists straight throughout."
+  ],
+  "correct_form_cues": "Elbows stay tucked. Wrists stay stacked. Bar touches the lower chest.",
+  "tips": "Going too narrow stresses the wrists without helping much. Use it after your main press or as a heavy triceps builder.",
+  "common_mistakes": "Gripping too narrow. Flaring the elbows. Letting the wrists bend back.",
+  "safety_notes": "Use a spotter or safeties and keep a full grip with thumbs wrapped around the bar.",
+  "video_query": "close grip bench press form"
+ },
+ {
+  "code": "overhead_press",
+  "name": "Barbell overhead press",
+  "equipment": "barbell",
+  "description": "A standing press where you push a barbell from your shoulders to overhead. It builds the shoulders and triceps and requires a strong, braced trunk.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "shoulders",
+   "triceps"
+  ],
+  "secondary_muscles": [
+   "upper_back",
+   "core",
+   "chest"
+  ],
+  "setup_notes": "Set the bar at upper-chest height in a rack and grip it just outside shoulder width. Unrack with the bar on your front shoulders and stand with feet about hip-width apart.",
+  "instructions": [
+   "Squeeze your glutes and brace your abs.",
+   "Press the bar straight up, moving your head back slightly to clear your chin.",
+   "Push your head through once the bar passes your forehead.",
+   "Lock out with the bar over your mid-foot.",
+   "Lower back to your shoulders under control."
+  ],
+  "correct_form_cues": "Glutes and abs stay tight. Bar travels in a straight line. Ribs stay down.",
+  "tips": "Take a full breath at the shoulders and exhale after the sticking point. Lighten the load if you start leaning back.",
+  "common_mistakes": "Leaning back and turning it into an incline press. Flaring the ribs. Pressing the bar out in front.",
+  "safety_notes": "Brace your trunk so your lower back does not overarch under the load.",
+  "video_query": "barbell overhead press form"
+ },
+ {
+  "code": "push_press",
+  "name": "Push press",
+  "equipment": "barbell",
+  "description": "A press that uses a small leg dip and drive to launch the bar overhead, letting you handle more weight than a strict press. It trains the shoulders, triceps and leg drive.",
+  "category": "strength",
+  "exercise_type": "plyometric",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "shoulders",
+   "triceps"
+  ],
+  "secondary_muscles": [
+   "quads",
+   "glutes",
+   "core",
+   "upper_back"
+  ],
+  "setup_notes": "Hold the bar on your front shoulders at rack position with feet hip-width apart and elbows slightly in front of the bar.",
+  "instructions": [
+   "Dip a few inches by bending your knees, keeping your torso upright.",
+   "Drive up explosively through your legs.",
+   "Press the bar overhead as your legs extend.",
+   "Lock out with the bar over your mid-foot.",
+   "Lower the bar to your shoulders and reset."
+  ],
+  "correct_form_cues": "Dip straight down. Torso stays vertical. Legs finish extending before the arms take over.",
+  "tips": "Keep the dip short and fast. Do not try to press with your arms before the legs have driven the bar off your shoulders.",
+  "common_mistakes": "Dipping too deep. Leaning back during the drive. Pressing before the legs finish extending.",
+  "safety_notes": "Use a weight you can control overhead and drop the bar forward if you lose the lockout.",
+  "video_query": "barbell push press form"
+ },
+ {
+  "code": "barbell_row",
+  "name": "Barbell bent-over row",
+  "equipment": "barbell",
+  "description": "A bent-over pull where you row a barbell to your lower ribs while holding a flat back. It trains the lats, mid-back and rear shoulders.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "lats",
+   "upper_back"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "lower_back",
+   "forearms",
+   "shoulders"
+  ],
+  "setup_notes": "Stand with feet hip-width apart, hinge forward until your torso is about 45 degrees to the floor, and hold the bar with an overhand grip just outside your knees.",
+  "instructions": [
+   "Brace your core and keep your back flat.",
+   "Pull the bar toward your lower ribs, leading with your elbows.",
+   "Squeeze your shoulder blades together at the top.",
+   "Lower the bar under control until your arms are straight.",
+   "Keep your torso still throughout."
+  ],
+  "correct_form_cues": "Back stays flat. Elbows drive back. Torso angle stays fixed.",
+  "tips": "Keep the pull tight to your body and avoid yanking the weight. Drop the load if your torso starts rising with each rep.",
+  "common_mistakes": "Standing up as you pull. Rounding the lower back. Pulling the bar to the chest instead of the lower ribs.",
+  "safety_notes": "Keep a neutral spine and bend your knees slightly to protect your lower back.",
+  "video_query": "barbell bent over row form"
+ },
+ {
+  "code": "pendlay_row",
+  "name": "Pendlay row",
+  "equipment": "barbell",
+  "description": "A strict barbell row where the bar returns to the floor after each rep and your torso stays near parallel to the ground. It builds explosive pulling strength in the upper back.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "advanced",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "upper_back",
+   "lats"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "lower_back",
+   "shoulders",
+   "forearms"
+  ],
+  "setup_notes": "Stand with the bar over mid-foot and hinge until your back is about parallel to the floor. Grip the bar with an overhand grip outside your knees.",
+  "instructions": [
+   "Brace and keep your back flat.",
+   "Pull the bar explosively to your lower chest.",
+   "Keep your torso still and parallel to the floor.",
+   "Lower the bar to the floor under control.",
+   "Reset your position before the next rep."
+  ],
+  "correct_form_cues": "Back stays parallel. Bar returns to the floor each rep. Elbows drive up and back.",
+  "tips": "Treat each rep as a fresh start from a dead stop, which removes momentum. Use lighter loads than a standard bent-over row.",
+  "common_mistakes": "Standing up during the pull. Using hips to swing the bar. Rounding the back.",
+  "safety_notes": "Keep your back flat and use bumper plates so the bar sits at a safe height.",
+  "video_query": "pendlay row form"
+ },
+ {
+  "code": "barbell_hip_thrust",
+  "name": "Barbell hip thrust",
+  "equipment": "barbell",
+  "description": "A hip extension lift with your upper back on a bench and a barbell across your hips. It is one of the best exercises for building the glutes.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "quads",
+   "core",
+   "adductors"
+  ],
+  "setup_notes": "Sit on the floor with your upper back against the edge of a bench and roll the bar over your hips, using a pad. Place your feet flat about hip-width apart.",
+  "instructions": [
+   "Brace and tuck your chin slightly.",
+   "Drive through your heels to lift your hips.",
+   "Raise until your torso is parallel to the floor and your shins are vertical.",
+   "Squeeze your glutes for a second at the top.",
+   "Lower your hips under control."
+  ],
+  "correct_form_cues": "Ribs stay down. Shins end vertical. Chin stays tucked.",
+  "tips": "Place your feet so your shins are vertical at the top. Pause at the top for a full squeeze rather than arching your back.",
+  "common_mistakes": "Overarching the lower back at the top. Feet too far forward or back. Pushing through the toes.",
+  "safety_notes": "Use a pad on the bar and secure the bench so it cannot slide.",
+  "video_query": "barbell hip thrust form"
+ },
+ {
+  "code": "barbell_glute_bridge",
+  "name": "Barbell glute bridge",
+  "equipment": "barbell",
+  "description": "A hip extension done lying on the floor with a barbell across your hips. It trains the glutes with a shorter range than a hip thrust and is easier to set up.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "core",
+   "adductors"
+  ],
+  "setup_notes": "Lie on your back with knees bent and feet flat on the floor about hip-width apart. Roll a padded barbell over your hips and hold it in place.",
+  "instructions": [
+   "Brace your abs and press your lower back lightly into the floor.",
+   "Drive through your heels to lift your hips.",
+   "Squeeze your glutes at the top, with your body in a straight line from knees to shoulders.",
+   "Lower your hips back to the floor under control."
+  ],
+  "correct_form_cues": "Ribs stay down. Heels stay planted. Squeeze the glutes at the top.",
+  "tips": "Start with bodyweight to learn the pattern before loading. Pause at the top and avoid pushing through your lower back.",
+  "common_mistakes": "Arching the lower back to get height. Pushing through the toes. Letting the knees cave in.",
+  "safety_notes": "Use a thick pad and keep the bar centred on your hips to avoid pressure on the hip bones.",
+  "video_query": "barbell glute bridge form"
+ },
+ {
+  "code": "barbell_reverse_lunge",
+  "name": "Barbell reverse lunge",
+  "equipment": "barbell",
+  "description": "A lunge where you step backward with a barbell on your back and lower your rear knee toward the floor. It trains the quads and glutes while being easier on the front knee.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "adductors",
+   "core"
+  ],
+  "setup_notes": "Set the bar on your upper back as for a back squat, unrack it, and stand with feet hip-width apart with enough room behind you to step back.",
+  "instructions": [
+   "Brace and take a controlled step back.",
+   "Lower until your back knee nearly touches the floor.",
+   "Keep your front shin close to vertical and torso tall.",
+   "Push through your front foot to stand.",
+   "Return your feet together and repeat on the other leg."
+  ],
+  "correct_form_cues": "Torso stays upright. Front knee tracks over the toes. Back knee lowers straight down.",
+  "tips": "Take a long enough step so your front shin stays near vertical. Hold a rack or use lighter weight if balance is an issue.",
+  "common_mistakes": "Taking too short a step. Letting the front knee cave in. Pushing off the back foot instead of the front.",
+  "safety_notes": "Work inside a rack with safety pins set, and clear the space behind you first.",
+  "video_query": "barbell reverse lunge form"
+ },
+ {
+  "code": "barbell_curl",
+  "name": "Barbell curl",
+  "equipment": "barbell",
+  "description": "A standing curl where you bend your elbows to lift a barbell toward your shoulders. It is a basic builder for the biceps.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "biceps"
+  ],
+  "secondary_muscles": [
+   "forearms"
+  ],
+  "setup_notes": "Stand tall with feet hip-width apart, holding the bar with an underhand grip at about shoulder width and arms at your sides.",
+  "instructions": [
+   "Keep your elbows by your sides.",
+   "Curl the bar up toward your shoulders.",
+   "Squeeze your biceps at the top.",
+   "Lower under control until your arms are fully straight."
+  ],
+  "correct_form_cues": "Elbows stay pinned at your sides. Torso stays still. Wrists stay straight.",
+  "tips": "Lower for two to three seconds to keep tension on the biceps. Use a lighter weight if you need to swing to finish the rep.",
+  "common_mistakes": "Swinging the torso to lift the weight. Letting the elbows drift forward. Cutting the range at the bottom.",
+  "safety_notes": "Do not lean back to lift heavier loads, which strains the lower back.",
+  "video_query": "barbell bicep curl form"
+ },
+ {
+  "code": "ez_bar_skull_crusher",
+  "name": "EZ-bar skull crusher",
+  "equipment": "barbell",
+  "description": "A lying triceps extension where you lower an EZ-bar toward your forehead by bending only at the elbows. It isolates the triceps.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "triceps"
+  ],
+  "secondary_muscles": [
+   "shoulders"
+  ],
+  "setup_notes": "Lie on a flat bench with an EZ-bar held above your chest in a narrow overhand grip on the angled sections. Keep your feet flat on the floor.",
+  "instructions": [
+   "Start with your arms vertical over your shoulders.",
+   "Bend your elbows to lower the bar toward your forehead.",
+   "Keep your upper arms still and elbows pointing up.",
+   "Extend your elbows to return the bar to the start."
+  ],
+  "correct_form_cues": "Upper arms stay fixed. Elbows do not flare out. Lower under control.",
+  "tips": "Lowering slightly behind your head keeps tension on the triceps. Start light, as elbows can get sore if you load too fast.",
+  "common_mistakes": "Flaring the elbows. Letting the upper arms move back and forth. Using too much weight and bouncing.",
+  "safety_notes": "Control the bar close to your face and use a spotter for heavy sets.",
+  "video_query": "ez bar skull crusher form"
+ },
+ {
+  "code": "barbell_shrug",
+  "name": "Barbell shrug",
+  "equipment": "barbell",
+  "description": "A shrug with a barbell held in front of your thighs, lifting your shoulders straight up toward your ears. It builds the upper traps and grip.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "traps"
+  ],
+  "secondary_muscles": [
+   "forearms"
+  ],
+  "setup_notes": "Stand holding the bar with an overhand grip at about shoulder width, arms straight and bar resting against your thighs.",
+  "instructions": [
+   "Stand tall with a neutral neck.",
+   "Lift your shoulders straight up toward your ears.",
+   "Pause for a second at the top.",
+   "Lower your shoulders slowly to the start."
+  ],
+  "correct_form_cues": "Move straight up and down. Arms stay straight. Neck stays neutral.",
+  "tips": "Hold the top for a second and use straps if your grip limits the set. Keep the movement strict instead of rolling the shoulders.",
+  "common_mistakes": "Rolling the shoulders in circles. Bending the elbows to help lift. Using momentum from the legs.",
+  "safety_notes": "Keep your head neutral and do not jut your chin forward.",
+  "video_query": "barbell shrug form"
+ },
+ {
+  "code": "good_morning",
+  "name": "Good morning",
+  "equipment": "barbell",
+  "description": "A hip hinge with a barbell on your upper back, bending forward from the hips while keeping your back flat. It strengthens the hamstrings, glutes and lower back.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "advanced",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "hamstrings",
+   "glutes",
+   "lower_back"
+  ],
+  "secondary_muscles": [
+   "core"
+  ],
+  "setup_notes": "Set the bar on your upper back as for a squat and stand with feet shoulder-width apart and knees slightly bent.",
+  "instructions": [
+   "Brace your core and keep your chest up.",
+   "Push your hips straight back, letting your torso tip forward.",
+   "Lower until your torso is about parallel to the floor or you feel a hamstring stretch.",
+   "Drive your hips forward to stand tall."
+  ],
+  "correct_form_cues": "Hips go back. Spine stays neutral. Knees stay softly bent.",
+  "tips": "Start with just the bar or a light load, as the lever is long. Stop the descent when your back would start to round.",
+  "common_mistakes": "Rounding the lower back. Squatting the weight instead of hinging. Going too heavy too soon.",
+  "safety_notes": "Use light loads and set safety pins in case you need to dump the bar.",
+  "video_query": "barbell good morning form"
+ },
+ {
+  "code": "rack_pull",
+  "name": "Rack pull",
+  "equipment": "barbell",
+  "description": "A deadlift started from pins at about knee height, which allows heavy loading of the upper back and lockout. It trains the glutes, back and grip.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "glutes",
+   "lower_back",
+   "traps"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "upper_back",
+   "forearms",
+   "lats"
+  ],
+  "setup_notes": "Set the pins so the bar sits just below your knees. Stand with feet hip-width apart, hinge down and grip the bar just outside your legs.",
+  "instructions": [
+   "Pull the slack out of the bar and brace.",
+   "Drive your hips forward while keeping the bar close to your legs.",
+   "Stand tall and squeeze your glutes at the top.",
+   "Lower the bar under control back to the pins."
+  ],
+  "correct_form_cues": "Bar stays close to the legs. Back stays flat. Finish with a glute squeeze.",
+  "tips": "Use it to overload your lockout or work above a sticking point. Do not just load far past your regular deadlift.",
+  "common_mistakes": "Leaning back at the top. Rounding the upper back. Jerking the bar off the pins.",
+  "safety_notes": "Set the pins at a height you can control and keep a flat back when lowering.",
+  "video_query": "rack pull form"
+ },
+ {
+  "code": "barbell_calf_raise",
+  "name": "Barbell standing calf raise",
+  "equipment": "barbell",
+  "description": "A standing calf raise with a barbell across your upper back, rising onto your toes to train the calves.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "calves"
+  ],
+  "secondary_muscles": [],
+  "setup_notes": "Set the bar on your upper back as for a squat and stand with the balls of your feet on a low platform or plate, heels hanging off.",
+  "instructions": [
+   "Stand tall with knees nearly straight.",
+   "Lower your heels for a full stretch.",
+   "Rise as high onto your toes as you can.",
+   "Pause briefly at the top.",
+   "Lower slowly back down."
+  ],
+  "correct_form_cues": "Full stretch at the bottom. Full rise on the toes. Knees stay mostly straight.",
+  "tips": "Use a slow tempo and pause at both ends, because calves respond well to full range and higher reps.",
+  "common_mistakes": "Bouncing through the rep. Cutting the range short. Bending the knees to lift.",
+  "safety_notes": "Use a rack with safeties and take care when stepping on and off the platform.",
+  "video_query": "barbell standing calf raise form"
+ },
+ {
+  "code": "landmine_press",
+  "name": "Landmine press",
+  "equipment": "barbell",
+  "description": "A press where you push the free end of an angled barbell up and forward from your shoulder. It is easy on the shoulder joint and trains the front shoulders and triceps.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "shoulders",
+   "triceps"
+  ],
+  "secondary_muscles": [
+   "chest",
+   "core"
+  ],
+  "setup_notes": "Wedge one end of a barbell in a landmine or corner and hold the other end at your shoulder with one hand. Stand with feet hip-width apart, staggered if you like.",
+  "instructions": [
+   "Brace your core and keep your ribs down.",
+   "Press the bar up and forward until your arm is straight.",
+   "Pause briefly at the top.",
+   "Lower under control back to your shoulder."
+  ],
+  "correct_form_cues": "Ribs stay down. Press along the arc of the bar. Core stays braced.",
+  "tips": "Staggering the feet gives a stable base. Start light, as the angled path feels harder than it looks.",
+  "common_mistakes": "Leaning back to push. Twisting the torso. Letting the bar drift away from the shoulder.",
+  "safety_notes": "Make sure the end of the bar is secured in a landmine or corner so it cannot slip.",
+  "video_query": "landmine press form"
+ },
+ {
+  "code": "db_bench_press",
+  "name": "Dumbbell bench press",
+  "equipment": "dumbbell",
+  "description": "A flat bench press using dumbbells, which lets each arm work independently and gives a larger range of motion. It trains the chest, front shoulders and triceps.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "chest",
+   "triceps",
+   "shoulders"
+  ],
+  "secondary_muscles": [],
+  "setup_notes": "Sit on a flat bench with dumbbells on your thighs, lie back and bring them to chest level. Plant your feet and pull your shoulder blades together.",
+  "instructions": [
+   "Press the dumbbells up until your arms are straight.",
+   "Keep your wrists stacked over your elbows.",
+   "Lower the weights under control until your elbows are just below bench level.",
+   "Press back up in a slight arc."
+  ],
+  "correct_form_cues": "Shoulder blades stay pinched. Wrists stay straight. Elbows sit at about 45 degrees.",
+  "tips": "Kick the dumbbells up with your thighs when lying back to save your shoulders. Control the lowering, especially with heavier weights.",
+  "common_mistakes": "Flaring the elbows to 90 degrees. Letting the dumbbells drift too far apart. Bouncing at the bottom.",
+  "safety_notes": "Lower the dumbbells to your sides if you fail, and ask for a spotter on heavy sets.",
+  "video_query": "dumbbell bench press form"
+ },
+ {
+  "code": "incline_db_bench_press",
+  "name": "Incline dumbbell bench press",
+  "equipment": "dumbbell",
+  "description": "A dumbbell press on an incline bench of about 30 degrees, shifting the focus toward the upper chest and shoulders.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "chest",
+   "shoulders",
+   "triceps"
+  ],
+  "secondary_muscles": [],
+  "setup_notes": "Set the bench to about 30 degrees and sit with dumbbells on your thighs. Lie back, bring the weights to chest level and pull your shoulder blades back.",
+  "instructions": [
+   "Press the dumbbells up over your upper chest.",
+   "Lock out your arms without clanging the weights together.",
+   "Lower under control until your elbows are slightly below the bench.",
+   "Press back up in a slight arc."
+  ],
+  "correct_form_cues": "Shoulder blades stay pinched. Elbows stay tucked. Wrists stay stacked.",
+  "tips": "Keep the incline to 30 to 45 degrees so the chest still does the work. Use a smooth tempo of about two seconds down.",
+  "common_mistakes": "Setting the bench too steep. Flaring the elbows. Letting the dumbbells drift forward.",
+  "safety_notes": "Lower the weights to your thighs and sit up if you cannot finish a rep.",
+  "video_query": "incline dumbbell bench press form"
+ },
+ {
+  "code": "db_fly",
+  "name": "Dumbbell fly",
+  "equipment": "dumbbell",
+  "description": "A chest isolation move where you open your arms wide with dumbbells in a hugging arc while lying on a bench. It stretches and trains the chest.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "shoulders"
+  ],
+  "setup_notes": "Lie on a flat bench holding dumbbells over your chest with palms facing each other and a slight bend in your elbows.",
+  "instructions": [
+   "Keep a fixed soft bend in your elbows.",
+   "Lower the dumbbells out to your sides in a wide arc.",
+   "Stop when you feel a stretch across your chest.",
+   "Squeeze your chest to bring the weights back together over your chest."
+  ],
+  "correct_form_cues": "Elbows stay softly bent. Move in a wide arc. Shoulder blades stay pinched.",
+  "tips": "Use light weight and focus on the stretch. Imagine hugging a large tree through the whole rep.",
+  "common_mistakes": "Going too heavy. Straightening and bending the elbows like a press. Lowering too far past the shoulders.",
+  "safety_notes": "Use a light load and stop short if you feel pain at the front of your shoulder.",
+  "video_query": "dumbbell chest fly form"
+ },
+ {
+  "code": "db_shoulder_press",
+  "name": "Seated dumbbell shoulder press",
+  "equipment": "dumbbell",
+  "description": "A seated overhead press with dumbbells, working each arm on its own. It builds the shoulders and triceps.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "shoulders",
+   "triceps"
+  ],
+  "secondary_muscles": [
+   "upper_back",
+   "chest"
+  ],
+  "setup_notes": "Sit on a bench with back support set near vertical and hold the dumbbells at shoulder height with palms facing forward. Plant your feet.",
+  "instructions": [
+   "Brace your core and keep your back on the pad.",
+   "Press the dumbbells up until your arms are nearly straight.",
+   "Pause at the top with the weights over your shoulders.",
+   "Lower under control until they are level with your ears."
+  ],
+  "correct_form_cues": "Back stays against the pad. Wrists stay stacked. Press straight up.",
+  "tips": "Do not clang the weights at the top. Choose a weight that lets you keep your ribs down.",
+  "common_mistakes": "Arching the lower back. Letting the dumbbells drift forward. Cutting the range short at the bottom.",
+  "safety_notes": "Use a bench with back support and keep your ribs down to protect your lower back.",
+  "video_query": "seated dumbbell shoulder press form"
+ },
+ {
+  "code": "arnold_press",
+  "name": "Arnold press",
+  "equipment": "dumbbell",
+  "description": "A dumbbell press that rotates your palms from facing you to facing forward as you press up. It trains all three heads of the shoulder.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "upper_back"
+  ],
+  "setup_notes": "Sit upright holding dumbbells at chin height with palms facing you and elbows in front of your torso.",
+  "instructions": [
+   "Brace your core and sit tall.",
+   "Press the dumbbells up while rotating your palms to face forward.",
+   "Finish with your arms nearly straight overhead.",
+   "Lower by rotating your palms back to face you."
+  ],
+  "correct_form_cues": "Rotate smoothly with the press. Back stays against the pad. Do not shrug.",
+  "tips": "Use lighter weights than your standard press, since the rotation makes it more demanding. Move slowly to control the turn.",
+  "common_mistakes": "Using too much weight. Arching the back. Rushing the rotation.",
+  "safety_notes": "Start light to learn the rotation and keep your shoulders away from your ears.",
+  "video_query": "arnold press form"
+ },
+ {
+  "code": "db_lateral_raise",
+  "name": "Dumbbell lateral raise",
+  "equipment": "dumbbell",
+  "description": "An isolation raise where you lift dumbbells out to your sides to shoulder height. It builds the side delts.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "traps"
+  ],
+  "setup_notes": "Stand holding dumbbells at your sides with a slight bend in your elbows and a slight forward lean.",
+  "instructions": [
+   "Lift the dumbbells out to your sides.",
+   "Lead with your elbows, not your hands.",
+   "Stop when your arms reach about shoulder height.",
+   "Lower slowly back to your sides."
+  ],
+  "correct_form_cues": "Elbows lead the lift. Stop at shoulder height. Keep traps relaxed.",
+  "tips": "Use light weight and a slow lowering tempo. A small forward tilt of your hands keeps tension on the side delts.",
+  "common_mistakes": "Swinging the weights up with momentum. Shrugging the shoulders. Lifting the arms above shoulder height.",
+  "safety_notes": "Choose light weights and avoid jerking them up to protect your shoulders.",
+  "video_query": "dumbbell lateral raise form"
+ },
+ {
+  "code": "db_rear_delt_fly",
+  "name": "Bent-over dumbbell rear delt fly",
+  "equipment": "dumbbell",
+  "description": "A bent-over raise where you lift dumbbells out to the sides to train the rear delts and upper back.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "shoulders",
+   "upper_back"
+  ],
+  "secondary_muscles": [
+   "traps"
+  ],
+  "setup_notes": "Hinge forward at the hips until your torso is nearly parallel to the floor, holding dumbbells below your chest with a slight bend in your elbows.",
+  "instructions": [
+   "Keep your back flat and neck neutral.",
+   "Lift the dumbbells out to the sides.",
+   "Squeeze your shoulder blades together at the top.",
+   "Lower slowly back to the start."
+  ],
+  "correct_form_cues": "Back stays flat. Lead with the elbows. Neck stays neutral.",
+  "tips": "Go lighter than you think; the rear delts are small. Rest your head on an incline bench if you struggle to hold your position.",
+  "common_mistakes": "Using momentum to swing the weights. Rounding the back. Shrugging with the traps.",
+  "safety_notes": "Keep your spine neutral and use light weights while hinged forward.",
+  "video_query": "bent over dumbbell rear delt fly form"
+ },
+ {
+  "code": "one_arm_db_row",
+  "name": "One-arm dumbbell row",
+  "equipment": "dumbbell",
+  "description": "A single-arm row done with one hand and knee on a bench, pulling a dumbbell toward your hip. It trains the lats and upper back.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "lats",
+   "upper_back"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "shoulders",
+   "forearms",
+   "core"
+  ],
+  "setup_notes": "Place one hand and the same-side knee on a bench with your back flat, and hold a dumbbell in your free hand with your arm straight.",
+  "instructions": [
+   "Brace your core and keep your back flat.",
+   "Pull the dumbbell toward your hip, leading with your elbow.",
+   "Squeeze your shoulder blade toward your spine.",
+   "Lower until your arm is straight."
+  ],
+  "correct_form_cues": "Back stays flat. Elbow drives toward the hip. Do not twist the torso.",
+  "tips": "Think of pulling your elbow to your back pocket. Pause briefly at the top for a better lat squeeze.",
+  "common_mistakes": "Twisting the torso. Pulling toward the chest. Using momentum.",
+  "safety_notes": "Keep your back flat and your supporting hand firmly planted.",
+  "video_query": "one arm dumbbell row form"
+ },
+ {
+  "code": "chest_supported_db_row",
+  "name": "Chest-supported dumbbell row",
+  "equipment": "dumbbell",
+  "description": "A row done lying chest-down on an incline bench, which removes lower back strain and isolates the upper back.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "upper_back",
+   "lats"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "shoulders",
+   "forearms"
+  ],
+  "setup_notes": "Set a bench to a 30 to 45 degree incline and lie chest-down with your feet on the floor, holding dumbbells with arms straight.",
+  "instructions": [
+   "Keep your chest on the pad.",
+   "Pull the dumbbells toward your hips, leading with your elbows.",
+   "Squeeze your shoulder blades together at the top.",
+   "Lower slowly until your arms are straight."
+  ],
+  "correct_form_cues": "Chest stays on the pad. Elbows drive back. Neck stays neutral.",
+  "tips": "The support removes cheating, so use a slow tempo and a strong squeeze. Vary your elbow angle to bias the lats or upper back.",
+  "common_mistakes": "Lifting the chest off the pad. Shrugging the shoulders. Using momentum.",
+  "safety_notes": "Keep your neck neutral and keep your feet planted so you do not slip.",
+  "video_query": "chest supported dumbbell row form"
+ },
+ {
+  "code": "db_pullover",
+  "name": "Dumbbell pullover",
+  "equipment": "dumbbell",
+  "description": "A move where you lower a single dumbbell behind your head over a bench and bring it back over your chest. It works the lats and chest with a long stretch.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "lats",
+   "chest"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "core"
+  ],
+  "setup_notes": "Lie across or along a flat bench with your upper back supported, hips low, and hold one dumbbell with both hands over your chest.",
+  "instructions": [
+   "Keep a slight bend in your elbows.",
+   "Lower the dumbbell in an arc behind your head until you feel a stretch.",
+   "Brace your core so your ribs stay down.",
+   "Pull the dumbbell back over your chest."
+  ],
+  "correct_form_cues": "Elbows stay softly bent. Ribs stay down. Move in a smooth arc.",
+  "tips": "Use moderate weight and focus on the stretch. Breathe in on the way down and out on the way up.",
+  "common_mistakes": "Letting the ribs flare and the lower back arch. Bending the elbows too much. Going too heavy.",
+  "safety_notes": "Hold the dumbbell securely with both hands and use a weight you can control behind your head.",
+  "video_query": "dumbbell pullover form"
+ },
+ {
+  "code": "db_romanian_deadlift",
+  "name": "Dumbbell Romanian deadlift",
+  "equipment": "dumbbell",
+  "description": "A hip hinge with a dumbbell in each hand, sliding the weights down your thighs. It trains the hamstrings and glutes.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "hamstrings",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "lower_back",
+   "forearms",
+   "core"
+  ],
+  "setup_notes": "Stand with feet hip-width apart, holding dumbbells in front of your thighs with palms facing you and a soft bend in your knees.",
+  "instructions": [
+   "Brace your core and keep your back flat.",
+   "Push your hips back while the dumbbells slide down your legs.",
+   "Lower until you feel a stretch in your hamstrings.",
+   "Drive your hips forward to stand tall."
+  ],
+  "correct_form_cues": "Hips go back. Knees stay soft. Dumbbells stay close to your legs.",
+  "tips": "Think of closing a car door with your hips. Stop the lowering where your back would begin to round.",
+  "common_mistakes": "Rounding the back. Squatting down instead of hinging. Letting the weights drift away.",
+  "safety_notes": "Keep a neutral spine and reduce the range if you cannot hold it.",
+  "video_query": "dumbbell romanian deadlift form"
+ },
+ {
+  "code": "goblet_squat",
+  "name": "Goblet squat",
+  "equipment": "dumbbell",
+  "description": "A squat holding a single dumbbell against your chest. It teaches good squat posture and trains the quads and glutes.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "core",
+   "adductors",
+   "upper_back"
+  ],
+  "setup_notes": "Stand with feet slightly wider than shoulder width, toes turned out a little, holding one dumbbell vertically against your chest with both hands.",
+  "instructions": [
+   "Brace your core and keep your elbows pointing down.",
+   "Push your hips back and bend your knees.",
+   "Lower until your thighs are at least parallel.",
+   "Push through your whole foot to stand."
+  ],
+  "correct_form_cues": "Chest stays tall. Elbows stay inside the knees. Knees track over the toes.",
+  "tips": "Pause at the bottom for a second to improve control. Elevate your heels on a small plate if your ankles are stiff.",
+  "common_mistakes": "Letting the chest fall forward. Heels lifting off the floor. Knees caving inward.",
+  "safety_notes": "Hold the dumbbell securely against your chest and choose a weight that lets you keep your posture.",
+  "video_query": "goblet squat form"
+ },
+ {
+  "code": "db_bulgarian_split_squat",
+  "name": "Dumbbell Bulgarian split squat",
+  "equipment": "dumbbell",
+  "description": "A single-leg squat with your rear foot raised on a bench while holding dumbbells. It builds the quads and glutes and improves balance.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "adductors",
+   "hamstrings",
+   "core"
+  ],
+  "setup_notes": "Stand about two feet in front of a bench, place the top of one foot on it behind you, and hold a dumbbell in each hand at your sides.",
+  "instructions": [
+   "Brace your core and keep your torso upright.",
+   "Lower straight down until your front thigh is about parallel.",
+   "Keep your front knee over your foot.",
+   "Push through your front foot to stand."
+  ],
+  "correct_form_cues": "Torso stays tall. Front foot stays planted. Move straight up and down.",
+  "tips": "Adjust your stance so your front shin stays near vertical. Lean slightly forward to bias the glutes.",
+  "common_mistakes": "Standing too close to the bench. Letting the front knee collapse in. Pushing off the rear foot.",
+  "safety_notes": "Make sure the bench is stable and start with light weights to find your balance.",
+  "video_query": "dumbbell bulgarian split squat form"
+ },
+ {
+  "code": "db_walking_lunge",
+  "name": "Dumbbell walking lunge",
+  "equipment": "dumbbell",
+  "description": "A lunge performed while stepping forward in alternating steps with dumbbells at your sides. It trains the quads, glutes and balance.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "adductors",
+   "core"
+  ],
+  "setup_notes": "Stand tall with a dumbbell in each hand at your sides and clear a path ahead of you.",
+  "instructions": [
+   "Step forward into a long stride.",
+   "Lower your back knee toward the floor.",
+   "Keep your torso upright and front knee over the foot.",
+   "Push through your front foot and step forward with the other leg."
+  ],
+  "correct_form_cues": "Torso stays upright. Front knee tracks over the toes. Steps are long and controlled.",
+  "tips": "Take longer steps to shift the load to your glutes. Use a clear path and shorter steps if your knees feel strained.",
+  "common_mistakes": "Taking steps that are too short. Letting the front knee collapse in. Leaning forward.",
+  "safety_notes": "Clear your path and use lighter weights if you lose balance.",
+  "video_query": "dumbbell walking lunge form"
+ },
+ {
+  "code": "db_reverse_lunge",
+  "name": "Dumbbell reverse lunge",
+  "equipment": "dumbbell",
+  "description": "A lunge stepping backward with dumbbells in your hands. It trains the quads and glutes and is gentler on the front knee than a forward lunge.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "adductors",
+   "core"
+  ],
+  "setup_notes": "Stand tall with a dumbbell in each hand at your sides and feet hip-width apart.",
+  "instructions": [
+   "Step one foot back in a controlled stride.",
+   "Lower your back knee toward the floor.",
+   "Keep your front shin near vertical.",
+   "Push through your front foot to return to standing."
+  ],
+  "correct_form_cues": "Torso stays tall. Front knee tracks over the toes. Step back far enough.",
+  "tips": "Alternate legs or finish all reps on one side. Hold a support with one hand and use a single dumbbell if balance is hard.",
+  "common_mistakes": "Taking too short a step. Letting the front knee cave in. Leaning forward.",
+  "safety_notes": "Make sure there is clear space behind you before stepping back.",
+  "video_query": "dumbbell reverse lunge form"
+ },
+ {
+  "code": "db_step_up",
+  "name": "Dumbbell step-up",
+  "equipment": "dumbbell",
+  "description": "A single-leg movement stepping up onto a box or bench with dumbbells in your hands. It trains the quads and glutes.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "core",
+   "calves"
+  ],
+  "setup_notes": "Stand facing a sturdy box or bench about knee height with a dumbbell in each hand at your sides.",
+  "instructions": [
+   "Place your whole foot on the box.",
+   "Drive through that heel to step up.",
+   "Stand fully on top of the box.",
+   "Lower back down under control with the same leg leading."
+  ],
+  "correct_form_cues": "Drive through the heel. Torso stays tall. Do not push off the back foot.",
+  "tips": "Use a lower box if your knee hurts, and lower slowly to build control. Keep most of the effort in the working leg.",
+  "common_mistakes": "Pushing off the bottom foot. Using a box that is too high. Leaning forward.",
+  "safety_notes": "Use a stable box and a weight that lets you keep your balance.",
+  "video_query": "dumbbell step up form"
+ },
+ {
+  "code": "db_hip_thrust",
+  "name": "Dumbbell hip thrust",
+  "equipment": "dumbbell",
+  "description": "A hip thrust with a dumbbell across your hips and your upper back on a bench. It trains the glutes.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "quads",
+   "core"
+  ],
+  "setup_notes": "Sit on the floor with your upper back against a bench and a dumbbell resting across your hips, held with both hands. Bend your knees and plant your feet.",
+  "instructions": [
+   "Brace and tuck your chin slightly.",
+   "Drive through your heels to lift your hips.",
+   "Raise until your torso is parallel to the floor.",
+   "Squeeze your glutes for a second.",
+   "Lower your hips under control."
+  ],
+  "correct_form_cues": "Ribs stay down. Shins end vertical. Squeeze the glutes at the top.",
+  "tips": "Pad the dumbbell if it presses on your hips. Pause for a full squeeze and keep the movement smooth.",
+  "common_mistakes": "Overarching the lower back. Feet too far forward or back. Pushing through the toes.",
+  "safety_notes": "Pad the dumbbell and make sure the bench is stable.",
+  "video_query": "dumbbell hip thrust form"
+ },
+ {
+  "code": "db_bicep_curl",
+  "name": "Dumbbell biceps curl",
+  "equipment": "dumbbell",
+  "description": "A curl lifting dumbbells with your palms facing up. It builds the biceps and works each arm separately.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "biceps"
+  ],
+  "secondary_muscles": [
+   "forearms"
+  ],
+  "setup_notes": "Stand tall with a dumbbell in each hand at your sides, palms facing forward.",
+  "instructions": [
+   "Keep your elbows at your sides.",
+   "Curl both dumbbells up toward your shoulders.",
+   "Squeeze your biceps at the top.",
+   "Lower slowly until your arms are straight."
+  ],
+  "correct_form_cues": "Elbows stay pinned. Torso stays still. Wrists stay straight.",
+  "tips": "Lower for two to three seconds. Curl alternately if you tend to swing the weights.",
+  "common_mistakes": "Swinging the torso to lift the weights. Letting the elbows drift forward. Cutting the range at the bottom.",
+  "safety_notes": "Do not lean back to curl heavier weights, which strains the lower back.",
+  "video_query": "dumbbell bicep curl form"
+ },
+ {
+  "code": "hammer_curl",
+  "name": "Hammer curl",
+  "equipment": "dumbbell",
+  "description": "A curl with a neutral grip (palms facing each other) that works the biceps and the muscles in the upper forearm.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "biceps",
+   "forearms"
+  ],
+  "secondary_muscles": [],
+  "setup_notes": "Stand tall with a dumbbell in each hand at your sides, palms facing your thighs.",
+  "instructions": [
+   "Keep your elbows at your sides.",
+   "Curl the dumbbells up toward your shoulders without rotating your wrists.",
+   "Squeeze at the top.",
+   "Lower slowly until your arms are straight."
+  ],
+  "correct_form_cues": "Palms face each other throughout. Elbows stay pinned. Torso stays still.",
+  "tips": "Curl alternately or both together. A slow lowering phase improves forearm and arm strength.",
+  "common_mistakes": "Swinging the weights. Letting the elbows move forward. Rotating the wrists.",
+  "safety_notes": "Keep your back upright and avoid swinging the weights.",
+  "video_query": "dumbbell hammer curl form"
+ },
+ {
+  "code": "incline_db_curl",
+  "name": "Incline dumbbell curl",
+  "equipment": "dumbbell",
+  "description": "A curl performed lying back on an incline bench, which stretches the long head of the biceps. It isolates the biceps with little room for cheating.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "biceps"
+  ],
+  "secondary_muscles": [
+   "forearms"
+  ],
+  "setup_notes": "Set a bench to about 45 to 60 degrees and sit back with a dumbbell in each hand, arms hanging straight down behind your torso.",
+  "instructions": [
+   "Keep your upper arms hanging down.",
+   "Curl the dumbbells up toward your shoulders.",
+   "Squeeze your biceps at the top.",
+   "Lower slowly until your arms are fully straight."
+  ],
+  "correct_form_cues": "Elbows stay back. Shoulders stay on the pad. Lower fully for the stretch.",
+  "tips": "Use lighter weights than a standing curl. Take the full stretch at the bottom, but do not bounce out of it.",
+  "common_mistakes": "Letting the elbows swing forward. Using momentum. Cutting the stretch short.",
+  "safety_notes": "Start with a light weight, since the stretched start position stresses the biceps tendon.",
+  "video_query": "incline dumbbell curl form"
+ },
+ {
+  "code": "db_overhead_triceps_extension",
+  "name": "Dumbbell overhead triceps extension",
+  "equipment": "dumbbell",
+  "description": "An extension where you hold one dumbbell overhead and bend your elbows to lower it behind your head. It trains the long head of the triceps.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "triceps"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "core"
+  ],
+  "setup_notes": "Sit or stand tall holding one dumbbell with both hands overhead, palms cupping the top end of the weight.",
+  "instructions": [
+   "Brace your core and keep your elbows pointing forward.",
+   "Bend your elbows to lower the dumbbell behind your head.",
+   "Stretch until your forearms are about parallel to the floor.",
+   "Extend your arms back to the top."
+  ],
+  "correct_form_cues": "Elbows stay pointing up. Upper arms stay still. Ribs stay down.",
+  "tips": "Keep the elbows close to your head and avoid arching your back. Use two hands for a heavier set.",
+  "common_mistakes": "Letting the elbows flare. Arching the lower back. Moving the upper arms.",
+  "safety_notes": "Hold the dumbbell securely with both hands and keep it clear of your head.",
+  "video_query": "dumbbell overhead triceps extension form"
+ },
+ {
+  "code": "db_triceps_kickback",
+  "name": "Dumbbell triceps kickback",
+  "equipment": "dumbbell",
+  "description": "A bent-over movement where you extend your elbow to push a dumbbell back behind you. It isolates the triceps.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "triceps"
+  ],
+  "secondary_muscles": [
+   "shoulders"
+  ],
+  "setup_notes": "Hinge forward with your back flat, upper arm tucked against your side and parallel to the floor, holding a dumbbell with your elbow bent.",
+  "instructions": [
+   "Brace your core and keep your upper arm still.",
+   "Extend your elbow to push the dumbbell back.",
+   "Squeeze your triceps at the top.",
+   "Lower slowly to the start."
+  ],
+  "correct_form_cues": "Upper arm stays still. Back stays flat. Lock out fully at the top.",
+  "tips": "Use a light weight and focus on the squeeze. Rest your free hand on a bench for support.",
+  "common_mistakes": "Swinging the arm. Letting the upper arm drop. Using too much weight.",
+  "safety_notes": "Keep your back flat and use a light weight.",
+  "video_query": "dumbbell triceps kickback form"
+ },
+ {
+  "code": "db_shrug",
+  "name": "Dumbbell shrug",
+  "equipment": "dumbbell",
+  "description": "A shrug with a dumbbell in each hand, lifting your shoulders straight up toward your ears. It works the upper traps.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "traps"
+  ],
+  "secondary_muscles": [
+   "forearms"
+  ],
+  "setup_notes": "Stand tall with a dumbbell in each hand at your sides, palms facing in.",
+  "instructions": [
+   "Keep your arms straight.",
+   "Lift your shoulders straight up toward your ears.",
+   "Pause for a second at the top.",
+   "Lower your shoulders slowly."
+  ],
+  "correct_form_cues": "Move straight up and down. Arms stay straight. Neck stays neutral.",
+  "tips": "Pause at the top and use straps if your grip limits the set. Keep the movement slow and strict.",
+  "common_mistakes": "Rolling the shoulders. Bending the elbows. Jutting the head forward.",
+  "safety_notes": "Keep your head neutral and choose a weight you can hold securely.",
+  "video_query": "dumbbell shrug form"
+ },
+ {
+  "code": "db_farmer_carry",
+  "name": "Farmer's carry",
+  "equipment": "dumbbell",
+  "description": "A loaded walk holding a heavy dumbbell in each hand at your sides. It builds grip strength, the upper back and core stability.",
+  "category": "conditioning",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "forearms",
+   "traps",
+   "core"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "glutes",
+   "upper_back"
+  ],
+  "setup_notes": "Pick up a heavy dumbbell in each hand with a hip hinge, then stand tall with arms at your sides and shoulders back.",
+  "instructions": [
+   "Stand tall and brace your core.",
+   "Walk forward in short, steady steps.",
+   "Keep your shoulders down and back.",
+   "Walk a set distance or time, then lower the weights under control."
+  ],
+  "correct_form_cues": "Stand tall. Keep shoulders back and down. Take short, steady steps.",
+  "tips": "Pick a weight that challenges your grip but lets you keep your posture. Build up by distance or time.",
+  "common_mistakes": "Leaning sideways. Shrugging the shoulders. Taking long, rushed steps.",
+  "safety_notes": "Lift the weights with a hip hinge and set them down under control.",
+  "video_query": "farmers carry dumbbells form"
+ },
+ {
+  "code": "db_front_raise",
+  "name": "Dumbbell front raise",
+  "equipment": "dumbbell",
+  "description": "An isolation raise where you lift dumbbells in front of you to shoulder height. It trains the front delts.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "chest"
+  ],
+  "setup_notes": "Stand tall holding dumbbells in front of your thighs with palms facing you and a slight bend in your elbows.",
+  "instructions": [
+   "Brace your core and stay still.",
+   "Raise one or both dumbbells in front of you to shoulder height.",
+   "Pause briefly at the top.",
+   "Lower slowly to your thighs."
+  ],
+  "correct_form_cues": "Torso stays still. Stop at shoulder height. Arms stay softly bent.",
+  "tips": "Your front delts also work in most presses, so keep the weight light and the tempo slow.",
+  "common_mistakes": "Swinging the weights. Leaning back. Raising above shoulder height.",
+  "safety_notes": "Use light weights and avoid leaning back to raise them.",
+  "video_query": "dumbbell front raise form"
+ },
+ {
+  "code": "db_floor_press",
+  "name": "Dumbbell floor press",
+  "equipment": "dumbbell",
+  "description": "A press done lying on the floor, which limits the range at the bottom and is easier on the shoulders. It trains the chest, triceps and front shoulders.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "chest",
+   "triceps"
+  ],
+  "secondary_muscles": [
+   "shoulders"
+  ],
+  "setup_notes": "Lie on the floor with knees bent and feet flat, holding dumbbells above your chest with your elbows on the floor.",
+  "instructions": [
+   "Press the dumbbells up until your arms are straight.",
+   "Keep your wrists stacked over your elbows.",
+   "Lower slowly until your upper arms touch the floor.",
+   "Pause briefly, then press again."
+  ],
+  "correct_form_cues": "Wrists stay stacked. Elbows tucked at about 45 degrees. Pause at the floor.",
+  "tips": "The pause on the floor removes the stretch reflex, so lock in your triceps and chest. A good option when you have no bench.",
+  "common_mistakes": "Bouncing off the floor. Flaring the elbows. Letting the wrists bend back.",
+  "safety_notes": "Use a weight you can control and bring the dumbbells down to your sides to bail out.",
+  "video_query": "dumbbell floor press form"
+ },
+ {
+  "code": "db_sumo_squat",
+  "name": "Dumbbell sumo squat",
+  "equipment": "dumbbell",
+  "description": "A wide-stance squat holding one dumbbell between your legs. It trains the quads, glutes and inner thighs.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "quads",
+   "glutes",
+   "adductors"
+  ],
+  "secondary_muscles": [
+   "core",
+   "hamstrings"
+  ],
+  "setup_notes": "Stand with feet wider than shoulder width and toes turned out, holding one dumbbell vertically with both hands in front of your hips.",
+  "instructions": [
+   "Brace your core and keep your chest tall.",
+   "Bend your knees and lower between your legs.",
+   "Push your knees out in line with your toes.",
+   "Stand by driving through your feet and squeezing your glutes."
+  ],
+  "correct_form_cues": "Knees track out over the toes. Chest stays tall. Feet stay flat.",
+  "tips": "Pick a stance width that lets you squat deep without your knees caving. Pause at the bottom for extra inner-thigh work.",
+  "common_mistakes": "Letting the knees cave inward. Leaning forward. Raising the heels.",
+  "safety_notes": "Warm up the hips first and keep your knees tracking over your toes.",
+  "video_query": "dumbbell sumo squat form"
+ },
+ {
+  "code": "db_single_leg_rdl",
+  "name": "Single-leg dumbbell Romanian deadlift",
+  "equipment": "dumbbell",
+  "description": "A single-leg hip hinge holding dumbbells, where you tip forward while one leg extends behind you. It trains the hamstrings and glutes and challenges balance.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "hamstrings",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "core",
+   "lower_back",
+   "adductors"
+  ],
+  "setup_notes": "Stand on one leg with a slight knee bend, holding dumbbells in front of your thighs.",
+  "instructions": [
+   "Brace your core and keep your hips square.",
+   "Hinge forward and extend your free leg back.",
+   "Lower until your torso is nearly parallel to the floor.",
+   "Drive your hips forward to stand tall."
+  ],
+  "correct_form_cues": "Hips stay square. Back stays flat. Bend stays soft in the standing knee.",
+  "tips": "Look at a fixed spot on the floor to hold balance. Touch a wall or rack with one hand if you need help at first.",
+  "common_mistakes": "Rotating the hips open. Rounding the back. Bending the standing knee too much.",
+  "safety_notes": "Start with light weights and clear space around you in case you lose balance.",
+  "video_query": "single leg dumbbell romanian deadlift form"
+ },
+ {
+  "code": "db_calf_raise",
+  "name": "Dumbbell calf raise",
+  "equipment": "dumbbell",
+  "description": "A standing calf raise holding dumbbells, rising onto your toes to train the calves.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "calves"
+  ],
+  "secondary_muscles": [],
+  "setup_notes": "Stand holding a dumbbell in each hand at your sides with the balls of your feet on a low step or plate, heels hanging off.",
+  "instructions": [
+   "Stand tall with knees nearly straight.",
+   "Lower your heels for a full stretch.",
+   "Rise as high onto your toes as you can.",
+   "Pause briefly, then lower slowly."
+  ],
+  "correct_form_cues": "Full stretch at the bottom. Full rise on the toes. Knees stay mostly straight.",
+  "tips": "Slow tempo and pauses at both ends work well for calves. Do it one leg at a time when the dumbbells get too light.",
+  "common_mistakes": "Bouncing through the rep. Cutting the range short. Bending the knees to lift.",
+  "safety_notes": "Hold a support for balance and step on and off the platform carefully.",
+  "video_query": "dumbbell standing calf raise form"
+ },
+ {
+  "code": "renegade_row",
+  "name": "Renegade row",
+  "equipment": "dumbbell",
+  "description": "A plank-position row where you pull a dumbbell up while resisting trunk rotation. It trains the lats, upper back and core.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "advanced",
+  "venue_type": "both",
+  "primary_muscles": [
+   "lats",
+   "upper_back",
+   "core"
+  ],
+  "secondary_muscles": [
+   "obliques",
+   "shoulders",
+   "chest",
+   "triceps"
+  ],
+  "setup_notes": "Start in a high plank with your hands on two dumbbells, feet wider than hip width for balance, body in a straight line.",
+  "instructions": [
+   "Brace your core and squeeze your glutes.",
+   "Row one dumbbell up toward your ribs.",
+   "Keep your hips square to the floor.",
+   "Lower the dumbbell under control.",
+   "Repeat on the other side."
+  ],
+  "correct_form_cues": "Hips stay square. Body stays in a straight line. Elbow drives toward the hip.",
+  "tips": "Widen your feet to make it easier to stay stable. Use hex dumbbells that do not roll, and pause briefly at the top.",
+  "common_mistakes": "Letting the hips rotate and swing. Sagging at the hips. Rushing the reps.",
+  "safety_notes": "Use hex dumbbells that cannot roll and keep your wrists straight.",
+  "video_query": "renegade row form"
+ },
+ {
+  "code": "leg_press",
+  "name": "Leg press",
+  "equipment": "machine",
+  "description": "A machine press where you push a loaded sled away with your legs. It builds the quads and glutes with little demand on balance.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "adductors"
+  ],
+  "setup_notes": "Sit with your back and hips flat on the pad and place your feet shoulder-width apart on the platform. Release the safety handles.",
+  "instructions": [
+   "Lower the sled until your knees reach roughly 90 degrees.",
+   "Keep your lower back and hips pressed into the pad.",
+   "Push through the whole foot until your legs are almost straight.",
+   "Pause briefly and repeat under control."
+  ],
+  "correct_form_cues": "Knees track over the toes. Hips stay down. Drive through mid-foot and heel.",
+  "tips": "Use a smooth two-second lowering phase and breathe out as you press. Higher foot placement shifts work toward the glutes and hamstrings.",
+  "common_mistakes": "Locking out the knees hard. Letting the hips roll off the pad at the bottom. Cutting the range of motion short with too much weight.",
+  "safety_notes": "Never fully lock your knees under load and always re-engage the safety stops before leaving the machine.",
+  "video_query": "leg press machine form"
+ },
+ {
+  "code": "hack_squat",
+  "name": "Hack squat",
+  "equipment": "machine",
+  "description": "A squat performed on an angled sled that supports your back. It puts heavy emphasis on the quads.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "quads"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "adductors"
+  ],
+  "setup_notes": "Stand on the platform with your back and shoulders against the pad and feet about shoulder-width, slightly forward. Unlock the safety handles.",
+  "instructions": [
+   "Brace your core and lower down until your thighs reach parallel or slightly below.",
+   "Keep your back against the pad throughout.",
+   "Push through your feet to rise without locking the knees.",
+   "Reset your breath and repeat."
+  ],
+  "correct_form_cues": "Back stays on the pad. Knees follow the line of the toes. Heels remain flat.",
+  "tips": "Place feet lower on the platform for more quad work and higher for more glutes. Start light until you find your comfortable depth.",
+  "common_mistakes": "Lifting the heels off the platform. Letting the knees cave inward. Bouncing out of the bottom.",
+  "safety_notes": "Keep the safety stops set at a height you can reach if you cannot finish a rep.",
+  "video_query": "hack squat machine form"
+ },
+ {
+  "code": "leg_extension",
+  "name": "Leg extension",
+  "equipment": "machine",
+  "description": "A seated machine movement that straightens the knee against a padded lever. It isolates the quadriceps.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "quads"
+  ],
+  "secondary_muscles": [],
+  "setup_notes": "Adjust the seat so your knees line up with the machine pivot and the pad rests on your lower shins. Hold the side handles.",
+  "instructions": [
+   "Sit tall with your back against the pad.",
+   "Extend your knees until your legs are nearly straight.",
+   "Squeeze your thighs for a moment at the top.",
+   "Lower slowly back to the start."
+  ],
+  "correct_form_cues": "Hips stay down. Move with control. Squeeze the quads at the top.",
+  "tips": "Use a slow lowering phase of about three seconds to get more from lighter loads. Keep weights moderate if your knees are sensitive.",
+  "common_mistakes": "Swinging the weight up with momentum. Lifting the hips off the seat. Dropping the weight on the way down.",
+  "safety_notes": "Avoid very heavy loads and sharp jerks, which can stress the knee joint.",
+  "video_query": "leg extension machine form"
+ },
+ {
+  "code": "seated_leg_curl",
+  "name": "Seated leg curl",
+  "equipment": "machine",
+  "description": "A machine curl where you bend the knees against a pad while seated. It isolates the hamstrings.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "hamstrings"
+  ],
+  "secondary_muscles": [
+   "calves"
+  ],
+  "setup_notes": "Set the seat so your knees align with the machine pivot, the back pad supports you, and the leg pad sits just above your heels. Lower the thigh restraint snugly.",
+  "instructions": [
+   "Sit tall and grip the handles.",
+   "Curl your heels down and back toward the seat.",
+   "Pause when the hamstrings are fully shortened.",
+   "Return slowly until your legs are almost straight."
+  ],
+  "correct_form_cues": "Hips stay in the seat. Pull with the hamstrings. Control the return.",
+  "tips": "Take about three seconds to lower the weight. Pointing the toes slightly down can reduce calf help.",
+  "common_mistakes": "Rocking the torso to move the weight. Using momentum at the bottom. Shortening the range of motion.",
+  "safety_notes": "Do not let the stack slam down; keep tension through the whole set.",
+  "video_query": "seated leg curl machine form"
+ },
+ {
+  "code": "lying_leg_curl",
+  "name": "Lying leg curl",
+  "equipment": "machine",
+  "description": "A face-down machine curl that bends the knees against a pad behind the ankles. It targets the hamstrings.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "hamstrings"
+  ],
+  "secondary_muscles": [
+   "calves"
+  ],
+  "setup_notes": "Lie face down with your knees just off the bench edge, the pad resting on the backs of your lower legs, and hands gripping the handles.",
+  "instructions": [
+   "Keep your hips pressed into the bench.",
+   "Curl your heels toward your glutes.",
+   "Hold briefly at the top.",
+   "Lower slowly to a near-straight leg position."
+  ],
+  "correct_form_cues": "Hips glued to the pad. Smooth curl, no jerk. Full controlled lowering.",
+  "tips": "Lighten the load if your hips lift. Use a two to three second lowering phase for better hamstring work.",
+  "common_mistakes": "Lifting the hips to cheat the weight up. Letting the weight drop at the bottom. Bouncing between reps.",
+  "safety_notes": "Stop the set if you feel a sharp pull behind the knee or in the hamstring.",
+  "video_query": "lying leg curl machine form"
+ },
+ {
+  "code": "machine_chest_press",
+  "name": "Machine chest press",
+  "equipment": "machine",
+  "description": "A seated machine press that moves handles forward from the chest. It trains the chest, front shoulders and triceps.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "triceps"
+  ],
+  "setup_notes": "Adjust the seat so the handles line up with mid-chest. Sit with your back flat on the pad and feet planted.",
+  "instructions": [
+   "Grip the handles with your shoulder blades pulled back.",
+   "Press forward until your arms are nearly straight.",
+   "Pause without locking the elbows.",
+   "Return slowly until you feel a stretch in the chest."
+  ],
+  "correct_form_cues": "Shoulder blades stay back. Wrists stacked over elbows. Chest stays lifted.",
+  "tips": "Breathe out as you press and in as you return. Try a two-second lowering phase to build control.",
+  "common_mistakes": "Shrugging the shoulders toward the ears. Letting the back arch off the pad. Slamming the weights between reps.",
+  "safety_notes": "Set the seat height correctly so the handles do not pull your shoulders forward at the bottom.",
+  "video_query": "machine chest press form"
+ },
+ {
+  "code": "pec_deck",
+  "name": "Pec deck fly",
+  "equipment": "machine",
+  "description": "A seated machine fly that brings the arms together in front of the chest. It isolates the pectorals.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "shoulders"
+  ],
+  "setup_notes": "Set the seat so your upper arms are about level with your chest. Place forearms or hands on the pads with your back flat.",
+  "instructions": [
+   "Sit tall with your chest up.",
+   "Bring the pads together in a smooth arc in front of you.",
+   "Squeeze your chest at the center.",
+   "Open slowly until you feel a comfortable stretch."
+  ],
+  "correct_form_cues": "Slight bend in the elbows. Chest stays proud. Do not let the shoulders roll forward.",
+  "tips": "Pick a weight that lets you pause at the squeeze. Stop the return when your arms reach the line of your torso.",
+  "common_mistakes": "Letting the shoulders shrug up. Pulling too far back into a deep stretch under load. Using momentum.",
+  "safety_notes": "Avoid taking the arms far behind the torso, which can strain the front of the shoulder.",
+  "video_query": "pec deck fly machine form"
+ },
+ {
+  "code": "machine_shoulder_press",
+  "name": "Machine shoulder press",
+  "equipment": "machine",
+  "description": "A seated machine press that drives handles overhead. It trains the shoulders and triceps.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "chest",
+   "upper_back"
+  ],
+  "setup_notes": "Set the seat so the handles start about at shoulder level. Sit with your back against the pad and feet flat.",
+  "instructions": [
+   "Grip the handles and brace your core.",
+   "Press up until your arms are almost straight.",
+   "Pause briefly without locking out.",
+   "Lower back to shoulder level under control."
+  ],
+  "correct_form_cues": "Ribs down, back on the pad. Press in a smooth line. Do not shrug.",
+  "tips": "Exhale as you press. If you feel your lower back arching, reduce the load.",
+  "common_mistakes": "Arching the lower back off the pad. Shrugging the shoulders at the top. Lowering too fast.",
+  "safety_notes": "Keep the handles at or above shoulder height at the bottom to protect the shoulder joint.",
+  "video_query": "machine shoulder press form"
+ },
+ {
+  "code": "machine_seated_row",
+  "name": "Machine seated row",
+  "equipment": "machine",
+  "description": "A seated machine row where you pull handles toward your torso against a chest pad. It trains the mid-back and lats.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "upper_back",
+   "lats"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "shoulders",
+   "forearms"
+  ],
+  "setup_notes": "Adjust the seat so the chest pad fits snugly and your arms reach the handles when fully extended. Sit tall with feet braced.",
+  "instructions": [
+   "Sit upright against the chest pad.",
+   "Start by pulling your shoulder blades back.",
+   "Draw the handles toward your ribs.",
+   "Pause, then extend your arms slowly."
+  ],
+  "correct_form_cues": "Lead with the elbows. Squeeze the shoulder blades together. Keep the chest on the pad.",
+  "tips": "Use a one-second pause at the back of each rep. Pick a load that does not make you swing your torso.",
+  "common_mistakes": "Leaning back to throw the weight. Shrugging toward the ears. Letting the shoulders roll forward on the return.",
+  "safety_notes": "Avoid over-stretching the shoulders forward at the start with heavy loads.",
+  "video_query": "machine seated row form"
+ },
+ {
+  "code": "lat_pulldown",
+  "name": "Lat pulldown",
+  "equipment": "machine",
+  "description": "A cable machine pulldown where you pull a bar down to your upper chest. It builds the lats and upper back.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "lats"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "upper_back",
+   "forearms"
+  ],
+  "setup_notes": "Adjust the thigh pad so your legs are locked in. Grab the bar slightly wider than shoulder width and sit tall.",
+  "instructions": [
+   "Lean back slightly and lift your chest.",
+   "Pull your elbows down toward your sides.",
+   "Bring the bar to your upper chest.",
+   "Return the bar slowly until your arms are straight."
+  ],
+  "correct_form_cues": "Chest up. Elbows drive down. Do not yank with the body.",
+  "tips": "Think about pulling your elbows to your ribs instead of pulling with the hands. Build up to pull-ups as your strength grows.",
+  "common_mistakes": "Pulling the bar behind the neck. Swinging the torso back and forth. Letting the shoulders shrug up.",
+  "safety_notes": "Always pull to the front of the body to keep shoulders safe.",
+  "video_query": "lat pulldown form"
+ },
+ {
+  "code": "assisted_pull_up",
+  "name": "Assisted pull-up",
+  "equipment": "machine",
+  "description": "A pull-up done on a machine that offsets part of your bodyweight. It builds the lats and arms while you work toward unassisted reps.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "lats"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "upper_back",
+   "forearms",
+   "core"
+  ],
+  "setup_notes": "Choose an assistance weight, step onto the platform or kneel on the pad, and grip the handles slightly wider than shoulders.",
+  "instructions": [
+   "Start with arms long and shoulders pulled down.",
+   "Drive your elbows toward your hips.",
+   "Lift your chin above the handles.",
+   "Lower slowly to a full hang."
+  ],
+  "correct_form_cues": "Shoulders down, not up by the ears. Chest rises to the bar. Control the lowering.",
+  "tips": "Lower the assistance as you get stronger. A slow three-second descent builds strength fast.",
+  "common_mistakes": "Using too much assistance and never reducing it. Kicking or swinging. Stopping the lowering before the arms are straight.",
+  "safety_notes": "Step on and off the platform carefully and keep a firm grip on the handles.",
+  "video_query": "assisted pull up machine form"
+ },
+ {
+  "code": "hip_abduction_machine",
+  "name": "Hip abduction machine",
+  "equipment": "machine",
+  "description": "A seated machine where you push your knees outward against pads. It trains the outer hips and glutes.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hip_flexors"
+  ],
+  "setup_notes": "Sit with your back against the pad, place the outsides of your knees on the pads, and adjust the starting width to a comfortable range.",
+  "instructions": [
+   "Sit tall and hold the handles.",
+   "Press your knees outward in a smooth motion.",
+   "Pause when your legs are wide.",
+   "Return slowly without letting the weights touch."
+  ],
+  "correct_form_cues": "Back stays against the pad. Move slowly. Push with the outer hips.",
+  "tips": "Leaning slightly forward can shift emphasis toward the glutes. Aim for steady tempo, not heavy weight.",
+  "common_mistakes": "Rocking the torso. Using momentum to swing the legs. Letting the weight stack crash at the end.",
+  "safety_notes": "Choose a starting width that does not overstretch the inner thighs.",
+  "video_query": "hip abduction machine form"
+ },
+ {
+  "code": "hip_adduction_machine",
+  "name": "Hip adduction machine",
+  "equipment": "machine",
+  "description": "A seated machine where you squeeze your knees together against pads. It trains the inner thighs.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "adductors"
+  ],
+  "secondary_muscles": [],
+  "setup_notes": "Sit with your back against the pad and place your legs on the inner pads. Adjust the start position so you can open comfortably.",
+  "instructions": [
+   "Sit tall and hold the handles.",
+   "Squeeze your knees together smoothly.",
+   "Hold briefly at the closed position.",
+   "Open slowly back to the start."
+  ],
+  "correct_form_cues": "Back stays supported. Smooth squeeze. Controlled opening.",
+  "tips": "Use a lighter weight at first because the inner thighs fatigue and strain easily. Warm up before heavier sets.",
+  "common_mistakes": "Starting with too wide a range. Using momentum. Letting the weight drop back quickly.",
+  "safety_notes": "Do not force a wide starting position, since a sudden stretch can strain the groin.",
+  "video_query": "hip adduction machine form"
+ },
+ {
+  "code": "smith_machine_squat",
+  "name": "Smith machine squat",
+  "equipment": "machine",
+  "description": "A squat performed under a barbell guided on fixed vertical rails. It trains the quads and glutes with added stability.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "adductors",
+   "core"
+  ],
+  "setup_notes": "Set the bar at upper-chest height, step under it with the bar on your upper back, and place feet slightly in front of the bar. Rotate the bar to unlock it.",
+  "instructions": [
+   "Brace your core and unhook the bar.",
+   "Sit down and back until your thighs reach parallel or lower.",
+   "Keep your heels flat and chest up.",
+   "Press through your feet to stand."
+  ],
+  "correct_form_cues": "Feet slightly forward. Chest up. Knees track over the toes.",
+  "tips": "Moving your feet forward reduces knee stress and lets you sit deeper. Use the hooks to practice safe depth.",
+  "common_mistakes": "Placing the feet directly under the bar. Rounding the lower back at the bottom. Rising on the toes.",
+  "safety_notes": "Set the safety stops and know how to rotate the bar to rack it if you get stuck.",
+  "video_query": "smith machine squat form"
+ },
+ {
+  "code": "seated_calf_raise",
+  "name": "Seated calf raise",
+  "equipment": "machine",
+  "description": "A seated machine raise that lifts the heels against pads on the knees. It trains the soleus under the calf.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "calves"
+  ],
+  "secondary_muscles": [],
+  "setup_notes": "Sit with the pads resting on your lower thighs and the balls of your feet on the platform. Release the safety.",
+  "instructions": [
+   "Lower your heels as far as comfortable.",
+   "Push through the balls of your feet to rise.",
+   "Pause at the top for a second.",
+   "Lower slowly into a full stretch."
+  ],
+  "correct_form_cues": "Full stretch at the bottom. Pause at the top. Keep the movement slow.",
+  "tips": "Use longer pauses and higher reps because calves respond to slow tempo. Keep the weight moderate.",
+  "common_mistakes": "Bouncing at the bottom. Using short partial reps. Letting the ankles roll outward.",
+  "safety_notes": "Reset the safety lever after each set so the weight does not drop onto your knees.",
+  "video_query": "seated calf raise machine form"
+ },
+ {
+  "code": "standing_calf_raise_machine",
+  "name": "Standing calf raise machine",
+  "equipment": "machine",
+  "description": "A machine raise where shoulder pads load you while you rise onto your toes. It trains the gastrocnemius and soleus.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "calves"
+  ],
+  "secondary_muscles": [],
+  "setup_notes": "Step under the shoulder pads, keep your torso upright, and place the balls of your feet on the edge of the platform with heels hanging off.",
+  "instructions": [
+   "Stand tall with knees nearly straight.",
+   "Lower your heels for a deep stretch.",
+   "Rise up as high as you can on your toes.",
+   "Pause at the top, then lower slowly."
+  ],
+  "correct_form_cues": "Straight legs. Full stretch and full squeeze. Slow tempo.",
+  "tips": "Hold the top for one second and lower for two to three seconds. Keep the load light enough for the full range.",
+  "common_mistakes": "Bouncing out of the stretch. Bending the knees to cheat the weight. Cutting the range short.",
+  "safety_notes": "Keep your torso tall and avoid locking the knees hard under heavy load.",
+  "video_query": "standing calf raise machine form"
+ },
+ {
+  "code": "back_extension",
+  "name": "45-degree back extension",
+  "equipment": "machine",
+  "description": "A bodyweight hinge on an angled bench that lifts your torso up and down. It trains the lower back, glutes and hamstrings.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "lower_back",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings"
+  ],
+  "setup_notes": "Adjust the pad so it sits just below your hips and anchor your heels under the rollers. Cross your arms over your chest.",
+  "instructions": [
+   "Start with your torso hanging forward from the hips.",
+   "Lift your torso until your body forms a straight line.",
+   "Squeeze your glutes at the top.",
+   "Lower slowly back down."
+  ],
+  "correct_form_cues": "Hinge from the hips. Stop at a straight body line. Neutral neck.",
+  "tips": "Add a weight plate held to the chest once you can do two sets of twelve with good form. Control the lowering.",
+  "common_mistakes": "Hyperextending the lower back at the top. Swinging up with momentum. Rounding the spine at the bottom.",
+  "safety_notes": "Stop at a straight line and avoid arching past it to protect the spine.",
+  "video_query": "45 degree back extension form"
+ },
+ {
+  "code": "reverse_hyper",
+  "name": "Reverse hyperextension",
+  "equipment": "machine",
+  "description": "A machine movement where you lie face down and swing your legs up behind you. It trains the glutes and lower back.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "glutes",
+   "lower_back"
+  ],
+  "secondary_muscles": [
+   "hamstrings"
+  ],
+  "setup_notes": "Lie with your hips on the pad edge and your torso supported. Grip the handles and let your legs hang with the weight attached.",
+  "instructions": [
+   "Brace your core and squeeze your glutes.",
+   "Swing your legs up until they line up with your torso.",
+   "Pause for a second.",
+   "Lower slowly with control."
+  ],
+  "correct_form_cues": "Lift with the glutes. Stay in line with the body. Slow on the way down.",
+  "tips": "Keep the load modest and the swing controlled. Use a pause at the top to avoid momentum.",
+  "common_mistakes": "Swinging the legs too high. Using momentum. Arching the lower back at the top.",
+  "safety_notes": "Do not let the weight swing you past a straight body line, which can overload the lower back.",
+  "video_query": "reverse hyperextension machine form"
+ },
+ {
+  "code": "seated_cable_row",
+  "name": "Seated cable row",
+  "equipment": "cable",
+  "description": "A seated cable row where you pull a handle to your torso. It trains the mid-back, lats and biceps.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "upper_back",
+   "lats"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "forearms",
+   "lower_back"
+  ],
+  "setup_notes": "Sit with feet braced on the platform and knees slightly bent. Grab the handle and sit tall with arms extended.",
+  "instructions": [
+   "Hold a tall torso and a neutral spine.",
+   "Pull your shoulder blades back first.",
+   "Drive the handle to your lower ribs.",
+   "Extend your arms slowly to the start."
+  ],
+  "correct_form_cues": "Chest up. Elbows close to the body. No leaning back.",
+  "tips": "Pause for a second at the squeeze. Pick a weight that lets you keep a still torso.",
+  "common_mistakes": "Rocking the torso to pull. Shrugging the shoulders. Letting the shoulders roll forward at the end.",
+  "safety_notes": "Keep your back neutral and avoid rounding to reach for the handle.",
+  "video_query": "seated cable row form"
+ },
+ {
+  "code": "straight_arm_pulldown",
+  "name": "Straight-arm cable pulldown",
+  "equipment": "cable",
+  "description": "A cable movement where you sweep a bar down with straight arms. It isolates the lats.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "lats"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "core"
+  ],
+  "setup_notes": "Stand facing a high pulley with a bar or rope. Hinge slightly at the hips and grab the attachment with arms nearly straight.",
+  "instructions": [
+   "Set your core and keep a slight elbow bend.",
+   "Pull the bar in an arc down toward your thighs.",
+   "Squeeze your lats at the bottom.",
+   "Return slowly until you feel a stretch."
+  ],
+  "correct_form_cues": "Arms stay almost straight. Move from the shoulder. Ribs stay down.",
+  "tips": "Keep the weight light enough that your elbows do not bend. Think about sweeping the bar toward your hips.",
+  "common_mistakes": "Bending the elbows into a pushdown. Using body swing. Letting the ribs flare.",
+  "safety_notes": "Do not let the cable pull your shoulders into a deep overhead stretch under heavy load.",
+  "video_query": "straight arm cable pulldown form"
+ },
+ {
+  "code": "cable_fly",
+  "name": "Cable fly",
+  "equipment": "cable",
+  "description": "A cable fly that brings the hands together in front of the chest from both sides. It isolates the pectorals.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "shoulders"
+  ],
+  "setup_notes": "Set both pulleys at chest height, stand in a staggered stance in the middle, and grab the handles with a slight elbow bend.",
+  "instructions": [
+   "Step forward and brace your core.",
+   "Open your arms wide until you feel a chest stretch.",
+   "Bring the handles together in front of the chest.",
+   "Pause, then return slowly."
+  ],
+  "correct_form_cues": "Elbows slightly bent and fixed. Chest tall. Squeeze at the center.",
+  "tips": "Use moderate weight and keep the same elbow angle throughout. Try different pulley heights to shift emphasis.",
+  "common_mistakes": "Turning the fly into a press. Letting the shoulders roll forward. Using too much weight.",
+  "safety_notes": "Avoid going so wide that you lose control, which stresses the front of the shoulder.",
+  "video_query": "cable chest fly form"
+ },
+ {
+  "code": "low_to_high_cable_fly",
+  "name": "Low-to-high cable fly",
+  "equipment": "cable",
+  "description": "A cable fly with pulleys set low where your hands travel up and together. It targets the upper chest.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "shoulders"
+  ],
+  "setup_notes": "Set both pulleys near the bottom, grab the handles, and stand in a staggered stance with a slight lean forward.",
+  "instructions": [
+   "Start with hands by your hips and elbows slightly bent.",
+   "Sweep the handles up and inward to chin height.",
+   "Squeeze your upper chest at the top.",
+   "Lower slowly back to the start."
+  ],
+  "correct_form_cues": "Fixed elbow bend. Lead with the chest. No shrug.",
+  "tips": "Use lighter weights and finish each rep with a one-second squeeze. Do not let the arms creep above eye level.",
+  "common_mistakes": "Shrugging the shoulders. Using the legs to swing. Bending and extending the elbows.",
+  "safety_notes": "Keep your core braced and do not let the cables yank you forward.",
+  "video_query": "low to high cable fly form"
+ },
+ {
+  "code": "face_pull",
+  "name": "Cable face pull",
+  "equipment": "cable",
+  "description": "A cable pull to the face with a rope that trains the rear shoulders and upper back. It supports shoulder health and posture.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "shoulders",
+   "upper_back"
+  ],
+  "secondary_muscles": [
+   "traps",
+   "biceps"
+  ],
+  "setup_notes": "Set a rope at about upper-chest or face height, grab the ends with palms facing in, and step back with a braced stance.",
+  "instructions": [
+   "Pull the rope toward your face.",
+   "Drive your hands apart as they pass your head.",
+   "Squeeze your shoulder blades back.",
+   "Return slowly with control."
+  ],
+  "correct_form_cues": "Elbows high. Pull to the face. Squeeze the shoulder blades.",
+  "tips": "Use light weight and high reps for the best shoulder benefit. Keep the movement slow.",
+  "common_mistakes": "Using too much weight and leaning back. Pulling to the chest instead of the face. Dropping the elbows.",
+  "safety_notes": "Keep the load light enough that you can control your shoulders throughout.",
+  "video_query": "cable face pull form"
+ },
+ {
+  "code": "cable_triceps_pushdown",
+  "name": "Cable triceps pushdown",
+  "equipment": "cable",
+  "description": "A standing cable movement where you push a bar or rope down. It isolates the triceps.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "triceps"
+  ],
+  "secondary_muscles": [],
+  "setup_notes": "Stand facing a high pulley with feet hip-width apart, grip the attachment, and tuck your elbows against your sides.",
+  "instructions": [
+   "Start with elbows bent about 90 degrees.",
+   "Push the handle down until your arms are straight.",
+   "Squeeze your triceps at the bottom.",
+   "Return slowly to the start."
+  ],
+  "correct_form_cues": "Elbows pinned to your sides. Full extension. Controlled return.",
+  "tips": "Use a slower return than press. If your shoulders rise, reduce the weight.",
+  "common_mistakes": "Flaring the elbows. Leaning over the bar to push down. Using body swing.",
+  "safety_notes": "Keep your wrists neutral and avoid fully locking out aggressively.",
+  "video_query": "cable triceps pushdown form"
+ },
+ {
+  "code": "cable_overhead_triceps_extension",
+  "name": "Cable overhead triceps extension",
+  "equipment": "cable",
+  "description": "A cable extension with arms overhead that straightens the elbows. It trains the triceps, especially the long head.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "triceps"
+  ],
+  "secondary_muscles": [
+   "core"
+  ],
+  "setup_notes": "Attach a rope to a low or mid pulley, face away from the stack, and hold the rope behind your head with elbows pointing forward.",
+  "instructions": [
+   "Stagger your stance and brace your core.",
+   "Extend your elbows to straighten the arms overhead.",
+   "Squeeze the triceps at the top.",
+   "Lower slowly behind the head."
+  ],
+  "correct_form_cues": "Elbows stay pointing forward. Ribs down. Smooth extension.",
+  "tips": "Move only the forearms. Use moderate weight and a slow lowering phase.",
+  "common_mistakes": "Letting the elbows flare wide. Arching the lower back. Using too much weight.",
+  "safety_notes": "Keep your core tight to protect the lower back and avoid dropping the rope suddenly.",
+  "video_query": "cable overhead triceps extension form"
+ },
+ {
+  "code": "cable_bicep_curl",
+  "name": "Cable biceps curl",
+  "equipment": "cable",
+  "description": "A standing cable curl with constant tension on the biceps. It trains the front of the upper arm.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "biceps"
+  ],
+  "secondary_muscles": [
+   "forearms"
+  ],
+  "setup_notes": "Stand facing a low pulley with a straight or EZ bar, feet shoulder-width apart, and elbows at your sides.",
+  "instructions": [
+   "Brace your core and keep your elbows at your sides.",
+   "Curl the bar up toward your shoulders.",
+   "Squeeze at the top.",
+   "Lower slowly to full extension."
+  ],
+  "correct_form_cues": "Elbows stay still. Wrists neutral. Slow lowering.",
+  "tips": "Take about three seconds to lower. If your torso rocks, step closer or reduce the weight.",
+  "common_mistakes": "Swinging the torso. Moving the elbows forward. Dropping the weight quickly.",
+  "safety_notes": "Avoid leaning back under heavy loads to protect the lower back.",
+  "video_query": "cable biceps curl form"
+ },
+ {
+  "code": "cable_lateral_raise",
+  "name": "Cable lateral raise",
+  "equipment": "cable",
+  "description": "A one-arm cable raise that lifts the arm out to the side. It trains the side of the shoulder with steady tension.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "traps"
+  ],
+  "setup_notes": "Set the pulley low, stand side-on with the cable across your body, and hold the handle in the far hand.",
+  "instructions": [
+   "Stand tall with a soft elbow bend.",
+   "Raise your arm out to the side to about shoulder height.",
+   "Pause briefly.",
+   "Lower slowly back across your body."
+  ],
+  "correct_form_cues": "Lead with the elbow. Do not shrug. Stop at shoulder height.",
+  "tips": "Use light weight and slow reps. Lean slightly away from the stack to keep tension.",
+  "common_mistakes": "Using momentum. Raising the arm too high. Shrugging the shoulder.",
+  "safety_notes": "Keep the load light so you can keep your neck relaxed.",
+  "video_query": "cable lateral raise form"
+ },
+ {
+  "code": "cable_woodchop",
+  "name": "Cable woodchop",
+  "equipment": "cable",
+  "description": "A cable rotation that moves from high to low across the body. It trains the obliques and trunk control.",
+  "category": "core",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "obliques"
+  ],
+  "secondary_muscles": [
+   "core",
+   "shoulders",
+   "glutes"
+  ],
+  "setup_notes": "Set the pulley high, stand side-on with feet wider than hips, and hold the handle with both hands near the top shoulder.",
+  "instructions": [
+   "Brace your core and start with arms extended.",
+   "Pull diagonally down across your body.",
+   "Rotate through your torso and pivot your back foot.",
+   "Return slowly and control the cable."
+  ],
+  "correct_form_cues": "Rotate from the torso. Arms stay mostly straight. Hips follow the movement.",
+  "tips": "Start with light weights to learn the pattern. Use a steady tempo and breathe out as you chop.",
+  "common_mistakes": "Using only the arms. Twisting the knees without pivoting the foot. Jerking the weight.",
+  "safety_notes": "Pivot the back foot rather than twisting the knee, and keep the movement smooth.",
+  "video_query": "cable woodchop form"
+ },
+ {
+  "code": "pallof_press",
+  "name": "Pallof press",
+  "equipment": "cable",
+  "description": "A cable press performed side-on that resists rotation. It trains the core to stay stable.",
+  "category": "core",
+  "exercise_type": "isometric",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "core",
+   "obliques"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "glutes"
+  ],
+  "setup_notes": "Set the cable at chest height, stand side-on with feet hip-width apart, and hold the handle at your chest with both hands.",
+  "instructions": [
+   "Brace your core and square your hips forward.",
+   "Press the handle straight out in front of you.",
+   "Hold for a moment while resisting the pull.",
+   "Bring it back to your chest."
+  ],
+  "correct_form_cues": "Hips and shoulders square. Do not let the cable twist you. Slow and steady.",
+  "tips": "Hold the press for two to three seconds. Step farther from the stack to make it harder.",
+  "common_mistakes": "Letting the torso rotate toward the cable. Using momentum. Leaning away from the weight.",
+  "safety_notes": "Keep your breathing steady and stance firm so you do not lose balance.",
+  "video_query": "pallof press form"
+ },
+ {
+  "code": "cable_pull_through",
+  "name": "Cable pull-through",
+  "equipment": "cable",
+  "description": "A cable hip hinge where you pull the rope through your legs from behind. It trains the glutes and hamstrings.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "secondary_muscles": [
+   "lower_back"
+  ],
+  "setup_notes": "Face away from a low pulley, straddle the cable, and hold the rope between your legs. Walk forward until the cable is tight.",
+  "instructions": [
+   "Hinge your hips back with a flat back.",
+   "Let the rope travel between your legs.",
+   "Drive your hips forward to stand tall.",
+   "Squeeze your glutes at the top."
+  ],
+  "correct_form_cues": "Push the hips back. Flat back. Finish with the glutes.",
+  "tips": "Think of closing a car door with your hips. Keep the knees soft and the movement a hinge, not a squat.",
+  "common_mistakes": "Squatting instead of hinging. Rounding the back. Leaning back at the top.",
+  "safety_notes": "Keep your spine neutral through the hinge and avoid overextending at the top.",
+  "video_query": "cable pull through form"
+ },
+ {
+  "code": "cable_glute_kickback",
+  "name": "Cable glute kickback",
+  "equipment": "cable",
+  "description": "A one-leg cable kickback with an ankle cuff that drives the leg behind you. It isolates the glutes.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "core"
+  ],
+  "setup_notes": "Attach an ankle cuff to a low pulley, face the stack, and hold the frame for support. Stand on one leg with a slight forward lean.",
+  "instructions": [
+   "Brace your core and keep your hips level.",
+   "Kick the working leg straight back.",
+   "Squeeze your glute at the top.",
+   "Return slowly without touching the stack."
+  ],
+  "correct_form_cues": "Hips stay square. Kick from the glute. Do not arch the back.",
+  "tips": "Move only through the hip. Use a short pause at the top and keep the weight light.",
+  "common_mistakes": "Arching the lower back. Swinging the leg with momentum. Twisting the hips.",
+  "safety_notes": "Hold a stable support and avoid lifting the leg higher than your hips can control.",
+  "video_query": "cable glute kickback form"
+ },
+ {
+  "code": "cable_crunch",
+  "name": "Kneeling cable crunch",
+  "equipment": "cable",
+  "description": "A kneeling cable crunch where you curl the torso down toward your hips. It trains the abs.",
+  "category": "core",
+  "exercise_type": "isolation",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "core"
+  ],
+  "secondary_muscles": [
+   "obliques"
+  ],
+  "setup_notes": "Kneel facing a high pulley with a rope held at the sides of your head. Sit your hips back slightly.",
+  "instructions": [
+   "Brace your abs and keep your hips still.",
+   "Curl your ribs toward your pelvis.",
+   "Squeeze your abs at the bottom.",
+   "Return slowly to the start."
+  ],
+  "correct_form_cues": "Hips stay in place. Curl the spine, not the hips. Breathe out at the bottom.",
+  "tips": "Think about pulling your ribs to your hips instead of bending forward. Keep the weight moderate.",
+  "common_mistakes": "Sitting back into the heels. Pulling with the arms. Using too much weight.",
+  "safety_notes": "Move through the spine slowly and avoid yanking the cable.",
+  "video_query": "kneeling cable crunch form"
+ },
+ {
+  "code": "single_arm_cable_row",
+  "name": "Single-arm cable row",
+  "equipment": "cable",
+  "description": "A one-arm cable row that pulls the handle toward the torso. It trains the lats and upper back with less side-to-side compensation.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "lats",
+   "upper_back"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "core",
+   "forearms"
+  ],
+  "setup_notes": "Set the pulley at mid-height, stand or sit facing the stack, and grab the handle with one hand. Brace your core and set your feet.",
+  "instructions": [
+   "Keep your torso square and tall.",
+   "Pull your elbow back toward your hip.",
+   "Squeeze your shoulder blade.",
+   "Extend your arm slowly."
+  ],
+  "correct_form_cues": "Torso stays square. Pull the elbow back. Controlled return.",
+  "tips": "Keep the other hand on your hip for balance. Use light weights if you notice twisting.",
+  "common_mistakes": "Rotating the torso to pull. Shrugging. Dropping the shoulder forward on the return.",
+  "safety_notes": "Stay tall and avoid twisting your spine under load.",
+  "video_query": "single arm cable row form"
+ },
+ {
+  "code": "cable_upright_row",
+  "name": "Cable upright row",
+  "equipment": "cable",
+  "description": "A cable pull that lifts the handle toward the chin with elbows leading. It trains the shoulders and traps.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "shoulders",
+   "traps"
+  ],
+  "secondary_muscles": [
+   "biceps"
+  ],
+  "setup_notes": "Attach a straight bar or rope to a low pulley, stand close with feet hip-width apart, and hold the bar in front of your thighs.",
+  "instructions": [
+   "Brace your core and keep your torso tall.",
+   "Pull the handle up along your body.",
+   "Lead with the elbows up to about chest height.",
+   "Lower slowly to the start."
+  ],
+  "correct_form_cues": "Elbows lead. Keep the cable close. Stop around chest height.",
+  "tips": "Use a wider grip to reduce shoulder stress. Keep the weight moderate and the reps controlled.",
+  "common_mistakes": "Pulling too high. Shrugging the shoulders. Swinging the body.",
+  "safety_notes": "Stop the pull at chest height and drop the load if you feel pinching in the shoulder.",
+  "video_query": "cable upright row form"
+ },
+ {
+  "code": "kb_swing",
+  "name": "Kettlebell swing",
+  "equipment": "kettlebell",
+  "description": "A kettlebell swing is a powerful hip hinge that projects the bell forward using hip drive. It trains the glutes, hamstrings and lower back.",
+  "category": "conditioning",
+  "exercise_type": "plyometric",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "secondary_muscles": [
+   "lower_back",
+   "core",
+   "shoulders"
+  ],
+  "setup_notes": "Stand with feet slightly wider than shoulders and the kettlebell about a foot in front of you. Hinge back and grip the handle with both hands.",
+  "instructions": [
+   "Hike the bell back between your legs.",
+   "Drive your hips forward powerfully.",
+   "Let the bell float to chest height.",
+   "Hinge back and let the bell swing down."
+  ],
+  "correct_form_cues": "Hinge, don't squat. Hips do the work. Straight arms.",
+  "tips": "The arms guide the bell, they do not lift it. Start with a lighter bell until the hinge is crisp.",
+  "common_mistakes": "Squatting the movement. Lifting with the arms. Rounding the lower back.",
+  "safety_notes": "Keep your spine neutral throughout and do not let the bell pull you forward.",
+  "video_query": "kettlebell swing form"
+ },
+ {
+  "code": "kb_clean",
+  "name": "Kettlebell clean",
+  "equipment": "kettlebell",
+  "description": "A kettlebell clean brings the bell from the floor to the rack position at the shoulder. It trains the hips, back and shoulders.",
+  "category": "conditioning",
+  "exercise_type": "plyometric",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "upper_back",
+   "core",
+   "forearms"
+  ],
+  "setup_notes": "Stand over the kettlebell with feet hip-width apart. Hinge back, grip the handle with one hand, and hike the bell between your legs.",
+  "instructions": [
+   "Hike the bell back.",
+   "Drive your hips forward.",
+   "Pull the elbow back and in.",
+   "Guide the bell into the rack at your chest."
+  ],
+  "correct_form_cues": "Hip drive powers the bell. Keep the bell close. Soft catch.",
+  "tips": "Keep the bell close to your body so it does not slam your forearm. Use a light bell while learning.",
+  "common_mistakes": "Swinging the bell around the body. Banging the forearm. Pulling with the arm only.",
+  "safety_notes": "Keep your wrist straight and let the bell roll over the hand to avoid bruising.",
+  "video_query": "kettlebell clean form"
+ },
+ {
+  "code": "kb_press",
+  "name": "Kettlebell overhead press",
+  "equipment": "kettlebell",
+  "description": "A standing press that raises a kettlebell overhead from the rack position. It trains the shoulders and triceps.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "core",
+   "upper_back"
+  ],
+  "setup_notes": "Clean the bell to the rack with the elbow tucked and wrist straight. Stand tall with feet hip-width apart.",
+  "instructions": [
+   "Brace your glutes and core.",
+   "Press the bell straight up.",
+   "Lock out with your biceps by your ear.",
+   "Lower the bell to the rack."
+  ],
+  "correct_form_cues": "Ribs down. Bell travels straight up. Stack wrist over elbow.",
+  "tips": "Keep the movement controlled and exhale as you press. Use a lighter bell to refine your form.",
+  "common_mistakes": "Leaning back to push the bell. Flaring the elbow. Letting the wrist bend.",
+  "safety_notes": "Keep your core braced to protect the lower back and press in a vertical path.",
+  "video_query": "kettlebell overhead press form"
+ },
+ {
+  "code": "kb_snatch",
+  "name": "Kettlebell snatch",
+  "equipment": "kettlebell",
+  "description": "A kettlebell snatch brings the bell from a swing to overhead in one motion. It trains the hips, shoulders and grip.",
+  "category": "conditioning",
+  "exercise_type": "plyometric",
+  "difficulty": "advanced",
+  "venue_type": "both",
+  "primary_muscles": [
+   "glutes",
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "upper_back",
+   "core",
+   "forearms"
+  ],
+  "setup_notes": "Stand with feet slightly wider than shoulders and the bell in front. Hinge back and grip the handle with one hand.",
+  "instructions": [
+   "Hike the bell back between your legs.",
+   "Drive the hips forward explosively.",
+   "Pull the bell up close to your body.",
+   "Punch your hand through to lock overhead."
+  ],
+  "correct_form_cues": "Hip power. Bell stays close. Punch through at the top.",
+  "tips": "Master swings and cleans first. Use a lighter bell and keep reps low to build technique.",
+  "common_mistakes": "Arcing the bell out and slamming the wrist. Pulling with the arm. Skipping the hip drive.",
+  "safety_notes": "Learn the movement with a light bell and a clear space to avoid dropping it on yourself.",
+  "video_query": "kettlebell snatch form"
+ },
+ {
+  "code": "turkish_get_up",
+  "name": "Turkish get-up",
+  "equipment": "kettlebell",
+  "description": "The Turkish get-up moves you from lying to standing while holding a kettlebell overhead. It trains shoulder stability, core and hips.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "advanced",
+  "venue_type": "both",
+  "primary_muscles": [
+   "core",
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "quads",
+   "obliques",
+   "full_body"
+  ],
+  "setup_notes": "Lie on your back with the bell pressed up in one hand, same-side knee bent and foot flat. Extend the other arm and leg slightly out.",
+  "instructions": [
+   "Roll onto your elbow and then your hand.",
+   "Lift your hips and sweep the leg back.",
+   "Come up to a kneeling lunge and stand.",
+   "Reverse the steps carefully to lie down."
+  ],
+  "correct_form_cues": "Eyes on the bell. Arm stays vertical. Move slowly.",
+  "tips": "Practice with no weight or a shoe on your fist first. Move one step at a time and pause between stages.",
+  "common_mistakes": "Letting the bell arm drift. Rushing between steps. Skipping the hip lift.",
+  "safety_notes": "Keep the bell arm locked and vertical and start light.",
+  "video_query": "turkish get up form"
+ },
+ {
+  "code": "kb_deadlift",
+  "name": "Kettlebell deadlift",
+  "equipment": "kettlebell",
+  "description": "A kettlebell deadlift is a hip hinge lifting a bell from the floor between the feet. It trains the glutes and hamstrings.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "secondary_muscles": [
+   "lower_back",
+   "core",
+   "forearms"
+  ],
+  "setup_notes": "Stand with feet shoulder-width apart and the kettlebell centered between your feet. Hinge back and hold the handle with both hands.",
+  "instructions": [
+   "Set your spine neutral and chest up.",
+   "Push the floor away and drive hips forward.",
+   "Stand tall and squeeze the glutes.",
+   "Hinge back and lower the bell."
+  ],
+  "correct_form_cues": "Hinge at the hips. Flat back. Bell stays close.",
+  "tips": "Use this lift to learn the hinge pattern. Add weight once your form stays consistent.",
+  "common_mistakes": "Squatting the movement. Rounding the back. Jerking the bell off the floor.",
+  "safety_notes": "Keep your spine neutral and lift smoothly.",
+  "video_query": "kettlebell deadlift form"
+ },
+ {
+  "code": "kb_front_rack_squat",
+  "name": "Kettlebell front-rack squat",
+  "equipment": "kettlebell",
+  "description": "A squat holding one or two kettlebells at the chest in the rack position. It trains the quads, glutes and core.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "core",
+   "adductors",
+   "upper_back"
+  ],
+  "setup_notes": "Clean the bell(s) to the rack with elbows close to the ribs. Stand with feet shoulder-width apart and toes slightly out.",
+  "instructions": [
+   "Brace your core and keep your chest up.",
+   "Sit down between your knees.",
+   "Reach a depth you control.",
+   "Drive up through your feet."
+  ],
+  "correct_form_cues": "Elbows tucked. Chest tall. Knees track over toes.",
+  "tips": "The front load helps you keep an upright torso. Start light and focus on depth.",
+  "common_mistakes": "Leaning forward and dropping the elbows. Letting knees cave. Rising on the toes.",
+  "safety_notes": "Keep the bell close and your wrist straight to avoid strain.",
+  "video_query": "kettlebell front rack squat form"
+ },
+ {
+  "code": "kb_row",
+  "name": "Kettlebell row",
+  "equipment": "kettlebell",
+  "description": "A kettlebell row pulls a bell toward the hip while hinged forward. It trains the lats and mid-back.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "lats",
+   "upper_back"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "forearms",
+   "core"
+  ],
+  "setup_notes": "Hinge forward with a flat back, one hand on a bench or knee for support, and the bell hanging beneath the shoulder.",
+  "instructions": [
+   "Brace your core.",
+   "Pull your elbow back toward your hip.",
+   "Squeeze your shoulder blade.",
+   "Lower the bell slowly."
+  ],
+  "correct_form_cues": "Flat back. Elbow close. Pull toward the hip.",
+  "tips": "Keep your torso still and pull with the elbow. Increase weight once you can pause at the top.",
+  "common_mistakes": "Rotating the torso. Jerking the bell up. Rounding the back.",
+  "safety_notes": "Keep your back neutral and avoid twisting under load.",
+  "video_query": "kettlebell row form"
+ },
+ {
+  "code": "kb_windmill",
+  "name": "Kettlebell windmill",
+  "equipment": "kettlebell",
+  "description": "A kettlebell windmill is a hip hinge with a side bend holding a bell overhead. It builds shoulder stability and hip mobility.",
+  "category": "mobility",
+  "exercise_type": "mobility",
+  "difficulty": "advanced",
+  "venue_type": "both",
+  "primary_muscles": [
+   "obliques",
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "glutes",
+   "core"
+  ],
+  "setup_notes": "Press a kettlebell overhead with one arm. Turn your feet about 45 degrees away from the bell side and keep your eyes on the bell.",
+  "instructions": [
+   "Push your hip out toward the bell side.",
+   "Hinge and slide your free hand down your leg.",
+   "Keep the bell arm vertical.",
+   "Drive your hips back to stand tall."
+  ],
+  "correct_form_cues": "Eyes on the bell. Hinge, do not just bend sideways. Arm stays vertical.",
+  "tips": "Practice with no weight first. Increase range and load gradually.",
+  "common_mistakes": "Bending the spine sideways instead of hinging. Letting the bell arm drift. Bending the knees too much.",
+  "safety_notes": "Start light and stop if you feel pinching in the shoulder.",
+  "video_query": "kettlebell windmill form"
+ },
+ {
+  "code": "kb_suitcase_carry",
+  "name": "Suitcase carry",
+  "equipment": "kettlebell",
+  "description": "A suitcase carry holds a heavy kettlebell in one hand while walking. It trains the core and grip.",
+  "category": "core",
+  "exercise_type": "isometric",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "obliques",
+   "core"
+  ],
+  "secondary_muscles": [
+   "forearms",
+   "traps",
+   "glutes"
+  ],
+  "setup_notes": "Stand next to a kettlebell and pick it up with one hand while keeping a tall posture.",
+  "instructions": [
+   "Pick up the bell and stand tall.",
+   "Brace your core to avoid leaning.",
+   "Walk slowly with controlled steps.",
+   "Set the bell down and switch sides."
+  ],
+  "correct_form_cues": "Stand tall. No lean. Short, steady steps.",
+  "tips": "Pick a weight that stays steady for 20 to 40 meters. Switch hands for equal work.",
+  "common_mistakes": "Leaning to the side. Shrugging the shoulder. Rushing steps.",
+  "safety_notes": "Lift with a flat back and place the bell down carefully.",
+  "video_query": "suitcase carry form"
+ },
+ {
+  "code": "band_pull_apart",
+  "name": "Band pull-apart",
+  "equipment": "band",
+  "description": "A band pull-apart pulls a band apart at chest height. It trains the rear shoulders and upper back.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "upper_back",
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "traps"
+  ],
+  "setup_notes": "Hold a light band in front of you at chest height with arms straight and hands about shoulder-width apart.",
+  "instructions": [
+   "Pull the band apart by moving your hands out.",
+   "Squeeze your shoulder blades together.",
+   "Pause when the band touches your chest.",
+   "Return slowly."
+  ],
+  "correct_form_cues": "Arms straight. Pull from the upper back. No shrug.",
+  "tips": "Use light bands and higher reps. This works well as a warm-up for pressing.",
+  "common_mistakes": "Shrugging the shoulders. Arching the back. Letting the band snap back.",
+  "safety_notes": "Control the band as it returns and keep it away from your face.",
+  "video_query": "band pull apart form"
+ },
+ {
+  "code": "band_face_pull",
+  "name": "Band face pull",
+  "equipment": "band",
+  "description": "A band face pull pulls a band toward the face with elbows high. It trains the rear shoulders and upper back.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "shoulders",
+   "upper_back"
+  ],
+  "secondary_muscles": [
+   "traps",
+   "biceps"
+  ],
+  "setup_notes": "Anchor a band at head height, hold the ends with palms in, and step back until the band is tight.",
+  "instructions": [
+   "Pull the band toward your face.",
+   "Spread your hands apart as they pass your head.",
+   "Squeeze your shoulder blades.",
+   "Return slowly."
+  ],
+  "correct_form_cues": "Elbows high. Pull toward the face. Control the return.",
+  "tips": "Use light tension and slow reps. It works well as a warm-up for shoulders.",
+  "common_mistakes": "Leaning back to pull. Dropping the elbows. Letting the band snap back.",
+  "safety_notes": "Anchor the band securely and keep it away from your face.",
+  "video_query": "band face pull form"
+ },
+ {
+  "code": "band_lat_pulldown",
+  "name": "Band lat pulldown",
+  "equipment": "band",
+  "description": "A band lat pulldown pulls a band from overhead to the chest. It trains the lats at home.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "lats"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "upper_back",
+   "forearms"
+  ],
+  "setup_notes": "Anchor a band high above you, kneel or stand facing it, and hold the ends with arms extended overhead.",
+  "instructions": [
+   "Sit tall and set your shoulders down.",
+   "Pull your elbows down toward your sides.",
+   "Bring your hands to chest level.",
+   "Return slowly overhead."
+  ],
+  "correct_form_cues": "Chest up. Elbows drive down. Controlled return.",
+  "tips": "Use a thicker band for more resistance. Slow the return to keep tension.",
+  "common_mistakes": "Shrugging the shoulders. Leaning back. Letting the band yank the arms up.",
+  "safety_notes": "Check the band anchor and avoid letting the band slip.",
+  "video_query": "band lat pulldown form"
+ },
+ {
+  "code": "band_row",
+  "name": "Band seated row",
+  "equipment": "band",
+  "description": "A seated band row pulls a band toward the torso. It trains the mid-back and lats.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "upper_back",
+   "lats"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "forearms"
+  ],
+  "setup_notes": "Sit on the floor with legs extended and loop the band around your feet. Hold the ends with arms straight and sit tall.",
+  "instructions": [
+   "Sit tall with a neutral spine.",
+   "Pull your elbows back.",
+   "Squeeze your shoulder blades.",
+   "Return slowly."
+  ],
+  "correct_form_cues": "Chest up. Elbows back. No leaning.",
+  "tips": "Loop the band around a sturdy anchor for different resistance. Pause for a second at the squeeze.",
+  "common_mistakes": "Rounding the back. Leaning back to pull. Shrugging.",
+  "safety_notes": "Check the band for wear before use.",
+  "video_query": "band seated row form"
+ },
+ {
+  "code": "band_chest_press",
+  "name": "Band chest press",
+  "equipment": "band",
+  "description": "A band chest press pushes a band forward from the chest. It trains the chest, shoulders and triceps.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "triceps"
+  ],
+  "setup_notes": "Wrap a band behind your back and under your arms, hold the ends at chest level with elbows bent.",
+  "instructions": [
+   "Set your shoulder blades back.",
+   "Press the hands forward.",
+   "Extend your arms without locking out.",
+   "Return slowly."
+  ],
+  "correct_form_cues": "Core braced. Press straight. Slow return.",
+  "tips": "Use a stronger band or step forward to add tension. Keep control through each rep.",
+  "common_mistakes": "Letting the shoulders roll forward. Arching the back. Flaring the elbows.",
+  "safety_notes": "Keep the band flat against your back and check for wear.",
+  "video_query": "band chest press form"
+ },
+ {
+  "code": "band_squat",
+  "name": "Band squat",
+  "equipment": "band",
+  "description": "A band squat uses a band under the feet for added resistance. It trains the quads and glutes.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "core"
+  ],
+  "setup_notes": "Stand on a band with feet shoulder-width apart and hold the ends at your shoulders.",
+  "instructions": [
+   "Brace your core.",
+   "Sit down and back.",
+   "Lower until your thighs are parallel.",
+   "Drive up through your feet."
+  ],
+  "correct_form_cues": "Chest up. Knees track over toes. Heels down.",
+  "tips": "Use a thicker band to increase difficulty. Slow your tempo to feel the work.",
+  "common_mistakes": "Letting knees cave. Leaning forward. Rising on toes.",
+  "safety_notes": "Make sure the band is firmly under your feet.",
+  "video_query": "band squat form"
+ },
+ {
+  "code": "band_lateral_walk",
+  "name": "Banded lateral walk",
+  "equipment": "band",
+  "description": "A banded lateral walk steps sideways against a band around the legs. It trains the outer hips and glutes.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hip_flexors",
+   "quads"
+  ],
+  "setup_notes": "Place a band above the knees or around the ankles. Stand with feet hip-width apart in a slight squat.",
+  "instructions": [
+   "Hold a half-squat with tension on the band.",
+   "Step sideways with the lead foot.",
+   "Bring the trailing foot in without letting the band go slack.",
+   "Repeat in the same direction then reverse."
+  ],
+  "correct_form_cues": "Knees out. Steady squat. Small steps.",
+  "tips": "Keep constant tension on the band. Use a stronger band for more challenge.",
+  "common_mistakes": "Letting the knees cave. Standing too tall. Dragging the feet.",
+  "safety_notes": "Use a band that does not roll or slip.",
+  "video_query": "banded lateral walk form"
+ },
+ {
+  "code": "band_glute_kickback",
+  "name": "Band glute kickback",
+  "equipment": "band",
+  "description": "A band glute kickback extends one leg back against a band. It isolates the glutes.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "core"
+  ],
+  "setup_notes": "Start on hands and knees with a band around your feet or anchored at the foot. Keep your core braced.",
+  "instructions": [
+   "Brace your core.",
+   "Kick one leg straight back.",
+   "Squeeze the glute at the top.",
+   "Return slowly."
+  ],
+  "correct_form_cues": "Hips square. Move from the glute. No arching.",
+  "tips": "Use a slow tempo and a pause at the top. Keep the movement small and controlled.",
+  "common_mistakes": "Arching the lower back. Rotating the hips. Using momentum.",
+  "safety_notes": "Keep the band secure so it does not snap.",
+  "video_query": "band glute kickback form"
+ },
+ {
+  "code": "band_bicep_curl",
+  "name": "Band biceps curl",
+  "equipment": "band",
+  "description": "A band curl lifts a band by bending the elbows. It trains the biceps.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "biceps"
+  ],
+  "secondary_muscles": [
+   "forearms"
+  ],
+  "setup_notes": "Stand on the middle of a band with feet hip-width apart and hold the ends with palms facing forward.",
+  "instructions": [
+   "Keep your elbows at your sides.",
+   "Curl the hands up toward your shoulders.",
+   "Squeeze the biceps.",
+   "Lower slowly."
+  ],
+  "correct_form_cues": "Elbows still. Slow lowering. Wrists neutral.",
+  "tips": "Use a thicker band to progress. Lower the band slowly for the best effect.",
+  "common_mistakes": "Swinging the body. Moving the elbows forward. Letting the band snap down.",
+  "safety_notes": "Stand firmly on the band and check it for wear.",
+  "video_query": "band biceps curl form"
+ },
+ {
+  "code": "band_triceps_extension",
+  "name": "Band overhead triceps extension",
+  "equipment": "band",
+  "description": "A band overhead extension straightens the elbows against a band. It trains the triceps.",
+  "category": "strength",
+  "exercise_type": "isolation",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "triceps"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "core"
+  ],
+  "setup_notes": "Stand on one end of a band or anchor it low, and hold the other end behind your head with elbows pointing forward.",
+  "instructions": [
+   "Brace your core.",
+   "Extend your elbows upward.",
+   "Squeeze the triceps at the top.",
+   "Lower slowly behind your head."
+  ],
+  "correct_form_cues": "Elbows forward. Move only the forearms. Slow lowering.",
+  "tips": "Use a lighter band if your elbows flare. Keep your ribs down.",
+  "common_mistakes": "Letting the elbows flare. Arching the lower back. Letting the band snap.",
+  "safety_notes": "Keep the band anchor secure.",
+  "video_query": "band overhead triceps extension form"
+ },
+ {
+  "code": "push_up",
+  "name": "Push-up",
+  "equipment": "bodyweight",
+  "description": "A floor press that lifts and lowers your whole body on your hands. It trains the chest, front shoulders and triceps while the trunk holds a rigid plank.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "shoulders",
+   "core"
+  ],
+  "setup_notes": "Place your hands on the floor slightly wider than shoulder width, with your arms straight and your body in one line from head to heels.",
+  "instructions": [
+   "Brace your abs and squeeze your glutes.",
+   "Bend your elbows at about 45 degrees from your sides and lower your chest toward the floor.",
+   "Stop when your chest is a fist's width off the floor.",
+   "Press the floor away until your arms are straight."
+  ],
+  "correct_form_cues": "Body in one straight line. Elbows tucked, not flared. Full range of motion.",
+  "tips": "Drop to an incline or your knees if you cannot do 8 clean reps, and add a pause at the bottom to progress. Breathe in on the way down and out on the way up.",
+  "common_mistakes": "Sagging hips. Flaring elbows straight out to the sides. Dropping the head and stopping reps short.",
+  "safety_notes": "Keep your wrists stacked under your shoulders and stop if you feel sharp wrist or shoulder pain.",
+  "video_query": "push up exercise form"
+ },
+ {
+  "code": "incline_push_up",
+  "name": "Incline push-up",
+  "equipment": "bodyweight",
+  "description": "A push-up with your hands raised on a stable surface, which lowers the load on your arms. It is a good way to learn push-up mechanics and builds the chest, shoulders and triceps.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "shoulders",
+   "core"
+  ],
+  "setup_notes": "Place your hands on a sturdy bench, box or countertop slightly wider than shoulder width and walk your feet back until your body forms a straight line.",
+  "instructions": [
+   "Brace your abs and squeeze your glutes.",
+   "Bend your elbows and lower your chest to the edge of the surface.",
+   "Keep your elbows at roughly 45 degrees from your torso.",
+   "Press back up until your arms are straight."
+  ],
+  "correct_form_cues": "Straight line from head to heels. Elbows tucked. Chest touches the edge.",
+  "tips": "Lower the surface height over time until you can do the floor push-up. Exhale as you press up.",
+  "common_mistakes": "Letting the hips sag or pike. Flaring the elbows. Moving only the head instead of the chest.",
+  "safety_notes": "Make sure the surface cannot slide or tip before you lean on it.",
+  "video_query": "incline push up form"
+ },
+ {
+  "code": "decline_push_up",
+  "name": "Decline push-up",
+  "equipment": "bodyweight",
+  "description": "A push-up with your feet raised, which shifts more load onto the upper chest and shoulders. It is harder than a floor push-up.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "chest",
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "core"
+  ],
+  "setup_notes": "Put your feet on a bench or box with your hands on the floor slightly wider than shoulder width, body in a straight line.",
+  "instructions": [
+   "Brace your abs and squeeze your glutes.",
+   "Lower your chest toward the floor with your elbows at about 45 degrees.",
+   "Pause briefly just above the floor.",
+   "Press up until your arms are straight without letting your hips drop."
+  ],
+  "correct_form_cues": "Hips level with shoulders. Neck neutral. Controlled lowering.",
+  "tips": "Start with a low step and raise the height gradually. Keep the reps slow if the elevation feels too easy.",
+  "common_mistakes": "Hips sagging toward the floor. Shrugging the shoulders toward the ears. Cutting the range short.",
+  "safety_notes": "Keep the feet stable and stop if you feel pinching in the front of the shoulders.",
+  "video_query": "decline push up exercise form"
+ },
+ {
+  "code": "diamond_push_up",
+  "name": "Diamond push-up",
+  "equipment": "bodyweight",
+  "description": "A close-grip push-up with your hands together under the chest, forming a diamond shape. It puts extra emphasis on the triceps along with the chest.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "triceps"
+  ],
+  "secondary_muscles": [
+   "chest",
+   "shoulders",
+   "core"
+  ],
+  "setup_notes": "Set up in a plank with your hands close together under your chest, thumbs and index fingers touching, and your body in one straight line.",
+  "instructions": [
+   "Brace your abs and squeeze your glutes.",
+   "Lower your chest toward your hands while keeping your elbows close to your ribs.",
+   "Touch or nearly touch your chest to your hands.",
+   "Press up until your arms are straight."
+  ],
+  "correct_form_cues": "Elbows brushing the ribs. Hips in line. Chest over hands.",
+  "tips": "Do the reps from your knees or on an incline if the wrists complain, and use a slightly wider hand position if the diamond is uncomfortable.",
+  "common_mistakes": "Flaring the elbows out. Letting the hips sag. Shifting the head forward of the hands.",
+  "safety_notes": "Stop if the wrists or elbows hurt, and widen your hands slightly.",
+  "video_query": "diamond push up form"
+ },
+ {
+  "code": "pike_push_up",
+  "name": "Pike push-up",
+  "equipment": "bodyweight",
+  "description": "A push-up performed with your hips high in an inverted V, so you press more vertically. It trains the shoulders and triceps and builds toward handstand push-ups.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "chest",
+   "upper_back"
+  ],
+  "setup_notes": "Start in a downward-dog position with your hands shoulder width apart, hips high, legs nearly straight and head between your arms.",
+  "instructions": [
+   "Bend your elbows and lower the top of your head toward the floor between your hands.",
+   "Keep your hips high and your elbows at about 45 degrees.",
+   "Lightly touch the floor or stop just above it.",
+   "Press the floor away until your arms are straight."
+  ],
+  "correct_form_cues": "Hips stay high. Head moves forward and down. Elbows angled back.",
+  "tips": "Elevate the feet on a bench to make it harder, or keep the hips higher with a wider foot stance to make it easier.",
+  "common_mistakes": "Turning it into a regular push-up with low hips. Flaring the elbows. Bouncing off the floor.",
+  "safety_notes": "Use a mat and control the lowering so your head does not hit the floor.",
+  "video_query": "pike push up exercise form"
+ },
+ {
+  "code": "pull_up",
+  "name": "Pull-up",
+  "equipment": "bodyweight",
+  "description": "A vertical pull in which you lift your chin over a bar from an overhand grip. It trains the lats, upper back and biceps.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "advanced",
+  "venue_type": "both",
+  "primary_muscles": [
+   "lats"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "upper_back",
+   "forearms",
+   "core"
+  ],
+  "setup_notes": "Hang from a bar with an overhand grip slightly wider than shoulders, arms fully straight and legs slightly in front of you.",
+  "instructions": [
+   "Pull your shoulder blades down and back to start the pull.",
+   "Drive your elbows toward your hips as you rise.",
+   "Lift until your chin is clearly above the bar.",
+   "Lower under control until your arms are straight again."
+  ],
+  "correct_form_cues": "Chest toward the bar. Elbows drive down. Full hang at the bottom.",
+  "tips": "Build up with band assistance, slow negatives or hanging holds. Exhale as you pull up.",
+  "common_mistakes": "Kicking or swinging for momentum. Stopping short of a full hang. Cranking the neck to reach the bar.",
+  "safety_notes": "Use a firm bar and lower yourself under control to protect your elbows and shoulders.",
+  "video_query": "pull up exercise form"
+ },
+ {
+  "code": "chin_up",
+  "name": "Chin-up",
+  "equipment": "bodyweight",
+  "description": "A vertical pull from an underhand, shoulder-width grip. It trains the lats and biceps and is often slightly easier than a pull-up.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "lats",
+   "biceps"
+  ],
+  "secondary_muscles": [
+   "upper_back",
+   "forearms",
+   "core"
+  ],
+  "setup_notes": "Hang from a bar with an underhand grip about shoulder width, arms straight and feet off the floor.",
+  "instructions": [
+   "Squeeze your shoulder blades down and back.",
+   "Pull your elbows down toward your ribs.",
+   "Raise your chin above the bar.",
+   "Lower slowly until your arms are fully straight."
+  ],
+  "correct_form_cues": "Chest up to the bar. Elbows pulled down. Controlled lowering.",
+  "tips": "Use bands or slow lowering reps to progress, and avoid going to failure on every set. Breathe out as you pull.",
+  "common_mistakes": "Swinging the legs for momentum. Half reps at the bottom. Shrugging the shoulders up.",
+  "safety_notes": "Keep your elbows from locking out harshly at the bottom if they feel sore.",
+  "video_query": "chin up exercise form"
+ },
+ {
+  "code": "inverted_row",
+  "name": "Inverted row",
+  "equipment": "bodyweight",
+  "description": "A horizontal pull in which you hang under a fixed bar and pull your chest up to it. It trains the upper back, lats and biceps.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "upper_back",
+   "lats"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "forearms",
+   "core"
+  ],
+  "setup_notes": "Set a bar at about waist height, lie underneath it and grip it just wider than shoulders, with your heels on the floor and your body straight.",
+  "instructions": [
+   "Brace your abs and squeeze your glutes so your body is a plank.",
+   "Pull your chest toward the bar by driving your elbows back.",
+   "Squeeze your shoulder blades together at the top.",
+   "Lower until your arms are straight without sagging."
+  ],
+  "correct_form_cues": "Body stays rigid. Chest to the bar. Shoulder blades squeeze.",
+  "tips": "Walk your feet forward or bend your knees to make it easier, or elevate your feet to make it harder. Exhale as you pull.",
+  "common_mistakes": "Letting the hips sag. Pulling with the neck and shoulders. Short range of motion.",
+  "safety_notes": "Make sure the bar is secure and rated for your weight before you hang from it.",
+  "video_query": "inverted row exercise form"
+ },
+ {
+  "code": "bench_dip",
+  "name": "Bench dip",
+  "equipment": "bodyweight",
+  "description": "A triceps dip with your hands on a bench behind you and your feet on the floor. It trains the triceps and front shoulders.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "triceps"
+  ],
+  "secondary_muscles": [
+   "chest",
+   "shoulders"
+  ],
+  "setup_notes": "Sit on the edge of a bench, put your hands beside your hips, slide your hips off the bench and extend your legs with your arms straight.",
+  "instructions": [
+   "Keep your back close to the bench.",
+   "Bend your elbows straight back and lower until your upper arms are about parallel to the floor.",
+   "Keep your shoulders down away from your ears.",
+   "Press through your palms to straighten your arms."
+  ],
+  "correct_form_cues": "Elbows point straight back. Back close to the bench. Shoulders down.",
+  "tips": "Bend your knees to make it easier, or straighten your legs to progress. Breathe in down, out up.",
+  "common_mistakes": "Lowering too deep and loading the front of the shoulders. Flaring the elbows. Drifting away from the bench.",
+  "safety_notes": "Keep the range short if you feel pinching in the front of your shoulders.",
+  "video_query": "bench dip exercise form"
+ },
+ {
+  "code": "parallel_bar_dip",
+  "name": "Parallel bar dip",
+  "equipment": "bodyweight",
+  "description": "A bodyweight press where you lower and lift yourself between two parallel bars. It trains the chest and triceps and demands good shoulder control.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "advanced",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "chest",
+   "triceps"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "core"
+  ],
+  "setup_notes": "Grip two parallel bars and hold yourself up with straight arms, shoulders pulled down and legs slightly bent behind you.",
+  "instructions": [
+   "Lean your torso slightly forward.",
+   "Bend your elbows and lower until your upper arms are about parallel to the floor.",
+   "Keep your elbows close to your body.",
+   "Press up until your arms are straight."
+  ],
+  "correct_form_cues": "Shoulders down and back. Slight forward lean. Controlled depth.",
+  "tips": "Use assisted dips or negatives to build up, and stay at parallel before going deeper. Exhale as you press.",
+  "common_mistakes": "Dropping too deep and straining the shoulders. Shrugging up to the ears. Swinging the legs.",
+  "safety_notes": "Skip the bottom range if your shoulders feel pinched and stop if you feel front-shoulder pain.",
+  "video_query": "parallel bar dip form"
+ },
+ {
+  "code": "bodyweight_squat",
+  "name": "Bodyweight squat",
+  "equipment": "bodyweight",
+  "description": "A basic squat using only your body weight. It trains the quads and glutes and is the foundation for most lower-body work.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "core",
+   "adductors"
+  ],
+  "setup_notes": "Stand with your feet about shoulder width apart and your toes turned out slightly, arms out in front or hands clasped at your chest.",
+  "instructions": [
+   "Brace your abs and take a breath in.",
+   "Push your hips back and bend your knees at the same time.",
+   "Lower until your thighs are at least parallel to the floor.",
+   "Drive through your whole foot to stand tall."
+  ],
+  "correct_form_cues": "Knees track over the toes. Chest tall. Heels stay down.",
+  "tips": "Hold the bottom for a second to build control, or squat to a box to regulate depth. Breathe in down, out up.",
+  "common_mistakes": "Knees caving inward. Heels lifting off the floor. Rounding the lower back at the bottom.",
+  "safety_notes": "Lower only as far as you can keep your back flat and heels down.",
+  "video_query": "bodyweight squat form"
+ },
+ {
+  "code": "jump_squat",
+  "name": "Jump squat",
+  "equipment": "bodyweight",
+  "description": "A squat followed by an explosive jump. It trains power in the quads and glutes and raises the heart rate.",
+  "category": "strength",
+  "exercise_type": "plyometric",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "calves",
+   "core"
+  ],
+  "setup_notes": "Stand with your feet shoulder width apart on a flat, non-slip surface with your arms ready to swing.",
+  "instructions": [
+   "Sit back into a quarter to half squat while swinging your arms back.",
+   "Explode upward, extending hips, knees and ankles.",
+   "Land softly on the balls of your feet and roll back to your heels.",
+   "Absorb the landing in a squat and reset before the next rep."
+  ],
+  "correct_form_cues": "Land softly and quietly. Knees over toes on landing. Reset each rep.",
+  "tips": "Do sets of 5 to 8 reps so the quality stays high, and rest fully between sets. Jump out of a lower squat to make it harder.",
+  "common_mistakes": "Landing stiff-legged. Knees collapsing inward. Rushing reps when tired.",
+  "safety_notes": "Stop the set when your landings get heavy to protect your knees.",
+  "video_query": "jump squat exercise form"
+ },
+ {
+  "code": "walking_lunge",
+  "name": "Walking lunge",
+  "equipment": "bodyweight",
+  "description": "A lunge that moves forward as you alternate legs. It trains the quads and glutes and challenges balance and hip stability.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "adductors",
+   "core",
+   "calves"
+  ],
+  "setup_notes": "Stand tall with your feet hip width apart and your hands on your hips or at your sides, with enough open space to walk forward.",
+  "instructions": [
+   "Step forward with one leg into a long stride.",
+   "Lower your back knee toward the floor until both knees are about 90 degrees.",
+   "Push through the front heel and bring the back leg forward.",
+   "Step into the next lunge with the other leg."
+  ],
+  "correct_form_cues": "Torso stays upright. Front knee over the foot. Steady, controlled steps.",
+  "tips": "Shorten your steps if your front knee drifts forward, and hold weights once bodyweight feels easy. Breathe steadily.",
+  "common_mistakes": "Taking steps that are too short. Letting the front knee cave inward. Leaning the torso forward.",
+  "safety_notes": "Choose a flat surface and use a wall or rail nearby if your balance is shaky.",
+  "video_query": "walking lunge form"
+ },
+ {
+  "code": "reverse_lunge",
+  "name": "Reverse lunge",
+  "equipment": "bodyweight",
+  "description": "A lunge where you step backward instead of forward. It trains the quads and glutes with less stress on the front knee than a forward lunge.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "adductors",
+   "core"
+  ],
+  "setup_notes": "Stand tall with your feet hip width apart and your hands on your hips.",
+  "instructions": [
+   "Take a long step backward with one foot.",
+   "Lower your back knee toward the floor while your front shin stays near vertical.",
+   "Keep your weight on the front heel.",
+   "Push through the front foot to step back to standing, then switch."
+  ],
+  "correct_form_cues": "Front shin stays vertical. Torso tall. Back knee drops straight down.",
+  "tips": "Hold a wall for balance at first, and add dumbbells when it feels easy. Exhale as you stand up.",
+  "common_mistakes": "Stepping back too short. Leaning the chest forward. Pushing off the back toes instead of the front leg.",
+  "safety_notes": "Keep the step controlled so the back knee does not hit the floor hard.",
+  "video_query": "reverse lunge form"
+ },
+ {
+  "code": "glute_bridge",
+  "name": "Glute bridge",
+  "equipment": "bodyweight",
+  "description": "A floor exercise where you lift your hips with your back on the ground. It trains the glutes and hamstrings with little stress on the back.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "core",
+   "lower_back"
+  ],
+  "setup_notes": "Lie on your back with your knees bent, feet flat on the floor about hip width apart, and your arms at your sides.",
+  "instructions": [
+   "Press your lower back gently toward the floor and tighten your abs.",
+   "Drive through your heels and lift your hips.",
+   "Stop when your body forms a straight line from knees to shoulders.",
+   "Squeeze your glutes for a second, then lower slowly."
+  ],
+  "correct_form_cues": "Ribs down. Push through heels. Squeeze glutes at the top.",
+  "tips": "Add a pause at the top or progress to the single-leg version. Breathe out as you lift.",
+  "common_mistakes": "Overarching the lower back at the top. Pushing through the toes. Letting the knees fall inward.",
+  "safety_notes": "Stop the lift when your glutes are fully contracted so your lower back does not take over.",
+  "video_query": "glute bridge exercise form"
+ },
+ {
+  "code": "single_leg_glute_bridge",
+  "name": "Single-leg glute bridge",
+  "equipment": "bodyweight",
+  "description": "A glute bridge done on one leg while the other leg is held up. It trains the glutes and hamstrings and tests hip stability on each side.",
+  "category": "strength",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "core",
+   "lower_back"
+  ],
+  "setup_notes": "Lie on your back with one foot flat and knee bent, and the other leg extended or the knee pulled toward your chest.",
+  "instructions": [
+   "Brace your abs so your pelvis stays level.",
+   "Drive through the planted heel and lift your hips.",
+   "Rise until your hips, back and thigh form a straight line.",
+   "Lower slowly and finish all reps before switching legs."
+  ],
+  "correct_form_cues": "Hips stay level. Drive through the heel. Squeeze at the top.",
+  "tips": "Start with shorter ranges if cramping occurs and keep the free leg still. Breathe out on the lift.",
+  "common_mistakes": "Letting the hips rotate or sag. Arching the lower back. Using the free leg to push.",
+  "safety_notes": "If your hamstring cramps, bring the foot a little closer to your hips.",
+  "video_query": "single leg glute bridge form"
+ },
+ {
+  "code": "wall_sit",
+  "name": "Wall sit",
+  "equipment": "bodyweight",
+  "description": "A static hold with your back on a wall and your thighs parallel to the floor. It trains the quads and builds muscular endurance.",
+  "category": "strength",
+  "exercise_type": "isometric",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "quads"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "calves",
+   "core"
+  ],
+  "setup_notes": "Stand with your back flat against a wall and your feet about two feet in front of you, hip width apart.",
+  "instructions": [
+   "Slide down the wall until your thighs are parallel to the floor.",
+   "Keep your knees directly above your ankles.",
+   "Press your lower back to the wall and keep your arms off your thighs.",
+   "Hold the position, then slide back up."
+  ],
+  "correct_form_cues": "Thighs parallel. Knees over ankles. Back flat on the wall.",
+  "tips": "Start with 20 to 30 second holds and add time gradually. Breathe slowly through the hold.",
+  "common_mistakes": "Sitting too high above parallel. Letting the knees go past the toes. Resting hands on the thighs.",
+  "safety_notes": "Come up slowly if your legs shake or you feel knee pain.",
+  "video_query": "wall sit exercise form"
+ },
+ {
+  "code": "plank",
+  "name": "Front plank",
+  "equipment": "bodyweight",
+  "description": "A static hold on your forearms and toes with your body in a straight line. It trains the abs and the deep trunk muscles that resist sagging.",
+  "category": "core",
+  "exercise_type": "isometric",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "core"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "glutes",
+   "obliques"
+  ],
+  "setup_notes": "Lie face down, place your forearms on the floor with elbows under your shoulders and rise onto your toes.",
+  "instructions": [
+   "Squeeze your glutes and tighten your abs.",
+   "Make a straight line from your head to your heels.",
+   "Press your forearms into the floor and keep your neck neutral.",
+   "Hold, breathing steadily, then lower down."
+  ],
+  "correct_form_cues": "Ribs pulled down. Glutes squeezed. Hips level with shoulders.",
+  "tips": "Do several short holds of 20 to 30 seconds, and stop each hold when form fades. Breathe steadily.",
+  "common_mistakes": "Letting the hips sag. Lifting the hips too high. Holding the breath.",
+  "safety_notes": "Stop the hold if your lower back starts to ache.",
+  "video_query": "front plank exercise form"
+ },
+ {
+  "code": "side_plank",
+  "name": "Side plank",
+  "equipment": "bodyweight",
+  "description": "A sideways hold on one forearm and the edge of your feet. It trains the obliques and the hip and trunk stabilizers.",
+  "category": "core",
+  "exercise_type": "isometric",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "obliques"
+  ],
+  "secondary_muscles": [
+   "core",
+   "glutes",
+   "shoulders"
+  ],
+  "setup_notes": "Lie on your side with your elbow under your shoulder, legs straight and feet stacked or staggered.",
+  "instructions": [
+   "Press your forearm into the floor and lift your hips.",
+   "Form a straight line from head to feet.",
+   "Keep your hips stacked and your top arm on your hip or reaching up.",
+   "Hold, then lower and switch sides."
+  ],
+  "correct_form_cues": "Body in one line. Hips lifted. Shoulder over elbow.",
+  "tips": "Drop your bottom knee to the floor to make it easier. Hold for equal time on both sides.",
+  "common_mistakes": "Letting the hips sag. Rolling forward or backward. Dropping the shoulder toward the ear.",
+  "safety_notes": "Stop if you feel pinching in the supporting shoulder.",
+  "video_query": "side plank form"
+ },
+ {
+  "code": "dead_bug",
+  "name": "Dead bug",
+  "equipment": "bodyweight",
+  "description": "A floor exercise where you lower opposite arm and leg while keeping the lower back pressed down. It trains the deep abs and trunk control.",
+  "category": "core",
+  "exercise_type": "isometric",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "core"
+  ],
+  "secondary_muscles": [
+   "hip_flexors",
+   "obliques"
+  ],
+  "setup_notes": "Lie on your back with your arms pointing to the ceiling and your hips and knees bent to 90 degrees.",
+  "instructions": [
+   "Press your lower back into the floor and brace your abs.",
+   "Slowly extend one arm overhead and the opposite leg out.",
+   "Stop before your lower back lifts off the floor.",
+   "Return to the start and switch sides."
+  ],
+  "correct_form_cues": "Lower back stays flat. Move slowly. Exhale as you extend.",
+  "tips": "Shorten the range if your back lifts, and add light weights once it is easy. Breathe out as you extend each limb.",
+  "common_mistakes": "Arching the lower back. Moving too fast. Holding the breath.",
+  "safety_notes": "Reduce the range of motion if your lower back starts to lift or strain.",
+  "video_query": "dead bug exercise form"
+ },
+ {
+  "code": "bird_dog",
+  "name": "Bird dog",
+  "equipment": "bodyweight",
+  "description": "A hands-and-knees exercise where you extend opposite arm and leg while keeping the spine still. It trains core stability and the glutes and back muscles.",
+  "category": "core",
+  "exercise_type": "isometric",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "core"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "lower_back",
+   "shoulders"
+  ],
+  "setup_notes": "Start on all fours with your hands under your shoulders and knees under your hips, with a flat back.",
+  "instructions": [
+   "Brace your abs and keep your back flat.",
+   "Reach one arm forward and the opposite leg back.",
+   "Hold for a moment without twisting your hips.",
+   "Return slowly and switch sides."
+  ],
+  "correct_form_cues": "Back flat like a tabletop. Hips stay square. Reach long, not high.",
+  "tips": "Pause two seconds at the top for more challenge. Breathe steadily through each rep.",
+  "common_mistakes": "Rotating the hips open. Arching the lower back. Lifting the leg too high.",
+  "safety_notes": "Keep your range small enough that your spine does not sag or arch.",
+  "video_query": "bird dog exercise form"
+ },
+ {
+  "code": "hollow_body_hold",
+  "name": "Hollow body hold",
+  "equipment": "bodyweight",
+  "description": "A static hold on your back with your arms and legs extended just off the floor and your lower back pressed down. It trains the deep abs and full-body tension.",
+  "category": "core",
+  "exercise_type": "isometric",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "core"
+  ],
+  "secondary_muscles": [
+   "hip_flexors",
+   "obliques"
+  ],
+  "setup_notes": "Lie on your back with your arms overhead and your legs straight, pressing your lower back into the floor.",
+  "instructions": [
+   "Brace your abs and press your lower back firmly to the floor.",
+   "Lift your shoulders and your straight legs a few inches off the floor.",
+   "Keep your arms alongside your ears.",
+   "Hold without letting the lower back arch, then lower."
+  ],
+  "correct_form_cues": "Lower back pressed down. Ribs pulled in. Chin slightly tucked.",
+  "tips": "Bend your knees or keep your arms by your sides to regress. Raise the legs higher if the lower back lifts.",
+  "common_mistakes": "Letting the lower back arch off the floor. Holding the breath. Raising the legs too low.",
+  "safety_notes": "Come out of the hold as soon as your lower back lifts.",
+  "video_query": "hollow body hold form"
+ },
+ {
+  "code": "mountain_climber",
+  "name": "Mountain climber",
+  "equipment": "bodyweight",
+  "description": "A fast alternating knee drive from a push-up position. It raises the heart rate and works the abs, hip flexors and shoulders.",
+  "category": "conditioning",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "core"
+  ],
+  "secondary_muscles": [
+   "hip_flexors",
+   "shoulders",
+   "quads"
+  ],
+  "setup_notes": "Start in a high plank with your hands under your shoulders and your body in a straight line.",
+  "instructions": [
+   "Brace your abs and keep your hips level.",
+   "Drive one knee toward your chest.",
+   "Switch legs quickly, driving the other knee forward.",
+   "Keep a steady rhythm for the set time."
+  ],
+  "correct_form_cues": "Hips level. Shoulders over wrists. Light, quick feet.",
+  "tips": "Work in 20 to 30 second intervals with rest, and slow down for control or speed up for conditioning. Breathe steadily.",
+  "common_mistakes": "Hips bouncing high. Letting the back sag. Reaching the knees only halfway.",
+  "safety_notes": "Slow the pace if your form breaks down or your wrists hurt.",
+  "video_query": "mountain climber exercise form"
+ },
+ {
+  "code": "bicycle_crunch",
+  "name": "Bicycle crunch",
+  "equipment": "bodyweight",
+  "description": "A crunch where you rotate your torso and bring opposite elbow and knee together as the legs pedal. It trains the abs and obliques.",
+  "category": "core",
+  "exercise_type": "compound",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "core",
+   "obliques"
+  ],
+  "secondary_muscles": [
+   "hip_flexors"
+  ],
+  "setup_notes": "Lie on your back with your hands behind your head, shoulders lifted slightly, and your knees raised.",
+  "instructions": [
+   "Press your lower back into the floor.",
+   "Rotate your torso to bring one elbow toward the opposite knee.",
+   "Extend the other leg straight out low.",
+   "Switch sides in a slow, controlled pedal."
+  ],
+  "correct_form_cues": "Rotate from the ribs. Lower back stays down. Slow and controlled.",
+  "tips": "Slow the tempo for more tension, and raise the straight leg higher if your lower back lifts. Breathe out with each twist.",
+  "common_mistakes": "Pulling on the neck. Moving too fast. Letting the lower back arch.",
+  "safety_notes": "Support your head lightly and avoid yanking your neck.",
+  "video_query": "bicycle crunch exercise form"
+ },
+ {
+  "code": "hanging_knee_raise",
+  "name": "Hanging knee raise",
+  "equipment": "bodyweight",
+  "description": "A hanging exercise where you lift your bent knees toward your chest. It trains the lower abs and hip flexors and builds grip.",
+  "category": "core",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "core",
+   "hip_flexors"
+  ],
+  "secondary_muscles": [
+   "forearms",
+   "obliques"
+  ],
+  "setup_notes": "Hang from a pull-up bar with an overhand grip and your arms straight, legs together.",
+  "instructions": [
+   "Brace your abs and keep your shoulders active.",
+   "Curl your pelvis up as you raise your knees toward your chest.",
+   "Pause briefly at the top.",
+   "Lower slowly without swinging."
+  ],
+  "correct_form_cues": "Curl the pelvis up. No swinging. Slow lowering.",
+  "tips": "Use straps if grip fails first and progress to straight legs when ready. Breathe out as you raise.",
+  "common_mistakes": "Swinging for momentum. Lifting the knees with only the hip flexors. Dropping fast.",
+  "safety_notes": "Keep your shoulders engaged and avoid swinging to protect your shoulders.",
+  "video_query": "hanging knee raise form"
+ },
+ {
+  "code": "hanging_leg_raise",
+  "name": "Hanging leg raise",
+  "equipment": "bodyweight",
+  "description": "A hanging exercise where you lift your straight legs up toward the bar. It trains the abs and hip flexors and demands grip and control.",
+  "category": "core",
+  "exercise_type": "compound",
+  "difficulty": "advanced",
+  "venue_type": "both",
+  "primary_muscles": [
+   "core",
+   "hip_flexors"
+  ],
+  "secondary_muscles": [
+   "forearms",
+   "obliques"
+  ],
+  "setup_notes": "Hang from a pull-up bar with an overhand grip, arms straight and legs together.",
+  "instructions": [
+   "Brace your abs and keep your legs straight.",
+   "Curl your pelvis and raise your legs to hip height or higher.",
+   "Pause at the top.",
+   "Lower slowly back to a still hang."
+  ],
+  "correct_form_cues": "Legs stay straight. Pelvis curls up. Control the swing.",
+  "tips": "Work up from knee raises, and bend the knees slightly if your hamstrings are tight. Breathe out as you lift.",
+  "common_mistakes": "Swinging the body. Using only the hip flexors. Dropping the legs quickly.",
+  "safety_notes": "Stop the set if your lower back arches or your grip slips.",
+  "video_query": "hanging leg raise form"
+ },
+ {
+  "code": "superman",
+  "name": "Superman hold",
+  "equipment": "bodyweight",
+  "description": "A face-down hold where you lift your arms, chest and legs off the floor. It trains the lower back, glutes and upper back muscles.",
+  "category": "strength",
+  "exercise_type": "isometric",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "lower_back",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "upper_back",
+   "hamstrings"
+  ],
+  "setup_notes": "Lie face down with your arms extended overhead and your legs straight, forehead resting down.",
+  "instructions": [
+   "Squeeze your glutes and lift your arms, chest and legs a few inches.",
+   "Keep your neck in line with your spine.",
+   "Hold for a second or two.",
+   "Lower slowly and repeat."
+  ],
+  "correct_form_cues": "Look at the floor. Lift with the glutes. Slow and controlled.",
+  "tips": "Start with short holds and build gradually, or lift just the arms and legs alternately. Breathe normally.",
+  "common_mistakes": "Lifting the head and straining the neck. Overarching the lower back. Using momentum.",
+  "safety_notes": "Keep the lift small and stop if your lower back pinches.",
+  "video_query": "superman exercise form"
+ },
+ {
+  "code": "burpee",
+  "name": "Burpee",
+  "equipment": "bodyweight",
+  "description": "A full-body drill that goes from squat to plank to jump. It raises the heart rate and trains the legs, chest, shoulders and core.",
+  "category": "conditioning",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "full_body"
+  ],
+  "secondary_muscles": [
+   "quads",
+   "chest",
+   "core",
+   "shoulders"
+  ],
+  "setup_notes": "Stand tall with your feet shoulder width apart on a non-slip surface.",
+  "instructions": [
+   "Squat down and place your hands on the floor.",
+   "Jump or step your feet back to a plank.",
+   "Lower your chest to the floor, or do a push-up.",
+   "Jump your feet in, then jump up with your arms overhead."
+  ],
+  "correct_form_cues": "Strong plank at the bottom. Land softly. Smooth rhythm.",
+  "tips": "Step back instead of jumping and skip the push-up to scale it. Use timed intervals like 30 seconds on and 30 off.",
+  "common_mistakes": "Sagging hips in the plank. Landing hard on stiff legs. Rushing and losing form.",
+  "safety_notes": "Slow down or step through the movement if you feel your back or wrists straining.",
+  "video_query": "burpee exercise form"
+ },
+ {
+  "code": "treadmill_run",
+  "name": "Treadmill run",
+  "equipment": "cardio_machine",
+  "description": "Running on a motorized belt at a steady or varied pace. It trains the heart and lungs and the muscles of the legs.",
+  "category": "cardio",
+  "exercise_type": "cardio",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "cardio"
+  ],
+  "secondary_muscles": [
+   "quads",
+   "calves",
+   "hamstrings",
+   "glutes"
+  ],
+  "setup_notes": "Stand on the side rails, set a slow speed, then step onto the belt and clip on the safety key.",
+  "instructions": [
+   "Start with a 5 minute easy warm-up walk or jog.",
+   "Run with a tall posture, relaxed shoulders and a short, quick stride.",
+   "Hold a pace where you can still speak in short sentences.",
+   "Finish with a 3 to 5 minute walk to cool down."
+  ],
+  "correct_form_cues": "Tall posture. Land under your hips. Relaxed shoulders.",
+  "tips": "Build with intervals of 1 to 2 minutes hard and 2 minutes easy, and raise the time before the speed. Breathe in a steady rhythm.",
+  "common_mistakes": "Holding the handrails. Overstriding. Staring at the feet.",
+  "safety_notes": "Always clip on the safety key and keep your eyes up while running.",
+  "video_query": "treadmill running form"
+ },
+ {
+  "code": "incline_walk",
+  "name": "Incline treadmill walk",
+  "equipment": "cardio_machine",
+  "description": "Walking briskly on a treadmill set to a steep slope. It trains the heart and lungs while targeting the glutes and calves with low impact.",
+  "category": "cardio",
+  "exercise_type": "cardio",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "cardio"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "calves",
+   "hamstrings"
+  ],
+  "setup_notes": "Set the treadmill to a moderate incline of about 8 to 12 percent and a slow speed, and clip on the safety key.",
+  "instructions": [
+   "Walk for 3 minutes to warm up at a gentle incline.",
+   "Raise the incline and walk at a brisk pace.",
+   "Keep your torso upright and swing your arms naturally.",
+   "Hold the effort for 15 to 30 minutes, then lower the incline to cool down."
+  ],
+  "correct_form_cues": "Stand tall. Hands off the rails. Full footsteps.",
+  "tips": "Raise the incline before the speed to progress. Keep a pace where you can still talk in sentences.",
+  "common_mistakes": "Gripping the handrails. Leaning back or forward too much. Taking very short steps.",
+  "safety_notes": "Use the safety key and lower the incline if your calves or Achilles feel tight.",
+  "video_query": "incline treadmill walk form"
+ },
+ {
+  "code": "rowing_machine",
+  "name": "Rowing machine",
+  "equipment": "cardio_machine",
+  "description": "A seated full-body machine cardio exercise that mimics rowing. It trains the heart and lungs plus the legs, back and arms.",
+  "category": "cardio",
+  "exercise_type": "cardio",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "cardio"
+  ],
+  "secondary_muscles": [
+   "quads",
+   "lats",
+   "upper_back",
+   "core"
+  ],
+  "setup_notes": "Sit on the rower, strap your feet in, hold the handle with an overhand grip and keep your arms straight with your shins vertical.",
+  "instructions": [
+   "Push through your legs first.",
+   "Lean back slightly and pull the handle to your lower ribs.",
+   "Reverse the order: arms out, hinge forward, then bend the knees.",
+   "Row at a steady rhythm for 10 to 20 minutes or use intervals."
+  ],
+  "correct_form_cues": "Legs, back, arms on the drive. Arms, body, legs on the return. Flat back.",
+  "tips": "Use a stroke rate near 20 to 24 and alternate 1 minute hard with 1 minute easy for intervals. Breathe out on the drive.",
+  "common_mistakes": "Pulling with the arms first. Rounding the back. Rushing the return to the start.",
+  "safety_notes": "Keep your back flat and chest tall, especially as you tire.",
+  "video_query": "rowing machine form"
+ },
+ {
+  "code": "stationary_bike",
+  "name": "Stationary bike",
+  "equipment": "cardio_machine",
+  "description": "Pedalling a stationary bicycle at a chosen resistance. It trains the heart and lungs and the quads and glutes with low impact.",
+  "category": "cardio",
+  "exercise_type": "cardio",
+  "difficulty": "beginner",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "cardio"
+  ],
+  "secondary_muscles": [
+   "quads",
+   "glutes",
+   "hamstrings",
+   "calves"
+  ],
+  "setup_notes": "Adjust the seat so your knee has a slight bend at the bottom of the pedal stroke, and place your feet securely on the pedals.",
+  "instructions": [
+   "Warm up for 5 minutes at light resistance.",
+   "Pedal smoothly at 70 to 90 rpm with a tall chest.",
+   "Add resistance for a steady effort or alternate hard and easy intervals.",
+   "Cool down for 3 to 5 minutes at light resistance."
+  ],
+  "correct_form_cues": "Seat at the right height. Chest tall. Smooth pedal circles.",
+  "tips": "Try intervals such as 30 seconds hard and 90 seconds easy. Breathe steadily.",
+  "common_mistakes": "Seat set too low. Gripping the handlebars hard. Bouncing on the saddle.",
+  "safety_notes": "Set the seat height before you start to avoid knee strain.",
+  "video_query": "stationary bike workout form"
+ },
+ {
+  "code": "air_bike",
+  "name": "Air bike sprint",
+  "equipment": "cardio_machine",
+  "description": "A fan-resisted bike where you push and pull with arms and legs. It trains the heart and lungs hard and works the whole body in short sprints.",
+  "category": "cardio",
+  "exercise_type": "cardio",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "cardio"
+  ],
+  "secondary_muscles": [
+   "quads",
+   "glutes",
+   "shoulders",
+   "lats"
+  ],
+  "setup_notes": "Adjust the seat so your knee is slightly bent at the bottom of the stroke, and hold the handles with your feet on the pedals.",
+  "instructions": [
+   "Start pedalling easily to warm up.",
+   "Drive the pedals and push and pull the handles together.",
+   "Sprint hard for 10 to 20 seconds.",
+   "Recover at an easy pace for 60 to 90 seconds and repeat."
+  ],
+  "correct_form_cues": "Push and pull with the arms. Sit tall. Breathe rhythmically.",
+  "tips": "Start with 6 to 8 sprints and increase the length as fitness improves. Breathe deeply during recovery.",
+  "common_mistakes": "Starting at full sprint with no warm-up. Gripping the handles tightly. Skipping rest between sprints.",
+  "safety_notes": "Warm up first and stop the sprint if you feel dizzy.",
+  "video_query": "air bike sprint form"
+ },
+ {
+  "code": "stair_climber",
+  "name": "Stair climber",
+  "equipment": "cardio_machine",
+  "description": "A machine with rotating steps that you climb continuously. It trains the heart and lungs and the glutes, quads and calves.",
+  "category": "cardio",
+  "exercise_type": "cardio",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "cardio"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "quads",
+   "calves"
+  ],
+  "setup_notes": "Step onto the machine, hold the side rails lightly and start at a slow speed.",
+  "instructions": [
+   "Warm up for 3 to 5 minutes at a slow pace.",
+   "Climb with a tall posture and full foot on each step.",
+   "Keep your hands light on the rails rather than leaning on them.",
+   "Hold a steady or interval pace for 10 to 20 minutes."
+  ],
+  "correct_form_cues": "Tall posture. Whole foot on the step. Light hands.",
+  "tips": "Add speed in short bursts of 1 minute. Breathe steadily.",
+  "common_mistakes": "Leaning heavily on the rails. Taking tiny, shallow steps. Hunching over.",
+  "safety_notes": "Use the safety clip if available and lower the speed if you lose balance.",
+  "video_query": "stair climber machine form"
+ },
+ {
+  "code": "jump_rope",
+  "name": "Jump rope",
+  "equipment": "other",
+  "description": "Skipping a rope with small, quick hops. It trains the heart and lungs, builds foot speed and works the calves.",
+  "category": "cardio",
+  "exercise_type": "cardio",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "cardio"
+  ],
+  "secondary_muscles": [
+   "calves",
+   "shoulders",
+   "forearms"
+  ],
+  "setup_notes": "Hold the handles at hip height with the rope behind your heels and enough space around you.",
+  "instructions": [
+   "Turn the rope with your wrists, not your whole arms.",
+   "Hop lightly on the balls of your feet just high enough to clear the rope.",
+   "Keep your elbows close to your sides.",
+   "Work in 30 to 60 second rounds with rests in between."
+  ],
+  "correct_form_cues": "Small, low hops. Wrists turn the rope. Eyes forward.",
+  "tips": "Begin with 30 second rounds and 30 seconds rest, and build up the duration. Breathe steadily.",
+  "common_mistakes": "Jumping too high. Turning the rope with big arm circles. Landing on flat feet.",
+  "safety_notes": "Jump on a forgiving surface and stop if your calves or shins feel sore.",
+  "video_query": "jump rope technique"
+ },
+ {
+  "code": "high_knees",
+  "name": "High knees",
+  "equipment": "bodyweight",
+  "description": "A fast running-in-place drill where you drive your knees up toward hip height. It raises the heart rate and works the hip flexors and calves.",
+  "category": "conditioning",
+  "exercise_type": "cardio",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "cardio"
+  ],
+  "secondary_muscles": [
+   "hip_flexors",
+   "quads",
+   "calves",
+   "core"
+  ],
+  "setup_notes": "Stand tall with your feet hip width apart and your arms bent at your sides.",
+  "instructions": [
+   "Drive one knee up to about hip height.",
+   "Switch quickly to the other knee.",
+   "Pump your arms to match your legs.",
+   "Stay on the balls of your feet and keep a quick pace."
+  ],
+  "correct_form_cues": "Tall posture. Knees to hip height. Quick, light steps.",
+  "tips": "Work in 20 to 30 second bursts with rest. Slow it into marching if you need a lower impact.",
+  "common_mistakes": "Leaning back. Short, shuffling steps. Landing on the heels.",
+  "safety_notes": "Use a non-slip surface and slow down if your hip flexors or knees feel strained.",
+  "video_query": "high knees exercise form"
+ },
+ {
+  "code": "jumping_jacks",
+  "name": "Jumping jacks",
+  "equipment": "bodyweight",
+  "description": "A full-body jump that moves your arms and legs out and in together. It raises the heart rate and is a classic warm-up and cardio drill.",
+  "category": "conditioning",
+  "exercise_type": "cardio",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "cardio"
+  ],
+  "secondary_muscles": [
+   "calves",
+   "shoulders",
+   "quads"
+  ],
+  "setup_notes": "Stand tall with your feet together and arms at your sides.",
+  "instructions": [
+   "Jump your feet out wide while swinging your arms overhead.",
+   "Jump your feet back together while lowering your arms.",
+   "Land softly on the balls of your feet.",
+   "Keep a steady rhythm for the set time."
+  ],
+  "correct_form_cues": "Soft landings. Arms overhead. Steady rhythm.",
+  "tips": "Use for warm-ups or 30 second intervals, and step side to side for a lower-impact version. Breathe rhythmically.",
+  "common_mistakes": "Landing with stiff legs. Short arm swings. Slouching the chest.",
+  "safety_notes": "Land softly and swap to a step-out version if your knees or shins complain.",
+  "video_query": "jumping jacks exercise form"
+ },
+ {
+  "code": "box_jump",
+  "name": "Box jump",
+  "equipment": "other",
+  "description": "An explosive jump onto a sturdy box from a standing start. It trains power in the glutes, quads and calves.",
+  "category": "conditioning",
+  "exercise_type": "plyometric",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "calves",
+   "hamstrings",
+   "core"
+  ],
+  "setup_notes": "Stand about a foot in front of a stable box with your feet shoulder width apart.",
+  "instructions": [
+   "Swing your arms back and dip into a quarter squat.",
+   "Explode up, swinging your arms and jumping onto the box.",
+   "Land softly with both feet fully on the box and your hips back.",
+   "Stand tall, then step down, do not jump down."
+  ],
+  "correct_form_cues": "Land softly. Full feet on the box. Step down.",
+  "tips": "Start with a low box and raise it slowly, resting fully between reps. Stay with 3 to 5 reps per set.",
+  "common_mistakes": "Jumping down from the box. Landing with a deep, collapsed squat. Using a wobbly box.",
+  "safety_notes": "Use a stable box and step down to protect your Achilles and knees.",
+  "video_query": "box jump form"
+ },
+ {
+  "code": "sled_push",
+  "name": "Sled push",
+  "equipment": "other",
+  "description": "Pushing a weighted sled across the floor with your arms extended. It trains the legs and glutes and builds conditioning with low joint impact.",
+  "category": "conditioning",
+  "exercise_type": "compound",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "calves",
+   "core",
+   "shoulders",
+   "triceps"
+  ],
+  "setup_notes": "Load the sled, grip the handles with arms straight and lean forward with your body in a diagonal line.",
+  "instructions": [
+   "Brace your abs and keep your back flat.",
+   "Drive with the legs, taking powerful steps.",
+   "Keep your arms straight and your hips low.",
+   "Push for 10 to 20 meters, rest, then repeat."
+  ],
+  "correct_form_cues": "Flat back. Drive from the legs. Low, powerful steps.",
+  "tips": "Use short sprints with 60 to 90 seconds rest, and add weight gradually. Breathe in a steady rhythm.",
+  "common_mistakes": "Rounding the back. Standing too upright. Taking short, shuffling steps.",
+  "safety_notes": "Start with a light load and keep your back flat to protect your spine.",
+  "video_query": "sled push exercise form"
+ },
+ {
+  "code": "battle_ropes",
+  "name": "Battle rope waves",
+  "equipment": "other",
+  "description": "Alternating waves made with two heavy ropes anchored at one end. It trains the heart and lungs and the shoulders, arms and core.",
+  "category": "conditioning",
+  "exercise_type": "cardio",
+  "difficulty": "intermediate",
+  "venue_type": "commercial_gym",
+  "primary_muscles": [
+   "shoulders",
+   "cardio"
+  ],
+  "secondary_muscles": [
+   "core",
+   "forearms",
+   "biceps"
+  ],
+  "setup_notes": "Hold one end of each rope with your feet shoulder width apart, knees slightly bent and hips pushed back.",
+  "instructions": [
+   "Brace your abs and keep your chest up.",
+   "Raise and lower your arms alternately to make waves.",
+   "Keep the waves moving along the rope.",
+   "Work for 20 to 30 seconds, then rest."
+  ],
+  "correct_form_cues": "Hips back, chest up. Waves from the shoulders. Steady rhythm.",
+  "tips": "Do 20 to 30 seconds of work with 30 to 60 seconds rest and increase the rounds gradually. Breathe steadily.",
+  "common_mistakes": "Rounding the back. Using only the wrists. Standing upright with locked knees.",
+  "safety_notes": "Keep your back flat and knees soft to protect your lower back.",
+  "video_query": "battle ropes waves form"
+ },
+ {
+  "code": "skater_jump",
+  "name": "Skater jump",
+  "equipment": "bodyweight",
+  "description": "A side-to-side bound where you jump from one leg to the other. It trains power in the glutes and quads and challenges balance.",
+  "category": "conditioning",
+  "exercise_type": "plyometric",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "glutes",
+   "quads"
+  ],
+  "secondary_muscles": [
+   "calves",
+   "adductors",
+   "core"
+  ],
+  "setup_notes": "Stand on one leg with a slight knee bend and your other foot lifted behind you.",
+  "instructions": [
+   "Push off your standing leg and leap sideways.",
+   "Land softly on the opposite leg with a bent knee.",
+   "Swing your arms across your body for balance.",
+   "Pause briefly, then bound back to the other side."
+  ],
+  "correct_form_cues": "Land softly. Knee over toe. Hold the landing.",
+  "tips": "Shorten the leap to regress, and add a hold on each landing to build control. Rest between sets.",
+  "common_mistakes": "Landing with a stiff knee. Letting the knee cave inward. Rushing without balance.",
+  "safety_notes": "Use non-slip floors and shorter bounds if your balance is shaky.",
+  "video_query": "skater jump exercise form"
+ },
+ {
+  "code": "cat_cow",
+  "name": "Cat-cow",
+  "equipment": "bodyweight",
+  "description": "A gentle hands-and-knees movement that alternates between arching and rounding the spine. It improves spinal mobility and warms up the back and core.",
+  "category": "mobility",
+  "exercise_type": "mobility",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "lower_back"
+  ],
+  "secondary_muscles": [
+   "upper_back",
+   "core"
+  ],
+  "setup_notes": "Start on all fours with your hands under your shoulders and knees under your hips.",
+  "instructions": [
+   "Inhale and let your belly drop as you lift your chest and tailbone (cow).",
+   "Exhale and round your spine up toward the ceiling (cat).",
+   "Tuck your chin and tailbone slightly in cat.",
+   "Move slowly through each position for 8 to 12 reps."
+  ],
+  "correct_form_cues": "Move with your breath. Slow and smooth. Move the whole spine.",
+  "tips": "Pair each position with a full breath and hold each end position for a second. Keep the movement comfortable.",
+  "common_mistakes": "Rushing the movement. Only moving the neck. Pushing past a comfortable range.",
+  "safety_notes": "Move within a comfortable range and stop if you feel sharp pain.",
+  "video_query": "cat cow stretch"
+ },
+ {
+  "code": "worlds_greatest_stretch",
+  "name": "World's greatest stretch",
+  "equipment": "bodyweight",
+  "description": "A lunge-based flow that opens the hips, hamstrings and upper back at once. It is a mobility drill and warm-up.",
+  "category": "mobility",
+  "exercise_type": "mobility",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "hip_flexors"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "glutes",
+   "upper_back",
+   "adductors"
+  ],
+  "setup_notes": "Start in a high plank, then step one foot outside the same-side hand into a deep lunge.",
+  "instructions": [
+   "Place both hands inside your front foot.",
+   "Drop your hips toward the floor and keep your back leg straight.",
+   "Rotate your chest and reach the inside arm to the ceiling.",
+   "Return your hand down, straighten the front leg to stretch the hamstring, then switch sides."
+  ],
+  "correct_form_cues": "Long back leg. Rotate through the chest. Look at your hand.",
+  "tips": "Do 5 reps per side and hold each position for a breath or two. Breathe out as you rotate.",
+  "common_mistakes": "Rushing through the positions. Letting the back knee collapse. Rotating only the arm.",
+  "safety_notes": "Move only as far as is comfortable and stop if your knee feels pinched.",
+  "video_query": "worlds greatest stretch"
+ },
+ {
+  "code": "hip_90_90",
+  "name": "90/90 hip switch",
+  "equipment": "bodyweight",
+  "description": "A floor drill where you rotate your legs between two 90-degree positions. It improves hip internal and external rotation.",
+  "category": "mobility",
+  "exercise_type": "mobility",
+  "difficulty": "intermediate",
+  "venue_type": "both",
+  "primary_muscles": [
+   "glutes",
+   "hip_flexors"
+  ],
+  "secondary_muscles": [
+   "adductors",
+   "obliques"
+  ],
+  "setup_notes": "Sit on the floor with your front shin in front and your back shin to the side, both knees bent at about 90 degrees.",
+  "instructions": [
+   "Sit tall with your chest lifted.",
+   "Lean gently toward your front shin to stretch the hip.",
+   "Rotate your knees to the other side by lifting and switching legs.",
+   "Move smoothly between sides for 8 to 10 reps."
+  ],
+  "correct_form_cues": "Sit tall. Move slowly. Keep both feet relaxed.",
+  "tips": "Put your hands on the floor behind you if it feels hard, or sit on a cushion to ease the stretch. Breathe slowly.",
+  "common_mistakes": "Slouching the back. Forcing the knees down. Rushing the switch.",
+  "safety_notes": "Do not force your knees down and stop if you feel knee pain.",
+  "video_query": "90 90 hip switch"
+ },
+ {
+  "code": "thoracic_rotation",
+  "name": "Quadruped thoracic rotation",
+  "equipment": "bodyweight",
+  "description": "A hands-and-knees drill where you rotate your upper back with one hand behind your head. It improves mobility in the thoracic spine.",
+  "category": "mobility",
+  "exercise_type": "mobility",
+  "difficulty": "beginner",
+  "venue_type": "both",
+  "primary_muscles": [
+   "upper_back"
+  ],
+  "secondary_muscles": [
+   "obliques",
+   "shoulders",
+   "core"
+  ],
+  "setup_notes": "Start on all fours, place one hand behind your head and keep your other hand under your shoulder.",
+  "instructions": [
+   "Sit your hips back slightly toward your heels.",
+   "Rotate your upper back and point the elbow toward the ceiling.",
+   "Follow your elbow with your eyes.",
+   "Return and repeat for 8 to 10 reps per side."
+  ],
+  "correct_form_cues": "Hips stay still. Rotate through the upper back. Follow your elbow.",
+  "tips": "Pause at the top for a breath for extra stretch. Move slowly and breathe out as you rotate.",
+  "common_mistakes": "Rotating from the lower back. Shifting the hips side to side. Rushing the reps.",
+  "safety_notes": "Rotate only within a comfortable range and stop if you feel pinching.",
+  "video_query": "quadruped thoracic rotation"
+ }
+]

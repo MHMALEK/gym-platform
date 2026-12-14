@@ -25,7 +25,7 @@ import { dayTotals, mealTotals } from "../lib/nutritionTotals";
 import type { WorkoutBlockType, WorkoutLine } from "../lib/workoutLineModel";
 import { effectiveNumeric, effectiveText, exerciseGroupRange, setOrdinalInGroup } from "../lib/workoutLineModel";
 import { safeHtml } from "../lib/safeHtml";
-import { ExerciseMediaPreview } from "./ExerciseMediaPreview";
+import { ExerciseMediaPreview, youtubeEmbedUrl } from "./ExerciseMediaPreview";
 
 type WorkoutGroup = {
   key: string;
@@ -950,7 +950,8 @@ function VideoLinks({
         </Typography>
       </Stack>
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)" }, gap: 1.25 }}>
-        {links.map((link) => (
+        {links.map((link) =>
+          youtubeEmbedUrl(link.url) ? (
           <Box key={`${link.id ?? link.url}`}>
             <ExerciseMediaPreview
               url={link.url}
@@ -966,7 +967,32 @@ function VideoLinks({
               </Typography>
             </Stack>
           </Box>
-        ))}
+          ) : (
+            <ButtonBase
+              key={`${link.id ?? link.url}`}
+              component="a"
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={{
+                justifyContent: "flex-start",
+                gap: 1,
+                px: 1.5,
+                py: 1.25,
+                borderRadius: 1,
+                border: "1px solid",
+                borderColor: "divider",
+                fontSize: 13,
+                fontWeight: 700,
+                textAlign: "start",
+                "&:hover": { borderColor: ACCENT_BORDER, bgcolor: ACCENT_FAINT },
+              }}
+            >
+              <PlayCircle size={16} strokeWidth={2.2} style={{ flexShrink: 0, color: ACCENT }} />
+              {link.title || "Watch on YouTube"}
+            </ButtonBase>
+          ),
+        )}
       </Box>
     </Box>
   );

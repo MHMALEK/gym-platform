@@ -89,7 +89,8 @@ def _exercise_filters(
     if category:
         cond.append(Exercise.category == category)
     if equipment:
-        cond.append(Exercise.equipment.ilike(f"%{equipment.strip()}%"))
+        # Platform rows use fixed codes (barbell, machine, cardio_machine, …), so match exactly.
+        cond.append(Exercise.equipment == equipment.strip())
     if muscle_group_id:
         cond.append(
             Exercise.id.in_(
@@ -211,7 +212,10 @@ async def get_catalog_training_plan(
         coach_id=plan.coach_id,
         name=plan.name,
         description=plan.description,
+        workout_rich_html=plan.workout_rich_html,
         source_catalog_plan_id=plan.source_catalog_plan_id,
+        venue_type=plan.venue_type,
+        days=plan.days,
         items=items_out,
     )
 
