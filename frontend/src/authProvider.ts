@@ -32,12 +32,17 @@ async function bootstrapCoach() {
 }
 
 export const authProvider: AuthProvider = {
-  login: async ({ email, password }) => {
+  login: async ({ email, password, resume }) => {
     if (devAuth) {
       localStorage.setItem(ACCESS_TOKEN_KEY, "dev");
       return bootstrapCoach();
     }
     try {
+      if (resume) {
+        // Arrived from the email-confirmation link: the session is already in the URL.
+        if (!(await currentSession())) return fail("Sign-in failed", new Error("Please sign in."));
+        return bootstrapCoach();
+      }
       const { data, error } = await requireSupabase().auth.signInWithPassword({
         email: String(email),
         password: String(password),
@@ -60,7 +65,7 @@ export const authProvider: AuthProvider = {
         email: String(email),
         password: String(password),
         options: {
-          emailRedirectTo: `${window.location.origin}/login`,
+          emailRedirectTo: `${window.location.origin}/login?confirmed=1`,
           data: fullName ? { full_name: fullName } : {},
         },
       });
@@ -68,7 +73,7 @@ export const authProvider: AuthProvider = {
       if (!data.session) {
         return {
           success: true,
-          redirectTo: "/login",
+          redirectTo: "/login?check=1",
           successNotification: {
             message: "Check your email",
             description: "Confirm your email address, then sign in.",
@@ -141,9 +146,11 @@ export const authProvider: AuthProvider = {
         if (who.role === "client") {
           return { authenticated: false, redirectTo: "/client/login", logout: true };
         }
-        if (who.role === "coach") {
-          setUserRole("coach");
+        if (who.role !== "coach") {
+          // Signed in but not linked to a coach profile yet (e.g. mid sign-up): stay on the sign-in page.
+          return { authenticated: false, redirectTo: "/login" };
         }
+        setUserRole("coach");
       } catch {
         /* allow coach routes to surface API errors */
       }
