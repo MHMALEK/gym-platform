@@ -87,6 +87,7 @@ export function ClientTrainingHistoryPage() {
             >
               <Box>
                 <Typography fontWeight={600}>
+                  {session.title ? `${session.title} · ` : ""}
                   {dayjs(session.started_at).format("MMM D, YYYY · h:mm A")}
                 </Typography>
                 <Typography variant="body2" color="text.secondary">

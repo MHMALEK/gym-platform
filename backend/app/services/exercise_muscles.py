@@ -4,6 +4,7 @@ from sqlalchemy.orm import selectinload
 
 from app.models.exercise import Exercise
 from app.models.exercise_muscle_group import ExerciseMuscleGroup
+from app.models.media_asset import ExerciseMedia
 from app.models.muscle_group import MuscleGroup
 
 EXERCISE_MUSCLE_LOADER = (
@@ -12,6 +13,7 @@ EXERCISE_MUSCLE_LOADER = (
 EXERCISE_DETAIL_LOADERS = (
     EXERCISE_MUSCLE_LOADER,
     selectinload(Exercise.video_links),
+    selectinload(Exercise.media_links).selectinload(ExerciseMedia.media_asset),
 )
 
 

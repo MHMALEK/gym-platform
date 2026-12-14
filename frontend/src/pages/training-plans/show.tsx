@@ -9,6 +9,7 @@ import { Link } from "react-router-dom";
 import { AssignPlanToClientsDialog } from "../../components/AssignPlanToClientsDialog";
 import { workoutLinesFromApiItems } from "../../components/WorkoutItemsEditor";
 import { WorkoutDaysEditor, type PlanDay } from "../../components/workout-builder/WorkoutDaysEditor";
+import { safeHtml } from "../../lib/safeHtml";
 import { trainingPlanPreviewPath } from "./preview";
 
 type Item = {
@@ -83,7 +84,7 @@ export function TrainingPlanShow() {
           <Typography variant="h6" sx={{ mb: 1 }}>
             {t("workouts.richSectionTitle")}
           </Typography>
-          <div className="workout-rich-preview" dangerouslySetInnerHTML={{ __html: record.workout_rich_html }} />
+          <div className="workout-rich-preview" dangerouslySetInnerHTML={{ __html: safeHtml(record.workout_rich_html) }} />
         </div>
       ) : null}
 

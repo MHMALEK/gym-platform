@@ -34,6 +34,8 @@ export type WorkoutLine = {
     equipment?: string | null;
     difficulty?: string | null;
     video_links?: Array<{ id?: number; url: string; title?: string | null }>;
+    instructions?: string[];
+    media?: Array<{ url: string; content_type: string; role?: string }>;
   };
   block_id: string | null;
   block_type: WorkoutBlockType | null;

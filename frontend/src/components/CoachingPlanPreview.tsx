@@ -24,6 +24,7 @@ import type { DietMeal } from "../lib/nutritionTotals";
 import { dayTotals, mealTotals } from "../lib/nutritionTotals";
 import type { WorkoutBlockType, WorkoutLine } from "../lib/workoutLineModel";
 import { effectiveNumeric, effectiveText, exerciseGroupRange, setOrdinalInGroup } from "../lib/workoutLineModel";
+import { safeHtml } from "../lib/safeHtml";
 import { ExerciseMediaPreview } from "./ExerciseMediaPreview";
 
 type WorkoutGroup = {
@@ -129,7 +130,7 @@ export function CoachingPlanPreview({
         <Box
           className="workout-rich-preview"
           sx={{ color: "text.secondary" }}
-          dangerouslySetInnerHTML={{ __html: workoutRichHtml }}
+          dangerouslySetInnerHTML={{ __html: safeHtml(workoutRichHtml) }}
         />
       ) : null}
       {groups.length ? (
@@ -501,7 +502,11 @@ function ExerciseBody({
   const setRows = group.rows.filter((row) => row.row_type !== "exercise");
   const rows = setRows.length ? setRows : [group.head];
   const exercise = group.head.exercise;
-  const media = exercise?.demo_media_url || exercise?.thumbnail_url;
+  const gallery = exercise?.media ?? [];
+  const media = exercise?.demo_media_url || exercise?.thumbnail_url || gallery[0]?.url;
+  const extraMedia = gallery.filter((m) => m.url !== media);
+  const instructions = (exercise?.instructions ?? []).filter((s) => s.trim());
+  const lineNotes = group.head.notes?.trim() || null;
   const firstRowIndex = allRows.indexOf(rows[0] ?? group.head);
   const firstReps = effectiveNumeric(allRows, firstRowIndex, "reps");
   const firstDuration = effectiveNumeric(allRows, firstRowIndex, "duration_sec");
@@ -513,13 +518,20 @@ function ExerciseBody({
   const target = firstDuration != null ? `${firstDuration}s` : firstReps != null ? `${firstReps}` : "—";
   const targetSubtitle = firstDuration != null ? "hold" : firstReps != null ? "reps" : "as coached";
   const coachingSections = [
+    { title: "Coach notes", text: lineNotes },
+    { title: "About this exercise", text: exercise?.description },
     { title: "Coaching tips", text: exercise?.tips },
     { title: "Correct form cues", text: exercise?.correct_form_cues },
     { title: "Common mistakes", text: exercise?.common_mistakes },
     { title: "Setup notes", text: exercise?.setup_notes },
     { title: "Safety notes", text: exercise?.safety_notes },
   ].filter((section) => section.text?.trim());
-  const hasMore = rows.length > 1 || coachingSections.length > 0 || (exercise?.video_links?.length ?? 0) > 0;
+  const hasMore =
+    rows.length > 1 ||
+    coachingSections.length > 0 ||
+    instructions.length > 0 ||
+    extraMedia.length > 0 ||
+    (exercise?.video_links?.length ?? 0) > 0;
   const numberLabel = String(index + 1).padStart(2, "0");
 
   const [open, setOpen] = useState(false);
@@ -681,6 +693,34 @@ function ExerciseBody({
                       <DetailTextSection key={section.title} title={section.title} text={section.text} />
                     ))}
                   </Stack>
+                ) : null}
+                {instructions.length ? (
+                  <Box sx={{ mt: 2.25, maxWidth: 760 }}>
+                    <Typography variant="overline" sx={{ fontWeight: 800, letterSpacing: "0.1em", color: "text.secondary" }}>
+                      How to do it
+                    </Typography>
+                    <Box component="ol" sx={{ m: 0, mt: 0.5, pl: 2.5, "& li": { mb: 0.5, fontSize: 14, lineHeight: 1.55 } }}>
+                      {instructions.map((step, i) => (
+                        <li key={i}>{step}</li>
+                      ))}
+                    </Box>
+                  </Box>
+                ) : null}
+                {extraMedia.length ? (
+                  <Box
+                    sx={{
+                      mt: 2.25,
+                      display: "grid",
+                      gap: 1,
+                      gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))" },
+                    }}
+                  >
+                    {extraMedia.map((m) => (
+                      <Box key={m.url} sx={{ borderRadius: 1, overflow: "hidden", border: "1px solid", borderColor: "divider" }}>
+                        <ExerciseMediaPreview url={m.url} title={group.head.exercise_name} aspectRatio="16/9" rounded={false} />
+                      </Box>
+                    ))}
+                  </Box>
                 ) : null}
                 {exercise?.video_links?.length ? (
                   <VideoLinks

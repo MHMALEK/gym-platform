@@ -24,6 +24,7 @@ class WorkoutEntryLog(BaseModel):
 class ClientWorkoutSessionCreate(BaseModel):
     entries: list[WorkoutEntryLog] = Field(default_factory=list)
     notes: str | None = None
+    title: str | None = Field(default=None, max_length=120)
     started_at: datetime | None = None
     complete: bool = True
 
@@ -39,6 +40,7 @@ class ClientWorkoutSessionRead(BaseModel):
     started_at: datetime
     completed_at: datetime | None
     notes: str | None
+    title: str | None = None
     entries: list[WorkoutEntryLog]
     exercise_count: int
     completed_exercise_count: int
