@@ -1,14 +1,18 @@
+import { useLogin } from "@refinedev/core";
 import LoadingButton from "@mui/lab/LoadingButton";
+import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import CardHeader from "@mui/material/CardHeader";
+import Divider from "@mui/material/Divider";
 import Link from "@mui/material/Link";
+import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { useLogin } from "@refinedev/core";
-import { Link as RouterLink, useSearchParams } from "react-router-dom";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link as RouterLink, useSearchParams } from "react-router-dom";
+
+import { AuthShell } from "../../components/auth/AuthShell";
+import { useResumeAfterConfirm } from "../../components/auth/useResumeAfterConfirm";
 
 const devAuth = import.meta.env.VITE_DEV_AUTH === "true";
 
@@ -17,102 +21,74 @@ export function ClientLoginPage() {
   const { t } = useTranslation();
   const [params] = useSearchParams();
   const inviteFromUrl = params.get("invite") ?? "";
+  const [devInvite, setDevInvite] = useState(inviteFromUrl);
+  const { resuming, confirmed } = useResumeAfterConfirm();
+  const registerHref = `/client/register${inviteFromUrl ? `?invite=${encodeURIComponent(inviteFromUrl)}` : ""}`;
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: 24,
-      }}
-    >
-      <Card sx={{ width: "min(420px, 100%)", borderRadius: 3, boxShadow: "none" }}>
-        <CardHeader title={t("clientAuth.loginTitle")} subheader={t("clientAuth.loginSubtitle")} />
-        <CardContent>
-          {devAuth ? (
-            <>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                {t("clientAuth.devHint")}
-              </Typography>
-              <TextField
-                label={t("clientAuth.inviteCode")}
-                fullWidth
-                margin="normal"
-                id="dev-invite-code"
-                defaultValue={inviteFromUrl}
-                helperText={t("clientAuth.devInviteHint")}
-              />
-              <LoadingButton
-                variant="contained"
-                fullWidth
-                loading={isLoading}
-                sx={{ mt: 1 }}
-                onClick={() => {
-                  const el = document.getElementById("dev-invite-code") as HTMLInputElement | null;
-                  login({ invite_code: el?.value ?? inviteFromUrl });
-                }}
-              >
-                {t("clientAuth.devLogin")}
-              </LoadingButton>
-            </>
-          ) : (
-            <Box
-              component="form"
-              onSubmit={(e) => {
-                e.preventDefault();
-                const fd = new FormData(e.currentTarget);
-                login({
-                  email: String(fd.get("email") ?? ""),
-                  password: String(fd.get("password") ?? ""),
-                });
-              }}
-            >
-              <TextField
-                name="email"
-                label={t("login.email")}
-                type="email"
-                required
-                fullWidth
-                margin="normal"
-                autoComplete="email"
-              />
-              <TextField
-                name="password"
-                label={t("login.password")}
-                type="password"
-                required
-                fullWidth
-                margin="normal"
-                autoComplete="current-password"
-              />
-              <LoadingButton type="submit" variant="contained" fullWidth sx={{ mt: 2 }} loading={isLoading}>
-                {t("login.signIn")}
-              </LoadingButton>
-              <Typography variant="body2" sx={{ mt: 2, textAlign: "center" }}>
-                <Link component={RouterLink} to="/client/forgot-password">
-                  {t("login.forgotPassword")}
-                </Link>
-              </Typography>
-            </Box>
-          )}
-          <Typography variant="body2" sx={{ mt: 2, textAlign: "center" }}>
+    <AuthShell
+      audience="client"
+      title={t("clientAuth.loginTitle")}
+      subtitle={t("clientAuth.loginSubtitle")}
+      busyText={resuming ? t("authShell.confirming") : null}
+      footer={
+        <Stack spacing={1.25} alignItems="center">
+          <Typography variant="body2" color="text.secondary">
             {t("clientAuth.noAccount")}{" "}
-            <Link
-              component={RouterLink}
-              to={`/client/register${inviteFromUrl ? `?invite=${encodeURIComponent(inviteFromUrl)}` : ""}`}
-            >
-              {t("register.signUp")}
+            <Link component={RouterLink} to={registerHref} fontWeight={700}>
+              {t("clientAuth.registerTitle")}
             </Link>
           </Typography>
-          <Typography variant="body2" sx={{ mt: 1, textAlign: "center" }}>
-            <Link component={RouterLink} to="/login">
+          <Divider flexItem />
+          <Typography variant="body2" color="text.secondary">
+            {t("authShell.areYouCoach")}{" "}
+            <Link component={RouterLink} to="/login" fontWeight={700}>
               {t("clientAuth.coachPortal")}
             </Link>
           </Typography>
-        </CardContent>
-      </Card>
-    </div>
+        </Stack>
+      }
+    >
+      {params.get("check") === "1" ? <Alert severity="info" sx={{ mb: 2 }}>{t("authShell.checkEmail")}</Alert> : null}
+      {confirmed && !resuming ? <Alert severity="success" sx={{ mb: 2 }}>{t("authShell.confirmedSignIn")}</Alert> : null}
+      {devAuth ? (
+        <>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+            {t("clientAuth.devHint")}
+          </Typography>
+          <TextField
+            label={t("clientAuth.inviteCode")}
+            fullWidth
+            margin="normal"
+            value={devInvite}
+            onChange={(e) => setDevInvite(e.target.value)}
+            helperText={t("clientAuth.devInviteHint")}
+          />
+          <LoadingButton variant="contained" fullWidth size="large" loading={isLoading} sx={{ mt: 1 }} onClick={() => login({ invite_code: devInvite.trim() })}>
+            {t("clientAuth.devLogin")}
+          </LoadingButton>
+        </>
+      ) : (
+        <Box
+          component="form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const fd = new FormData(e.currentTarget);
+            login({ email: String(fd.get("email") ?? ""), password: String(fd.get("password") ?? "") });
+          }}
+        >
+          <TextField name="email" label={t("login.email")} type="email" required fullWidth margin="normal" autoComplete="email" autoFocus />
+          <TextField name="password" label={t("login.password")} type="password" required fullWidth margin="normal" autoComplete="current-password" />
+          <Box sx={{ textAlign: "end", mt: 0.5 }}>
+            <Link component={RouterLink} to="/client/forgot-password" variant="body2">
+              {t("login.forgotPassword")}
+            </Link>
+          </Box>
+          <LoadingButton type="submit" variant="contained" fullWidth size="large" sx={{ mt: 2.5, py: 1.3 }} loading={isLoading}>
+            {t("login.signIn")}
+          </LoadingButton>
+        </Box>
+      )}
+    </AuthShell>
   );
 }

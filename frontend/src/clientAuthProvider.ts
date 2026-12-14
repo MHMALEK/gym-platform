@@ -41,12 +41,22 @@ function metadataString(meta: Record<string, unknown> | undefined, key: string):
 }
 
 export const clientAuthProvider: AuthProvider = {
-  login: async ({ email, password, invite_code: inviteCode }) => {
+  login: async ({ email, password, invite_code: inviteCode, resume }) => {
     if (devAuth) {
       localStorage.setItem(ACCESS_TOKEN_KEY, DEV_CLIENT_TOKEN);
       return bootstrapClient({ invite_code: typeof inviteCode === "string" ? inviteCode : undefined });
     }
     try {
+      if (resume) {
+        // Arrived from the email-confirmation link: the session is already in the URL.
+        const session = await currentSession();
+        if (!session) return fail("Sign-in failed", new Error("Please sign in."));
+        const meta = session.user?.user_metadata;
+        return bootstrapClient({
+          invite_code: metadataString(meta, "invite_code"),
+          name: metadataString(meta, "full_name"),
+        });
+      }
       const { data, error } = await requireSupabase().auth.signInWithPassword({
         email: String(email),
         password: String(password),
@@ -77,7 +87,7 @@ export const clientAuthProvider: AuthProvider = {
         email: String(email),
         password: String(password),
         options: {
-          emailRedirectTo: `${window.location.origin}/client/login`,
+          emailRedirectTo: `${window.location.origin}/client/login?confirmed=1`,
           data: { invite_code: code, ...(fullName ? { full_name: fullName } : {}) },
         },
       });
@@ -85,7 +95,7 @@ export const clientAuthProvider: AuthProvider = {
       if (!data.session) {
         return {
           success: true,
-          redirectTo: "/client/login",
+          redirectTo: "/client/login?check=1",
           successNotification: {
             message: "Check your email",
             description: "Confirm your email address, then sign in to join your coach.",

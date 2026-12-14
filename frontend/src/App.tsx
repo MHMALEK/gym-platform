@@ -29,6 +29,8 @@ import "dayjs/locale/en";
 import "dayjs/locale/fa";
 import { type ReactNode, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
+
+import { makeTitleHandler } from "./lib/documentTitle";
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
 
 import { authProvider } from "./authProvider";
@@ -131,6 +133,8 @@ function MuiLocaleBridge({ children }: { children: ReactNode }) {
 }
 
 function ClientApp() {
+  const { t: tTitle } = useTranslation();
+  const titleHandler = makeTitleHandler(tTitle);
   const notificationProvider = useNotificationProvider();
 
   return (
@@ -183,13 +187,14 @@ function ClientApp() {
         </Route>
       </Routes>
       <UnsavedChangesNotifier />
-      <DocumentTitleHandler />
+      <DocumentTitleHandler handler={titleHandler} />
     </Refine>
   );
 }
 
 function CoachApp() {
   const { t, i18n } = useTranslation();
+  const titleHandler = makeTitleHandler(t);
   const notificationProvider = useNotificationProvider();
 
   const resources = useMemo(
@@ -375,7 +380,7 @@ function CoachApp() {
         </Route>
       </Routes>
       <UnsavedChangesNotifier />
-      <DocumentTitleHandler />
+      <DocumentTitleHandler handler={titleHandler} />
     </Refine>
   );
 }

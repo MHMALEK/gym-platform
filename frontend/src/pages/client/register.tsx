@@ -1,9 +1,6 @@
 import LoadingButton from "@mui/lab/LoadingButton";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import CardHeader from "@mui/material/CardHeader";
 import CircularProgress from "@mui/material/CircularProgress";
 import Link from "@mui/material/Link";
 import TextField from "@mui/material/TextField";
@@ -13,6 +10,7 @@ import { useEffect, useState } from "react";
 import { Link as RouterLink, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
+import { AuthShell } from "../../components/auth/AuthShell";
 import { apiCoachPreview, type CoachPublicPreview } from "../../lib/authApi";
 
 const devAuth = import.meta.env.VITE_DEV_AUTH === "true";
@@ -55,110 +53,97 @@ export function ClientRegisterPage() {
     };
   }, [inviteCode, t]);
 
+  const signInHref = `/client/login${inviteCode.trim() ? `?invite=${encodeURIComponent(inviteCode.trim())}` : ""}`;
+  const inviteLocked = Boolean(initialInvite) && Boolean(coachPreview);
+
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: 24,
-      }}
+    <AuthShell
+      audience="client"
+      title={coachPreview ? t("clientAuth.joiningCoach", { name: coachPreview.name }) : t("clientAuth.registerTitle")}
+      subtitle={coachPreview?.tagline || t("clientAuth.registerSubtitle")}
+      footer={
+        <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+          {t("clientAuth.haveAccount")}{" "}
+          <Link component={RouterLink} to={signInHref} fontWeight={700}>
+            {t("login.signIn")}
+          </Link>
+        </Typography>
+      }
     >
-      <Card sx={{ width: "min(420px, 100%)", borderRadius: 3, boxShadow: "none" }}>
-        <CardHeader title={t("clientAuth.registerTitle")} subheader={t("clientAuth.registerSubtitle")} />
-        <CardContent>
+      {inviteLocked ? null : (
+        <TextField
+          label={t("clientAuth.inviteCode")}
+          value={inviteCode}
+          onChange={(e) => setInviteCode(e.target.value)}
+          required
+          fullWidth
+          margin="normal"
+          helperText={t("clientAuth.inviteHint")}
+        />
+      )}
+      {previewLoading ? (
+        <Box sx={{ display: "flex", justifyContent: "center", py: 1 }}>
+          <CircularProgress size={22} />
+        </Box>
+      ) : null}
+      {previewError ? <Alert severity="error">{previewError}</Alert> : null}
+      {coachPreview && !inviteLocked ? (
+        <Alert severity="success">{t("clientAuth.joiningCoach", { name: coachPreview.name })}</Alert>
+      ) : null}
+
+      {devAuth ? (
+        <LoadingButton
+          variant="contained"
+          fullWidth
+          size="large"
+          sx={{ mt: 2 }}
+          loading={isLoading}
+          disabled={!inviteCode.trim()}
+          onClick={() => register({ invite_code: inviteCode.trim() })}
+        >
+          {t("clientAuth.devRegister")}
+        </LoadingButton>
+      ) : (
+        <Box
+          component="form"
+          sx={{ mt: 1 }}
+          onSubmit={(e) => {
+            e.preventDefault();
+            const fd = new FormData(e.currentTarget);
+            register({
+              name: String(fd.get("name") ?? ""),
+              email: String(fd.get("email") ?? ""),
+              password: String(fd.get("password") ?? ""),
+              invite_code: inviteCode.trim(),
+            });
+          }}
+        >
+          <TextField name="name" label={t("register.name")} required fullWidth margin="normal" autoComplete="name" />
+          <TextField name="email" label={t("login.email")} type="email" required fullWidth margin="normal" autoComplete="email" />
           <TextField
-            label={t("clientAuth.inviteCode")}
-            value={inviteCode}
-            onChange={(e) => setInviteCode(e.target.value)}
+            name="password"
+            label={t("login.password")}
+            type="password"
             required
             fullWidth
             margin="normal"
-            helperText={t("clientAuth.inviteHint")}
+            autoComplete="new-password"
+            inputProps={{ minLength: 8 }}
+            helperText={t("authShell.passwordHint")}
           />
-          {previewLoading ? (
-            <Box sx={{ display: "flex", justifyContent: "center", py: 1 }}>
-              <CircularProgress size={22} />
-            </Box>
-          ) : null}
-          {previewError ? <Alert severity="error">{previewError}</Alert> : null}
-          {coachPreview ? (
-            <Alert severity="success">
-              {t("clientAuth.joiningCoach", { name: coachPreview.name })}
-              {coachPreview.tagline ? ` — ${coachPreview.tagline}` : ""}
-            </Alert>
-          ) : null}
-
-          {devAuth ? (
-            <LoadingButton
-              variant="contained"
-              fullWidth
-              sx={{ mt: 2 }}
-              loading={isLoading}
-              disabled={!inviteCode.trim()}
-              onClick={() => register({ invite_code: inviteCode.trim() })}
-            >
-              {t("clientAuth.devRegister")}
-            </LoadingButton>
-          ) : (
-            <Box
-              component="form"
-              sx={{ mt: 1 }}
-              onSubmit={(e) => {
-                e.preventDefault();
-                const fd = new FormData(e.currentTarget);
-                register({
-                  name: String(fd.get("name") ?? ""),
-                  email: String(fd.get("email") ?? ""),
-                  password: String(fd.get("password") ?? ""),
-                  invite_code: inviteCode.trim(),
-                });
-              }}
-            >
-              <TextField name="name" label={t("register.name")} required fullWidth margin="normal" />
-              <TextField
-                name="email"
-                label={t("login.email")}
-                type="email"
-                required
-                fullWidth
-                margin="normal"
-                autoComplete="email"
-              />
-              <TextField
-                name="password"
-                label={t("login.password")}
-                type="password"
-                required
-                fullWidth
-                margin="normal"
-                autoComplete="new-password"
-              />
-              <LoadingButton
-                type="submit"
-                variant="contained"
-                fullWidth
-                sx={{ mt: 2 }}
-                loading={isLoading}
-                disabled={!inviteCode.trim() || Boolean(previewError)}
-              >
-                {t("register.signUp")}
-              </LoadingButton>
-            </Box>
-          )}
-
-          <Typography variant="body2" sx={{ mt: 2, textAlign: "center" }}>
-            {t("clientAuth.haveAccount")}{" "}
-            <Link
-              component={RouterLink}
-              to={`/client/login${inviteCode.trim() ? `?invite=${encodeURIComponent(inviteCode.trim())}` : ""}`}
-            >
-              {t("login.signIn")}
-            </Link>
-          </Typography>
-        </CardContent>
-      </Card>
-    </div>
+          <LoadingButton
+            type="submit"
+            variant="contained"
+            fullWidth
+            size="large"
+            sx={{ mt: 2.5, py: 1.3 }}
+            loading={isLoading}
+            disabled={!inviteCode.trim() || Boolean(previewError)}
+          >
+            {t("authShell.createAccount")}
+          </LoadingButton>
+        </Box>
+      )}
+    </AuthShell>
   );
 }
