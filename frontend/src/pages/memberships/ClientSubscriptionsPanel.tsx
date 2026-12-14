@@ -19,6 +19,7 @@ import Select from "@mui/material/Select";
 import Skeleton from "@mui/material/Skeleton";
 import Stack from "@mui/material/Stack";
 import Switch from "@mui/material/Switch";
+import Tooltip from "@mui/material/Tooltip";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
@@ -51,6 +52,7 @@ type Sub = {
   ends_at: string | null;
   status: string;
   notes?: string | null;
+  auto_renew?: boolean;
   plan_template: PlanTemplate | null;
 };
 
@@ -391,6 +393,31 @@ export function ClientSubscriptionsPanel({ clientId, allowMutation, compactHeade
                         >
                           {t("memberships.panel.createInvoice")}
                         </Button>
+                        <Tooltip title={t("memberships.panel.autoRenewHint")}>
+                          <FormControlLabel
+                            sx={{ ml: { sm: "auto" } }}
+                            control={
+                              <Switch
+                                size="small"
+                                checked={r.auto_renew ?? true}
+                                onChange={async (_, checked) => {
+                                  const res = await fetch(`${apiPrefix}/clients/${clientId}/subscriptions/${r.id}`, {
+                                    method: "PATCH",
+                                    headers: authHeaders(),
+                                    body: JSON.stringify({ auto_renew: checked }),
+                                  });
+                                  if (res.ok) {
+                                    message.success(
+                                      checked ? t("memberships.panel.autoRenewOn") : t("memberships.panel.autoRenewOff"),
+                                    );
+                                    loadSubs();
+                                  } else message.error(await res.text());
+                                }}
+                              />
+                            }
+                            label={<Typography variant="body2">{t("memberships.panel.autoRenew")}</Typography>}
+                          />
+                        </Tooltip>
                       </Stack>
                     </Grid>
                   ) : null}
