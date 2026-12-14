@@ -2,11 +2,12 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Literal
 
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, Field, field_validator
 
 from app.schemas.common import ORMBase
 
 InvoiceStatus = Literal["pending", "paid", "overdue", "cancelled"]
+PaymentMethod = Literal["cash", "bank_transfer", "card_in_person", "other"]
 
 
 class ClientSummary(BaseModel):
@@ -18,7 +19,8 @@ class InvoiceCreate(BaseModel):
     client_id: int
     reference: str | None = None
     amount: Decimal | None = None
-    currency: str = "USD"
+    # Defaults to the coach's currency when omitted.
+    currency: str | None = None
     due_date: date | None = None
     status: InvoiceStatus = "pending"
     notes: str | None = None
@@ -26,6 +28,22 @@ class InvoiceCreate(BaseModel):
     subscription_id: int | None = None
     invoice_period_start: date | None = None
     invoice_period_end: date | None = None
+
+
+class RecordPayment(BaseModel):
+    """A payment the coach received outside the app."""
+
+    paid_on: date | None = None  # defaults to today
+    method: PaymentMethod
+    reference: str | None = Field(default=None, max_length=128)
+    note: str | None = Field(default=None, max_length=2000)
+
+    @field_validator("reference", "note", mode="before")
+    @classmethod
+    def blank_to_none(cls, v: str | None) -> str | None:
+        if isinstance(v, str) and not v.strip():
+            return None
+        return v.strip() if isinstance(v, str) else v
 
 
 class InvoiceFromSubscriptionCreate(BaseModel):
@@ -43,8 +61,11 @@ class InvoiceUpdate(BaseModel):
     paid_at: datetime | None = None
     payment_provider: str | None = None
     external_payment_id: str | None = None
+    payment_method: PaymentMethod | None = None
+    payment_reference: str | None = Field(default=None, max_length=128)
+    payment_note: str | None = None
 
-    @field_validator("reference", "notes", "internal_notes", "payment_provider", "external_payment_id", mode="before")
+    @field_validator("reference", "notes", "payment_reference", "payment_note", "internal_notes", "payment_provider", "external_payment_id", mode="before")
     @classmethod
     def empty_to_none(cls, v: str | None) -> str | None:
         if v == "":
@@ -68,6 +89,9 @@ class InvoiceRead(ORMBase):
     paid_at: datetime | None
     payment_provider: str | None
     external_payment_id: str | None
+    payment_method: str | None = None
+    payment_reference: str | None = None
+    payment_note: str | None = None
     created_at: datetime
     updated_at: datetime
     client: ClientSummary | None = None

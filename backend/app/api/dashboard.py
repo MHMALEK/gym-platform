@@ -14,7 +14,7 @@ from app.models.exercise import Exercise
 from app.models.invoice import Invoice
 from app.models.plan_template import PlanTemplate
 from app.models.training_plan import TrainingPlan
-from app.schemas.dashboard import AIDashboardDigest, DashboardSummary, FinanceAlertItem
+from app.schemas.dashboard import AIDashboardDigest, CurrencyAmounts, DashboardSummary, FinanceAlertItem
 from app.services.ai_dashboard_digest import generate_coach_dashboard_digest
 
 router = APIRouter(prefix="/dashboard", tags=["dashboard"])
@@ -70,32 +70,25 @@ async def build_dashboard_summary(coach: Coach, db: AsyncSession) -> DashboardSu
         .where(overdue_cond)
     )
 
-    pending_amount = (
-        select(func.coalesce(func.sum(Invoice.amount), 0))
-        .select_from(Invoice)
-        .join(Client, Client.id == Invoice.client_id)
-        .where(Client.coach_id == cid, Invoice.status == "pending")
-    )
-
     paid_ts = func.coalesce(Invoice.paid_at, Invoice.updated_at)
 
-    paid_month = (
-        select(func.coalesce(func.sum(Invoice.amount), 0))
-        .select_from(Invoice)
-        .join(Client, Client.id == Invoice.client_id)
-        .where(Client.coach_id == cid, Invoice.status == "paid")
-        .where(cast(paid_ts, Date) >= month_start)
-        .where(cast(paid_ts, Date) <= today)
-    )
+    def by_currency(*conds):
+        return (
+            select(Invoice.currency, func.coalesce(func.sum(Invoice.amount), 0))
+            .select_from(Invoice)
+            .join(Client, Client.id == Invoice.client_id)
+            .where(Client.coach_id == cid, *conds)
+            .group_by(Invoice.currency)
+        )
 
-    paid_30d = (
-        select(func.coalesce(func.sum(Invoice.amount), 0))
-        .select_from(Invoice)
-        .join(Client, Client.id == Invoice.client_id)
-        .where(Client.coach_id == cid, Invoice.status == "paid")
-        .where(cast(paid_ts, Date) >= d30)
-        .where(cast(paid_ts, Date) <= today)
+    pending_amount = by_currency(Invoice.status.in_(("pending", "overdue")))
+    paid_month = by_currency(
+        Invoice.status == "paid", cast(paid_ts, Date) >= month_start, cast(paid_ts, Date) <= today
     )
+    paid_30d = by_currency(Invoice.status == "paid", cast(paid_ts, Date) >= d30, cast(paid_ts, Date) <= today)
+
+    async def grouped(stmt) -> dict[str, Decimal]:
+        return {cur: Decimal(v or 0) for cur, v in (await db.execute(stmt)).all()}
 
     active_memberships = (
         select(func.count())
@@ -133,14 +126,16 @@ async def build_dashboard_summary(coach: Coach, db: AsyncSession) -> DashboardSu
         scalar(invoices_total),
         scalar(invoices_pending),
         scalar(invoices_overdue),
-        scalar(pending_amount),
-        scalar(paid_month),
-        scalar(paid_30d),
+        grouped(pending_amount),
+        grouped(paid_month),
+        grouped(paid_30d),
         scalar(active_memberships),
         scalar(plan_templates),
         scalar(exercises),
         scalar(training_plans),
     )
+
+    home_cur = coach.default_currency or "USD"
 
     overdue_rows = await db.execute(
         select(Invoice, Client.name)
@@ -203,9 +198,19 @@ async def build_dashboard_summary(coach: Coach, db: AsyncSession) -> DashboardSu
         invoices_total=int(it),
         invoices_pending=int(ip),
         invoices_overdue=int(io),
-        invoices_pending_amount=pa,
-        invoices_paid_amount_month=Decimal(pm) if pm is not None else Decimal(0),
-        invoices_paid_amount_30d=Decimal(p30) if p30 is not None else Decimal(0),
+        invoices_pending_amount=pa.get(home_cur, Decimal(0)),
+        invoices_paid_amount_month=pm.get(home_cur, Decimal(0)),
+        invoices_paid_amount_30d=p30.get(home_cur, Decimal(0)),
+        amounts_currency=home_cur,
+        amounts_by_currency=[
+            CurrencyAmounts(
+                currency=cur,
+                pending=pa.get(cur, Decimal(0)),
+                paid_month=pm.get(cur, Decimal(0)),
+                paid_30d=p30.get(cur, Decimal(0)),
+            )
+            for cur in sorted(set(pa) | set(pm) | set(p30), key=lambda c: (c != home_cur, c))
+        ],
         finance_overdue=finance_overdue,
         finance_due_soon=finance_due_soon,
         active_memberships=int(am),

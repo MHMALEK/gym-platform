@@ -1,3 +1,4 @@
+import PaymentsIcon from "@mui/icons-material/Payments";
 import PictureAsPdfIcon from "@mui/icons-material/PictureAsPdf";
 import FileDownloadIcon from "@mui/icons-material/FileDownload";
 import Button from "@mui/material/Button";
@@ -9,7 +10,11 @@ import { DataGrid, type GridColDef } from "@mui/x-data-grid";
 import { type BaseRecord } from "@refinedev/core";
 import { CreateButton, DeleteButton, EditButton, List, useDataGrid } from "@refinedev/mui";
 import dayjs from "dayjs";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+
+import { RecordPaymentDialog } from "../../components/payments/InvoicePayment";
+import { paymentSummary, type PaymentInvoice } from "../../lib/payments";
 
 import { apiPrefix, authBearerHeaders } from "../../lib/api";
 import { downloadBlob } from "../../lib/downloadBlob";
@@ -25,7 +30,8 @@ const statusColor: Record<string, "warning" | "success" | "error" | "default"> =
 export function InvoiceList() {
   const { t } = useTranslation();
   const message = useAppMessage();
-  const { dataGridProps } = useDataGrid({ resource: "invoices", syncWithLocation: true });
+  const { dataGridProps, tableQuery } = useDataGrid({ resource: "invoices", syncWithLocation: true });
+  const [paying, setPaying] = useState<PaymentInvoice | null>(null);
 
   const exportCsv = async () => {
     try {
@@ -75,8 +81,10 @@ export function InvoiceList() {
       width: 110,
       renderCell: ({ row }) => {
         const v = String((row as BaseRecord).status ?? "");
+        const paidLine = paymentSummary(t, row as PaymentInvoice);
         return (
           <Chip
+            title={paidLine ?? undefined}
             size="small"
             label={t(`invoices.status.${v}` as never)}
             color={statusColor[v] ?? "default"}
@@ -94,11 +102,18 @@ export function InvoiceList() {
     {
       field: "actions",
       headerName: t("invoices.list.actions"),
-      width: 140,
+      width: 180,
       sortable: false,
       filterable: false,
       renderCell: ({ row }) => (
         <Stack direction="row" spacing={0.5} alignItems="center">
+          {row.status === "pending" || row.status === "overdue" ? (
+            <Tooltip title={t("payments.record")}>
+              <IconButton size="small" color="success" aria-label={t("payments.record")} onClick={() => setPaying(row as PaymentInvoice)}>
+                <PaymentsIcon fontSize="small" />
+              </IconButton>
+            </Tooltip>
+          ) : null}
           <Tooltip title={t("invoices.list.pdf")}>
             <IconButton
               size="small"
@@ -149,6 +164,12 @@ export function InvoiceList() {
         pageSizeOptions={[10, 25, 50]}
         disableRowSelectionOnClick
         sx={{ minWidth: 960 }}
+      />
+      <RecordPaymentDialog
+        invoice={paying}
+        open={paying != null}
+        onClose={() => setPaying(null)}
+        onRecorded={() => void tableQuery.refetch()}
       />
     </List>
   );

@@ -15,17 +15,12 @@ import {
   apiClientInvoices,
   downloadClientInvoicePdf,
   type ClientPortalInvoice,
+  clientInvoiceState,
+  CLIENT_INVOICE_STATE_COLOR,
 } from "../../../lib/clientPortalApi";
 import { downloadBlob } from "../../../lib/downloadBlob";
 import { formatMoney } from "../../../lib/money";
 import { useAppMessage } from "../../../lib/useAppMessage";
-
-const statusColor: Record<string, "warning" | "success" | "error" | "default"> = {
-  pending: "warning",
-  paid: "success",
-  overdue: "error",
-  cancelled: "default",
-};
 
 export function ClientInvoiceListPage() {
   const { t, i18n } = useTranslation();
@@ -99,10 +94,18 @@ export function ClientInvoiceListPage() {
                 <Typography fontWeight={600}>{inv.reference ?? `#${inv.id}`}</Typography>
                 <Typography variant="body2" color="text.secondary">
                   {formatMoney(inv.amount, inv.currency, i18n.language)}
-                  {inv.due_date ? ` · ${t("clientPortal.due")} ${dayjs(inv.due_date).format("MMM D, YYYY")}` : ""}
+                  {inv.status === "paid" && inv.paid_at
+                    ? ` · ${t("clientPortal.paidOn", { date: dayjs(inv.paid_at).format("MMM D, YYYY") })}`
+                    : inv.due_date
+                      ? ` · ${t("clientPortal.due")} ${dayjs(inv.due_date).format("MMM D, YYYY")}`
+                      : ""}
                 </Typography>
               </Box>
-              <Chip size="small" color={statusColor[inv.status] ?? "default"} label={inv.status} />
+              <Chip
+                size="small"
+                color={CLIENT_INVOICE_STATE_COLOR[clientInvoiceState(inv)]}
+                label={t(`clientPortal.invoiceState.${clientInvoiceState(inv)}`)}
+              />
               <Tooltip title={t("clientPortal.downloadPdf")}>
                 <IconButton size="small" onClick={() => void onPdf(inv.id, inv.reference)}>
                   <PictureAsPdfIcon fontSize="small" />

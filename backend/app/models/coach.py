@@ -19,6 +19,10 @@ class Coach(Base, TimestampMixin):
     invite_code: Mapped[str | None] = mapped_column(String(32), unique=True, index=True, nullable=True)
     public_slug: Mapped[str | None] = mapped_column(String(64), unique=True, index=True, nullable=True)
     site_content: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # Shown to clients on unpaid invoices and in the invoice PDF (bank details, cash note, ...).
+    payment_instructions: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # Used for new invoices and membership plans.
+    default_currency: Mapped[str] = mapped_column(String(8), default="USD", nullable=False, server_default="USD")
     site_published: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False, server_default="false")
     # active | suspended (set by the platform owner; suspends the coach and all their clients)
     account_status: Mapped[str] = mapped_column(String(32), default="active", nullable=False, server_default="active")

@@ -1,6 +1,5 @@
 import AddIcon from "@mui/icons-material/Add";
 import PictureAsPdfIcon from "@mui/icons-material/PictureAsPdf";
-import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import MenuItem from "@mui/material/MenuItem";
@@ -20,6 +19,8 @@ import { apiPrefix, authBearerHeaders } from "../../lib/api";
 import { downloadBlob } from "../../lib/downloadBlob";
 import { useAppMessage } from "../../lib/useAppMessage";
 import { RefineAsyncSelect } from "../../components/RefineAsyncSelect";
+import { InvoicePaymentPanel } from "../../components/payments/InvoicePayment";
+import type { PaymentInvoice } from "../../lib/payments";
 import { INVOICE_STATUS_OPTIONS } from "./invoiceOptions";
 
 type InvoiceFormValues = {
@@ -32,8 +33,6 @@ type InvoiceFormValues = {
   notes?: string | null;
   internal_notes?: string | null;
   paid_at?: string | null;
-  payment_provider?: string | null;
-  external_payment_id?: string | null;
 };
 
 export function InvoiceEdit() {
@@ -42,9 +41,10 @@ export function InvoiceEdit() {
   const { id } = useParams();
   const invoiceId = id ? Number(id) : undefined;
 
-  const { control, saveButtonProps } = useForm<InvoiceFormValues>({
+  const { control, saveButtonProps, refineCore } = useForm<InvoiceFormValues>({
     refineCoreProps: { resource: "invoices", id: invoiceId },
   });
+  const record = refineCore.query?.data?.data as PaymentInvoice | undefined;
 
   const status = useWatch({ control, name: "status" });
 
@@ -91,14 +91,7 @@ export function InvoiceEdit() {
       )}
     >
       <Box component="form" sx={{ maxWidth: 560 }}>
-        <Alert severity="info" sx={{ mb: 2 }}>
-          {t("invoices.form.paymentsPlaceholder")}
-        </Alert>
-        <Stack direction="row" flexWrap="wrap" gap={1} sx={{ mb: 2 }}>
-          <Button variant="outlined" disabled>
-            {t("invoices.form.payOnline")}
-          </Button>
-        </Stack>
+        {record ? <InvoicePaymentPanel invoice={record} onChanged={() => void refineCore.query?.refetch()} /> : null}
         <Controller
           name="client_id"
           control={control}
@@ -211,33 +204,6 @@ export function InvoiceEdit() {
               margin="normal"
               multiline
               minRows={2}
-            />
-          )}
-        />
-        <Controller
-          name="payment_provider"
-          control={control}
-          render={({ field }) => (
-            <TextField
-              {...field}
-              value={field.value ?? ""}
-              label={t("invoices.form.paymentProvider")}
-              fullWidth
-              margin="normal"
-              placeholder="stripe, …"
-            />
-          )}
-        />
-        <Controller
-          name="external_payment_id"
-          control={control}
-          render={({ field }) => (
-            <TextField
-              {...field}
-              value={field.value ?? ""}
-              label={t("invoices.form.externalPaymentId")}
-              fullWidth
-              margin="normal"
             />
           )}
         />

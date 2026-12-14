@@ -26,6 +26,10 @@ class Invoice(Base, TimestampMixin):
     internal_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     paid_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     payment_provider: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    # How the coach was paid when recorded by hand: cash, bank_transfer, card_in_person, other.
+    payment_method: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    payment_reference: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    payment_note: Mapped[str | None] = mapped_column(Text, nullable=True)
     external_payment_id: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
     client = relationship("Client", back_populates="invoices")

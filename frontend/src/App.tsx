@@ -14,6 +14,7 @@ import {
   Palette,
   Plug,
   Users,
+  Wallet,
 } from "lucide-react";
 import { ThemeProvider } from "@mui/material/styles";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -85,6 +86,7 @@ import { ClientTrainingSessionPage } from "./pages/client/training/show";
 import { ClientPromotionsPage } from "./pages/client/promotions";
 import { ClientRegisterPage } from "./pages/client/register";
 import { BrandingSettingsPage } from "./pages/settings/branding";
+import { FinancePage } from "./pages/finance";
 import { CoachSiteSettingsPage } from "./pages/settings/coach-site";
 import { IntegrationsSettingsPage } from "./pages/settings/integrations";
 import { PlanTemplateCreate } from "./pages/plan-templates/create";
@@ -238,6 +240,11 @@ function CoachApp() {
         meta: { label: t("nav.invoices"), icon: <FileText size={18} strokeWidth={2} /> },
       },
       {
+        name: "finance",
+        list: "/finance",
+        meta: { label: t("nav.finance"), icon: <Wallet size={18} strokeWidth={2} /> },
+      },
+      {
         name: "plan-templates",
         list: "/plan-templates",
         create: "/plan-templates/create",
@@ -354,6 +361,7 @@ function CoachApp() {
           <Route path="/clients/show/:id/workout-diet-plans" element={<ClientWorkoutDietPlansPage />} />
           <Route path="/clients/show/:id/plan-viewer" element={<ClientPlanViewerPage />} />
           <Route path="/clients/show/:id" element={<ClientShow />} />
+          <Route path="/finance" element={<FinancePage />} />
           <Route path="/invoices" element={<InvoiceList />} />
           <Route path="/invoices/create" element={<InvoiceCreate />} />
           <Route path="/invoices/edit/:id" element={<InvoiceEdit />} />

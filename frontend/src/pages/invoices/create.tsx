@@ -6,7 +6,7 @@ import { Create } from "@refinedev/mui";
 import { useSelect } from "@refinedev/core";
 import { useForm } from "@refinedev/react-hook-form";
 import dayjs from "dayjs";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { Controller } from "react-hook-form";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -14,6 +14,8 @@ import { useTranslation } from "react-i18next";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 
 import { RefineAsyncSelect } from "../../components/RefineAsyncSelect";
+import { apiPrefix, authBearerHeaders } from "../../lib/api";
+import { fetchCoachDefaultCurrency } from "../../lib/payments";
 import { INVOICE_STATUS_OPTIONS } from "./invoiceOptions";
 
 type InvoiceFormValues = {
@@ -39,7 +41,7 @@ export function InvoiceCreate() {
   const defaults = useMemo(
     () => ({
       client_id: initialClientId ?? null,
-      currency: "USD",
+      currency: "",
       status: "pending",
       reference: "",
       amount: null as number | null,
@@ -50,10 +52,16 @@ export function InvoiceCreate() {
     [initialClientId],
   );
 
-  const { control, saveButtonProps } = useForm<InvoiceFormValues>({
+  const { control, saveButtonProps, getValues, setValue } = useForm<InvoiceFormValues>({
     refineCoreProps: { resource: "invoices" },
     defaultValues: defaults,
   });
+
+  useEffect(() => {
+    void fetchCoachDefaultCurrency(apiPrefix, authBearerHeaders()).then((cur) => {
+      if (!getValues("currency")) setValue("currency", cur);
+    });
+  }, [getValues, setValue]);
 
   const clientSelect = useSelect({
     resource: "clients",

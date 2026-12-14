@@ -1,5 +1,5 @@
 import csv
-from datetime import date, datetime
+from datetime import date, datetime, time, timezone
 from io import StringIO
 
 from fastapi import APIRouter, HTTPException, Query, Response
@@ -16,6 +16,7 @@ from app.schemas.invoice import (
     InvoiceFromSubscriptionCreate,
     InvoiceRead,
     InvoiceUpdate,
+    RecordPayment,
     StartPaymentResponse,
 )
 from app.services.invoice_billing import create_invoice_from_subscription, mark_paid_timestamp
@@ -47,6 +48,9 @@ def _invoice_read(inv: Invoice) -> InvoiceRead:
         paid_at=inv.paid_at,
         payment_provider=inv.payment_provider,
         external_payment_id=inv.external_payment_id,
+        payment_method=inv.payment_method,
+        payment_reference=inv.payment_reference,
+        payment_note=inv.payment_note,
         created_at=inv.created_at,
         updated_at=inv.updated_at,
         client=client_summary,
@@ -216,6 +220,55 @@ async def start_payment(invoice_id: int, coach: CurrentCoach, db: DbSession):
     )
 
 
+@router.post("/{invoice_id}/record-payment", response_model=InvoiceRead)
+async def record_payment(invoice_id: int, body: RecordPayment, coach: CurrentCoach, db: DbSession):
+    """Mark an invoice paid with a payment the coach received in person or by transfer."""
+    inv = await _get_invoice_for_coach(db, coach.id, invoice_id)
+    if not inv:
+        raise HTTPException(status_code=404, detail="Invoice not found")
+    if inv.status == "cancelled":
+        raise HTTPException(status_code=409, detail="Cancelled invoices can't be paid")
+    paid_on = body.paid_on or date.today()
+    if paid_on > date.today():
+        raise HTTPException(status_code=422, detail="Payment date can't be in the future")
+    inv.status = "paid"
+    inv.paid_at = datetime.combine(paid_on, time(12, 0), tzinfo=timezone.utc)
+    inv.payment_method = body.method
+    inv.payment_reference = body.reference
+    inv.payment_note = body.note
+    inv.payment_provider = "manual"
+    await db.commit()
+    emit_invoice_event("invoice_marked_paid", {"invoice_id": inv.id, "client_id": inv.client_id, "method": body.method})
+    inv = await _get_invoice_for_coach(db, coach.id, invoice_id)
+    assert inv is not None
+    return _invoice_read(inv)
+
+
+@router.post("/{invoice_id}/revert-payment", response_model=InvoiceRead)
+async def revert_payment(invoice_id: int, coach: CurrentCoach, db: DbSession):
+    """Undo a recorded payment: the invoice goes back to pending."""
+    inv = await _get_invoice_for_coach(db, coach.id, invoice_id)
+    if not inv:
+        raise HTTPException(status_code=404, detail="Invoice not found")
+    if inv.status != "paid":
+        raise HTTPException(status_code=409, detail="Invoice is not paid")
+    inv.status = "pending"
+    clear_payment(inv)
+    await db.commit()
+    inv = await _get_invoice_for_coach(db, coach.id, invoice_id)
+    assert inv is not None
+    return _invoice_read(inv)
+
+
+def clear_payment(inv: Invoice) -> None:
+    inv.paid_at = None
+    inv.payment_method = None
+    inv.payment_reference = None
+    inv.payment_note = None
+    if inv.payment_provider == "manual":
+        inv.payment_provider = None
+
+
 @router.get("/{invoice_id}", response_model=InvoiceRead)
 async def get_invoice(invoice_id: int, coach: CurrentCoach, db: DbSession):
     inv = await _get_invoice_for_coach(db, coach.id, invoice_id)
@@ -242,7 +295,7 @@ async def create_invoice(body: InvoiceCreate, coach: CurrentCoach, db: DbSession
         subscription_id=body.subscription_id,
         reference=ref,
         amount=body.amount,
-        currency=body.currency or "USD",
+        currency=(body.currency or "").strip().upper() or coach.default_currency or "USD",
         due_date=body.due_date,
         invoice_period_start=body.invoice_period_start,
         invoice_period_end=body.invoice_period_end,
@@ -271,6 +324,8 @@ async def update_invoice(
     data = body.model_dump(exclude_unset=True)
     for k, v in data.items():
         setattr(inv, k, v)
+    if inv.status != "paid":
+        clear_payment(inv)
     if inv.status == "paid" and inv.paid_at is None:
         inv.paid_at = mark_paid_timestamp()
         emit_invoice_event(

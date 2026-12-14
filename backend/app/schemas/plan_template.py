@@ -11,7 +11,8 @@ class PlanTemplateCreate(BaseModel):
     duration_days: int
     price: Decimal | None = None
     discount_price: Decimal | None = None
-    currency: str = "USD"
+    # Defaults to the coach's currency when omitted.
+    currency: str | None = None
     image_url: str | None = None
     code: str | None = None
     sort_order: int = 0

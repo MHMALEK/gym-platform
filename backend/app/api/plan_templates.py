@@ -67,7 +67,7 @@ async def create_plan_template(body: PlanTemplateCreate, coach: CurrentCoach, db
         duration_days=body.duration_days,
         price=body.price,
         discount_price=body.discount_price,
-        currency=body.currency.strip() or "USD",
+        currency=(body.currency or "").strip().upper() or coach.default_currency or "USD",
         image_url=body.image_url,
         code=code,
         sort_order=body.sort_order,

@@ -130,6 +130,8 @@ async def update_me(coach: CurrentCoach, db: DbSession, body: CoachUpdate):
                     detail="logo_media_asset_id does not belong to this coach",
                 )
         coach.logo_media_asset_id = new_id
+    if "default_currency" in data and data["default_currency"] is None:
+        data.pop("default_currency")
     for key, value in data.items():
         setattr(coach, key, value)
     await db.commit()
