@@ -226,6 +226,6 @@ async def dashboard_summary(coach: CurrentCoach, db: DbSession) -> DashboardSumm
 
 
 @router.post("/ai-digest", response_model=AIDashboardDigest)
-async def dashboard_ai_digest(coach: CurrentCoach, db: DbSession) -> AIDashboardDigest:
+async def dashboard_ai_digest(coach: CurrentCoach, db: DbSession, locale: str | None = None) -> AIDashboardDigest:
     summary = await build_dashboard_summary(coach, db)
-    return await generate_coach_dashboard_digest(db, coach_id=coach.id, summary=summary)
+    return await generate_coach_dashboard_digest(db, coach_id=coach.id, summary=summary, locale=locale)

@@ -118,6 +118,15 @@ class Settings(BaseSettings):
     # function-calling rounds, so use a stronger model than the workout-draft default.
     # Override with OPENAI_CHAT_MODEL. OpenRouter: use full slug like openai/gpt-4.1.
     openai_chat_model: str = "gpt-4.1"
+    # Dashboard digest: one-shot JSON summary. Empty uses openai_chat_model.
+    openai_digest_model: str = ""
+    # Per upstream call; the whole request must finish inside the 60 s Vercel function limit.
+    ai_request_timeout_s: float = 25.0
+    ai_total_deadline_s: float = 50.0
+    ai_max_retries: int = 1
+    # Use json_schema structured outputs where the provider accepts them (falls back to JSON mode).
+    ai_structured_outputs: bool = True
+    ai_chat_max_rounds: int = 4
     ai_coach_chat_max_messages: int = 32
     ai_coach_chat_max_chars: int = 48_000
 

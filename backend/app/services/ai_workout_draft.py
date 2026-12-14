@@ -7,6 +7,14 @@ import re
 from typing import Any
 
 from openai import AsyncOpenAI
+
+from app.services.ai_client import (
+    AIUpstreamError,
+    Deadline,
+    create_json_completion,
+    make_ai_client,
+    parse_json_reply,
+)
 from sqlalchemy import and_, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -341,6 +349,7 @@ async def _llm_map_exercise_ids(
     client: AsyncOpenAI,
     draft: WorkoutDraftFromLLM,
     table_tsv: str,
+    deadline: Deadline | None = None,
 ) -> ExerciseIdMappingFromLLM | None:
     """Second pass: pick exercise_id per line from the given table only."""
     n = len(draft.items)
@@ -362,29 +371,23 @@ async def _llm_map_exercise_ids(
         ]
     )
     user = f"N={n}\n\nTABLE (tab-separated id then name):\n{table_tsv}\n\nDRAFT_LINES:\n{lines_payload}"
+    # Optional refinement: on any failure the name-based matches are kept.
     try:
-        completion = await client.chat.completions.create(
+        completion = await create_json_completion(
+            client,
+            schema_name="exercise_id_mapping",
+            schema=ExerciseIdMappingFromLLM,
+            deadline=deadline,
             model=settings.openai_model,
             messages=[
                 {"role": "system", "content": sys},
                 {"role": "user", "content": user},
             ],
-            response_format={"type": "json_object"},
             temperature=0.12,
             max_tokens=4096,
         )
-    except Exception:
-        return None
-    raw = completion.choices[0].message.content
-    if not raw or not raw.strip():
-        return None
-    try:
-        payload = json.loads(raw)
-    except json.JSONDecodeError:
-        return None
-    try:
-        return ExerciseIdMappingFromLLM.model_validate(payload)
-    except Exception:
+        return parse_json_reply(completion, ExerciseIdMappingFromLLM)
+    except AIUpstreamError:
         return None
 
 
@@ -406,19 +409,14 @@ async def generate_training_plan_draft(
     coach: Coach,
     body: TrainingPlanDraftRequest,
 ) -> TrainingPlanDraftResponse:
-    if not settings.openai_api_key or not settings.openai_api_key.strip():
-        raise RuntimeError("AI is not configured (missing OPENAI_API_KEY).")
-
     if len(body.messages) > settings.ai_workout_max_messages:
         raise ValueError("Too many messages in this request.")
     total_chars = _total_message_chars(body.messages)
     if total_chars > settings.ai_workout_max_total_chars:
         raise ValueError("Message content is too long.")
 
-    client = AsyncOpenAI(
-        api_key=settings.openai_api_key.strip(),
-        base_url=settings.openai_base_url.strip() if settings.openai_base_url else None,
-    )
+    client = make_ai_client()
+    deadline = Deadline()
 
     system = "\n".join(
         [
@@ -433,29 +431,17 @@ async def generate_training_plan_draft(
     for m in body.messages:
         oai_messages.append({"role": m.role, "content": m.content})
 
-    try:
-        completion = await client.chat.completions.create(
-            model=settings.openai_model,
-            messages=oai_messages,
-            response_format={"type": "json_object"},
-            temperature=0.35,
-            max_tokens=4096,
-        )
-    except Exception as e:
-        raise RuntimeError(f"Upstream model error: {e!s}") from e
-
-    raw = completion.choices[0].message.content
-    if not raw or not raw.strip():
-        raise RuntimeError("Empty model response.")
-    try:
-        payload = json.loads(raw)
-    except json.JSONDecodeError as e:
-        raise ValueError("Model returned invalid JSON.") from e
-
-    try:
-        draft = WorkoutDraftFromLLM.model_validate(payload)
-    except Exception as e:
-        raise ValueError("Model JSON did not match the expected workout draft shape.") from e
+    completion = await create_json_completion(
+        client,
+        schema_name="workout_draft",
+        schema=WorkoutDraftFromLLM,
+        deadline=deadline,
+        model=settings.openai_model,
+        messages=oai_messages,
+        temperature=0.35,
+        max_tokens=4096,
+    )
+    draft = parse_json_reply(completion, WorkoutDraftFromLLM)
 
     context_exercises = await _load_context_exercises_for_mapping(
         db, coach.id, body.venue_type, draft
@@ -463,7 +449,7 @@ async def generate_training_plan_draft(
     allowed_ids = {e.id for e in context_exercises}
     by_id = {e.id: e for e in context_exercises}
     table_tsv = _format_exercise_table_tsv(context_exercises)
-    mapping_model = await _llm_map_exercise_ids(client, draft, table_tsv)
+    mapping_model = await _llm_map_exercise_ids(client, draft, table_tsv, deadline)
     mapped_idx = _normalize_mapping_by_index(mapping_model, len(draft.items))
 
     lines: list[ResolvedPlanLineOut] = []

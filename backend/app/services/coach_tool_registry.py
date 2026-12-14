@@ -384,8 +384,22 @@ def list_mcp_tools() -> list[dict[str, Any]]:
     """All tools exposed to MCP (read + write)."""
     seen = {d["name"] for d in MCP_WRITE_TOOL_DEFINITIONS}
     read = [t for t in _read_tool_meta() if t["name"] not in seen]
-    write = [{k: v for k, v in d.items()} for d in MCP_WRITE_TOOL_DEFINITIONS]
+    write = [_with_confirm(d) if d.get("mutating") else dict(d) for d in MCP_WRITE_TOOL_DEFINITIONS]
     return read + write
+
+
+_CONFIRM_PROPERTY = {
+    "type": "boolean",
+    "description": "Must be true. Set it only after the coach has approved this change.",
+}
+
+
+def _with_confirm(d: dict[str, Any]) -> dict[str, Any]:
+    """MCP write tools require an explicit confirm: true argument (checked in POST /mcp/tools/call)."""
+    params = dict(d.get("parameters") or {})
+    params["properties"] = {**(params.get("properties") or {}), "confirm": _CONFIRM_PROPERTY}
+    params["required"] = [*(params.get("required") or []), "confirm"]
+    return {**d, "parameters": params}
 
 
 def list_assistant_tools() -> list[dict[str, Any]]:

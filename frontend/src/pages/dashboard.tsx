@@ -316,7 +316,7 @@ export function DashboardPage() {
   const loadDigest = () => {
     setDigestLoading(true);
     setDigestError(false);
-    return fetch(`${apiPrefix}/dashboard/ai-digest`, {
+    return fetch(`${apiPrefix}/dashboard/ai-digest?locale=${encodeURIComponent(i18n.language)}`, {
       method: "POST",
       headers: authHeaders(),
     })

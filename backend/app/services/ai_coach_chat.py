@@ -1,10 +1,9 @@
 """Coach assistant chat with read-only tools (OpenAI function calling).
 
-Public surface:
-- `stream_coach_chat_events`: async generator yielding event dicts. Frontend
-  uses this via SSE for incremental UI updates.
-- `run_coach_chat`: collects the same generator into a single string. Used
-  by callers that want a one-shot reply (tests, MCP integration, fallback).
+`run_coach_chat` runs up to ``ai_chat_max_rounds`` model calls. Tool calls are executed
+between rounds; the last round (or the last one that fits the time budget) forbids
+tools so the model always ends with an answer built from the tool results so far.
+Used by POST /ai/coach-chat and the MCP assistant endpoint.
 """
 
 from __future__ import annotations
@@ -14,7 +13,6 @@ from collections.abc import AsyncGenerator
 from decimal import Decimal
 from typing import Any
 
-from openai import AsyncOpenAI
 from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -22,6 +20,7 @@ from sqlalchemy.orm import selectinload
 
 from app.api.dashboard import build_dashboard_summary
 from app.core.config import settings
+from app.services.ai_client import Deadline, create_completion, make_ai_client
 from app.models.client import Client
 from app.models.client_coaching_plan import ClientCoachingPlan
 from app.models.client_subscription import ClientSubscription
@@ -782,6 +781,34 @@ def _build_system_prompt(locale: str | None) -> str:
     )
 
 
+FALLBACK_REPLY = (
+    "I could not produce a reply. Ask something about your clients, invoices, training plans, "
+    "messages, or exercises in Gym Coach."
+)
+
+# A tool round needs time for the call plus a final answering call after it.
+_MIN_SECONDS_FOR_TOOL_ROUND = 12
+
+
+async def _run_tool_call(db: AsyncSession, coach: Coach, name: str, raw_args: str) -> Any:
+    try:
+        args = json.loads(raw_args or "{}")
+    except json.JSONDecodeError:
+        return {"error": "invalid_arguments", "detail": "Arguments were not valid JSON."}
+    if not isinstance(args, dict):
+        args = {}
+    try:
+        fn = _TOOL_DISPATCH.get(name)
+        if fn:
+            return await fn(db, coach, args)
+        from app.services.coach_tool_registry import invoke_coach_tool
+
+        # The in-app assistant never writes data.
+        return await invoke_coach_tool(db, coach, name, args, allow_mutating=False)
+    except Exception as e:
+        return {"error": str(e)[:500]}
+
+
 async def run_coach_chat(
     db: AsyncSession,
     coach: Coach,
@@ -790,18 +817,13 @@ async def run_coach_chat(
     optional_context: str | None = None,
     locale: str | None = None,
 ) -> str:
-    if not settings.openai_api_key or not settings.openai_api_key.strip():
-        raise RuntimeError("AI is not configured (missing OPENAI_API_KEY).")
-
     if len(messages) > settings.ai_coach_chat_max_messages:
         raise ValueError("Too many messages.")
     if _chat_chars(messages) > settings.ai_coach_chat_max_chars:
         raise ValueError("Message content is too long.")
 
-    client = AsyncOpenAI(
-        api_key=settings.openai_api_key.strip(),
-        base_url=settings.openai_base_url.strip() if settings.openai_base_url else None,
-    )
+    client = make_ai_client()
+    deadline = Deadline()
 
     system = _build_system_prompt(locale)
     if optional_context:
@@ -811,65 +833,34 @@ async def run_coach_chat(
         )
     oai_messages: list[Any] = [{"role": "system", "content": system}, *messages]
 
-    # 4 rounds is plenty for the typical chain (e.g. list_clients -> get_client +
-    # list_invoices) without letting a weak tool-pick spiral. 1024 tokens fits any
-    # concise reply; bullet lists with all data still fit comfortably.
-    max_rounds = 4
-    last_text = ""
+    from app.services.coach_tool_registry import list_assistant_tools
 
-    for _ in range(max_rounds):
-        from app.services.coach_tool_registry import list_assistant_tools
+    tools = list_assistant_tools()
+    max_rounds = max(1, settings.ai_chat_max_rounds)
 
-        completion = await client.chat.completions.create(
+    for round_no in range(max_rounds):
+        final = round_no == max_rounds - 1 or deadline.remaining() < _MIN_SECONDS_FOR_TOOL_ROUND
+        completion = await create_completion(
+            client,
+            deadline=deadline,
             model=settings.openai_chat_model,
             messages=oai_messages,
-            tools=list_assistant_tools(),
-            tool_choice="auto",
+            tools=tools,
+            tool_choice="none" if final else "auto",
             temperature=0.25,
             max_tokens=1024,
         )
-        choice = completion.choices[0]
-        msg = choice.message
-        tcs = getattr(msg, "tool_calls", None) or []
+        msg = completion.choices[0].message
+        tcs = [] if final else (getattr(msg, "tool_calls", None) or [])
 
         if not tcs:
-            last_text = (msg.content or "").strip()
-            break
+            return (msg.content or "").strip() or FALLBACK_REPLY
 
         oai_messages.append(_assistant_to_dict(msg))
         for tc in tcs:
-            name = tc.function.name
-            raw_args = tc.function.arguments or "{}"
-            try:
-                args = json.loads(raw_args)
-            except json.JSONDecodeError:
-                args = {}
-            fn = _TOOL_DISPATCH.get(name)
-            if not fn:
-                from app.services.coach_tool_registry import invoke_coach_tool
-
-                try:
-                    payload = await invoke_coach_tool(
-                        db, coach, name, args if isinstance(args, dict) else {}, allow_mutating=False
-                    )
-                except Exception as e:
-                    payload = {"error": str(e)[:500]}
-            else:
-                try:
-                    payload = await fn(db, coach, args if isinstance(args, dict) else {})
-                except Exception as e:
-                    payload = {"error": str(e)[:500]}
+            payload = await _run_tool_call(db, coach, tc.function.name, tc.function.arguments or "{}")
             oai_messages.append(
-                {
-                    "role": "tool",
-                    "tool_call_id": tc.id,
-                    "content": _serialize_tool_result(payload),
-                }
+                {"role": "tool", "tool_call_id": tc.id, "content": _serialize_tool_result(payload)}
             )
 
-    if not last_text:
-        last_text = (
-            "I could not produce a reply. Ask something about your clients, invoices, training plans, "
-            "messages, or exercises in Gym Coach."
-        )
-    return last_text
+    return FALLBACK_REPLY

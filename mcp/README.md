@@ -12,7 +12,7 @@ Platform setup and demo walkthrough: [`../README.md`](../README.md), [`../DEMO.m
 | **Write** (MCP / agents only) | `create_client`, `update_client`, `create_invoice`, `update_invoice`, `create_flat_training_plan` |
 | **AI** | `coach_assistant` — natural-language questions using server-side OpenAI + the read tools |
 
-Write tools are marked `[WRITES DATA]` in their description. The in-app Assistant stays read-only for safety; MCP agents can mutate data when the coach approves.
+Write tools are marked `[WRITES DATA]` in their description and require a `confirm: true` argument; calls without it are rejected with a 400 that asks the agent to get the coach's approval first. The in-app Assistant stays read-only for safety; MCP agents can mutate data when the coach approves.
 
 ## Setup
 

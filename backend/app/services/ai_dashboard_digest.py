@@ -5,11 +5,18 @@ from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from typing import Any
 
-from openai import AsyncOpenAI
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
+from app.services.ai_client import (
+    AIUpstreamError,
+    ai_configured,
+    create_json_completion,
+    language_rule,
+    make_ai_client,
+    parse_json_reply,
+)
 from app.models.client import Client
 from app.models.invoice import Invoice
 from app.models.plan_template import PlanTemplate
@@ -140,24 +147,15 @@ async def _build_digest_context(
     }
 
 
-def _parse_response(raw: str) -> AIDashboardDigest | None:
-    try:
-        payload = json.loads(raw)
-    except json.JSONDecodeError:
-        return None
-    try:
-        return AIDashboardDigest.model_validate(payload)
-    except Exception:
-        return None
-
-
 async def generate_coach_dashboard_digest(
     db: AsyncSession,
     *,
     coach_id: int,
     summary: DashboardSummary,
+    locale: str | None = None,
 ) -> AIDashboardDigest:
-    if not settings.openai_api_key or not settings.openai_api_key.strip():
+    """AI digest of the dashboard; any AI failure returns the rule-based digest instead."""
+    if not ai_configured():
         return _fallback_digest(summary)
 
     context = _json_safe(await _build_digest_context(db, coach_id, summary))
@@ -170,31 +168,27 @@ async def generate_coach_dashboard_digest(
             "Each item shape: title, reason, severity (high|medium|low), action (label, path) or null.",
             "Prefer app paths like /clients, /invoices, /dashboard.",
             "Keep items practical and specific; max 5 priority and 5 watch items.",
+            language_rule(locale),
         ]
     )
     user = json.dumps(context, ensure_ascii=False)
-    client = AsyncOpenAI(
-        api_key=settings.openai_api_key.strip(),
-        base_url=settings.openai_base_url.strip() if settings.openai_base_url else None,
-    )
+    model = settings.openai_digest_model.strip() or settings.openai_chat_model
     try:
-        completion = await client.chat.completions.create(
-            model=settings.openai_chat_model,
+        completion = await create_json_completion(
+            make_ai_client(),
+            schema_name="dashboard_digest",
+            schema=AIDashboardDigest,
+            model=model,
             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-            response_format={"type": "json_object"},
             temperature=0.2,
             max_tokens=1200,
         )
-    except Exception:
-        return _fallback_digest(summary)
-
-    raw = completion.choices[0].message.content or ""
-    parsed = _parse_response(raw)
-    if parsed is None:
+        parsed = parse_json_reply(completion, AIDashboardDigest)
+    except AIUpstreamError:
         return _fallback_digest(summary)
 
     if not parsed.generated_at:
         parsed.generated_at = datetime.now(tz=UTC).isoformat()
     if not parsed.model_used:
-        parsed.model_used = settings.openai_chat_model
+        parsed.model_used = model
     return parsed
