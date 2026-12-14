@@ -1,4 +1,4 @@
-from sqlalchemy import Float, ForeignKey, Integer, String, Text
+from sqlalchemy import Float, ForeignKey, Index, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, TimestampMixin
@@ -6,6 +6,7 @@ from app.models.base import Base, TimestampMixin
 
 class TrainingPlanItem(Base, TimestampMixin):
     __tablename__ = "training_plan_items"
+    __table_args__ = (Index("ix_training_plan_items_plan_instance", "training_plan_id", "exercise_instance_id"),)
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     training_plan_id: Mapped[int] = mapped_column(
