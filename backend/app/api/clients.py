@@ -1,4 +1,3 @@
-import json
 from datetime import date, datetime, timedelta
 
 from fastapi import APIRouter, HTTPException, Query
@@ -6,14 +5,9 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import selectinload
 
 from app.api.deps import CurrentCoach, DbSession
-from app.services.workout_blocks import (
-    block_sequences_for_ordered_items,
-    inject_block_sequences_into_item_dicts,
-    strip_orphan_workout_blocks,
-)
+from app.services.workout_blocks import strip_orphan_workout_blocks
 from app.models.client import Client
 from app.models.client_coaching_plan import ClientCoachingPlan
-from app.models.exercise import Exercise
 from app.models.client_subscription import ClientSubscription
 from app.models.goal_type import GoalType
 from app.models.invoice import Invoice
@@ -26,9 +20,6 @@ from app.schemas.client import (
     ClientCreate,
     ClientRead,
     ClientUpdate,
-    ClientWorkoutItemRead,
-    ClientWorkoutItemWrite,
-    DietMeal,
     LastInvoiceListSummary,
     MembershipListSummary,
     SubscriptionPlanSummary,
@@ -39,7 +30,6 @@ from app.schemas.client_chat import (
     ChatMessagePostResponse,
     ChatMessageRead,
 )
-from app.schemas.exercise import exercise_to_read
 from app.services.client_chat import (
     CHAT_MESSAGE_MAX_LEN,
     append_coach_message,
@@ -48,10 +38,11 @@ from app.services.client_chat import (
     get_thread_for_coach_client,
     list_messages,
 )
-from app.services.diet_meals_json import diet_meals_to_json_column, parse_diet_meals_raw
+from app.services.diet_meals_json import diet_meals_to_json_column
 from app.services.exercise_access import exercise_ids_allowed_for_coach
-from app.services.exercise_muscles import EXERCISE_DETAIL_LOADERS
 from app.services.workout_item_tree import validate_any_workout_item_writes
+from app.services.client_workout import apply_plan, coaching_plan_read, parse_workout_items_raw, workout_fingerprint, workout_items_to_json
+from app.schemas.workout_days import complete_days, days_to_json, parse_days_json
 
 from app.schemas.goal_type import GoalTypeSummary
 from app.schemas.plan_template import PlanTemplateRead
@@ -62,49 +53,6 @@ from app.schemas.subscription import (
 )
 
 router = APIRouter(prefix="/clients", tags=["clients"])
-
-
-def _parse_coaching_workout_items_raw(raw: str | None) -> list[dict]:
-    if not raw or not str(raw).strip():
-        return []
-    try:
-        data = json.loads(raw)
-    except json.JSONDecodeError:
-        return []
-    if not isinstance(data, list):
-        return []
-    return [x for x in data if isinstance(x, dict)]
-
-
-async def _enrich_client_workout_items(
-    db: DbSession,
-    raw: str | None,
-) -> list[ClientWorkoutItemRead]:
-    rows = _parse_coaching_workout_items_raw(raw)
-    validated: list[ClientWorkoutItemWrite] = []
-    for row in rows:
-        try:
-            validated.append(ClientWorkoutItemWrite.model_validate(row))
-        except Exception:
-            continue
-    ids = list({x.exercise_id for x in validated})
-    names: dict[int, str] = {}
-    exercises: dict[int, Exercise] = {}
-    if ids:
-        result = await db.execute(select(Exercise).options(*EXERCISE_DETAIL_LOADERS).where(Exercise.id.in_(ids)))
-        for ex in result.scalars().all():
-            names[ex.id] = ex.name
-            exercises[ex.id] = ex
-    seqs = block_sequences_for_ordered_items(validated)
-    return [
-        ClientWorkoutItemRead(
-            **x.model_dump(),
-            exercise_name=names.get(x.exercise_id),
-            exercise=exercise_to_read(exercises[x.exercise_id]) if x.exercise_id in exercises else None,
-            block_sequence=sq,
-        )
-        for x, sq in zip(validated, seqs)
-    ]
 
 
 def _client_selectinload_options():
@@ -444,37 +392,25 @@ async def _ensure_owned_nutrition_template_id(db: DbSession, coach_id: int, temp
         raise HTTPException(status_code=400, detail="Invalid nutrition template for assignment")
 
 
+async def _mark_in_sync_if_unchanged(db: DbSession, row: ClientCoachingPlan) -> None:
+    """If the client's workout now equals its assigned plan, record it as in sync."""
+    result = await db.execute(
+        select(TrainingPlan).options(selectinload(TrainingPlan.items)).where(TrainingPlan.id == row.assigned_training_plan_id)
+    )
+    plan = result.scalar_one_or_none()
+    if plan is None:
+        return
+    fresh = ClientCoachingPlan(client_id=row.client_id)
+    apply_plan(fresh, plan)
+    if workout_fingerprint(row) == fresh.workout_source_hash:
+        row.workout_source_hash = fresh.workout_source_hash
+
+
 @router.get("/{client_id}/coaching-plans", response_model=ClientCoachingPlanRead)
 async def get_coaching_plans(client_id: int, coach: CurrentCoach, db: DbSession):
     await _require_client(db, coach.id, client_id)
     result = await db.execute(select(ClientCoachingPlan).where(ClientCoachingPlan.client_id == client_id))
-    row = result.scalar_one_or_none()
-    if not row:
-        return ClientCoachingPlanRead(
-            workout_plan=None,
-            workout_rich_html=None,
-            program_venue="mixed",
-            diet_plan=None,
-            diet_meals=[],
-            workout_items=[],
-            updated_at=None,
-            assigned_training_plan_id=None,
-            assigned_nutrition_template_id=None,
-        )
-    items = await _enrich_client_workout_items(db, row.workout_items_json)
-    diet_meals = parse_diet_meals_raw(row.diet_meals_json)
-    pv = row.program_venue if row.program_venue in ("mixed", "home", "commercial_gym") else "mixed"
-    return ClientCoachingPlanRead(
-        workout_plan=row.workout_plan,
-        workout_rich_html=row.workout_rich_html,
-        program_venue=pv,  # type: ignore[arg-type]
-        diet_plan=row.diet_plan,
-        diet_meals=diet_meals,
-        workout_items=items,
-        updated_at=row.updated_at,
-        assigned_training_plan_id=row.assigned_training_plan_id,
-        assigned_nutrition_template_id=row.assigned_nutrition_template_id,
-    )
+    return await coaching_plan_read(db, result.scalar_one_or_none())
 
 
 @router.put("/{client_id}/coaching-plans", response_model=ClientCoachingPlanRead)
@@ -517,37 +453,26 @@ async def upsert_coaching_plans(
             ok, err = await exercise_ids_allowed_for_coach(db, coach.id, ids)
             if not ok:
                 raise HTTPException(status_code=400, detail=err)
-            normalized: list[dict] = []
-            for idx, it in enumerate(sorted(cleaned, key=lambda z: z.sort_order)):
-                d = it.model_dump()
-                d["sort_order"] = idx
-                normalized.append(d)
-            inject_block_sequences_into_item_dicts(normalized)
-            row.workout_items_json = json.dumps(normalized)
+            row.workout_items_json = workout_items_to_json(cleaned)
         else:
             row.workout_items_json = None
+    if "workout_days" in dump or "workout_items" in dump:
+        days = body.workout_days if "workout_days" in dump else parse_days_json(row.workout_days_json)
+        day_idx = [int(x.get("day_index", 0) or 0) for x in parse_workout_items_raw(row.workout_items_json)]
+        row.workout_days_json = days_to_json(complete_days(days or [], day_idx)) if row.workout_items_json else None
     if "assigned_training_plan_id" in dump:
         await _ensure_owned_training_plan_id(db, coach.id, body.assigned_training_plan_id)
         row.assigned_training_plan_id = body.assigned_training_plan_id
+        if body.assigned_training_plan_id is None:
+            row.workout_source_hash = None
     if "assigned_nutrition_template_id" in dump:
         await _ensure_owned_nutrition_template_id(db, coach.id, body.assigned_nutrition_template_id)
         row.assigned_nutrition_template_id = body.assigned_nutrition_template_id
+    if row.assigned_training_plan_id is not None:
+        await _mark_in_sync_if_unchanged(db, row)
     await db.commit()
     await db.refresh(row)
-    items_out = await _enrich_client_workout_items(db, row.workout_items_json)
-    diet_meals_out = parse_diet_meals_raw(row.diet_meals_json)
-    pv = row.program_venue if row.program_venue in ("mixed", "home", "commercial_gym") else "mixed"
-    return ClientCoachingPlanRead(
-        workout_plan=row.workout_plan,
-        workout_rich_html=row.workout_rich_html,
-        program_venue=pv,  # type: ignore[arg-type]
-        diet_plan=row.diet_plan,
-        diet_meals=diet_meals_out,
-        workout_items=items_out,
-        updated_at=row.updated_at,
-        assigned_training_plan_id=row.assigned_training_plan_id,
-        assigned_nutrition_template_id=row.assigned_nutrition_template_id,
-    )
+    return await coaching_plan_read(db, row)
 
 
 # --- subscriptions ---

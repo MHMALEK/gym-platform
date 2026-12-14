@@ -22,6 +22,10 @@ class ClientCoachingPlan(Base, TimestampMixin):
     diet_plan: Mapped[str | None] = mapped_column(Text, nullable=True)
     diet_meals_json: Mapped[str | None] = mapped_column(Text, nullable=True)
     workout_items_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    workout_days_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # Fingerprint of the workout as last applied from the assigned plan; a mismatch
+    # means the coach edited this client's copy since.
+    workout_source_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
     assigned_training_plan_id: Mapped[int | None] = mapped_column(
         ForeignKey("training_plans.id", ondelete="SET NULL"),
         nullable=True,

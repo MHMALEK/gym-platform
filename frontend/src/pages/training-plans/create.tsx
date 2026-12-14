@@ -21,10 +21,10 @@ import { TrainingPlanAiAssistant } from "../../components/TrainingPlanAiAssistan
 import { useCoachAiPlanBuilder } from "../../hooks/useCoachAiPlanBuilder";
 import { useCoachAiPageContext } from "../../hooks/useCoachAiPageContext";
 import {
-  WorkoutItemsEditor,
   normalizeWorkoutItemsForApi,
   type WorkoutLine,
 } from "../../components/WorkoutItemsEditor";
+import { WorkoutDaysEditor, type PlanDay } from "../../components/workout-builder/WorkoutDaysEditor";
 import { useAppMessage } from "../../lib/useAppMessage";
 import { apiPrefix, authHeaders } from "../../lib/api";
 import { TrainingPlanOverviewCard, TrainingPlanWorkoutRichField } from "./TrainingPlanSharedFields";
@@ -47,6 +47,13 @@ export function TrainingPlanCreate() {
   const invalidate = useInvalidate();
   const [step, setStep] = useState<0 | 1>(0);
   const [workoutLines, setWorkoutLines] = useState<WorkoutLine[]>([]);
+  const [daysSeed, setDaysSeed] = useState<PlanDay[]>([]);
+  const [workoutDays, setWorkoutDays] = useState<PlanDay[]>([]);
+  const applyDraftLines = useCallback((lines: WorkoutLine[], days?: PlanDay[]) => {
+    setDaysSeed(days ?? []);
+    setWorkoutDays(days ?? []);
+    setWorkoutLines(lines);
+  }, []);
   const [previewOpen, setPreviewOpen] = useState(false);
 
   const { control, saveButtonProps, trigger, watch, setValue } = useForm<FormValues>({
@@ -60,6 +67,13 @@ export function TrainingPlanCreate() {
           return;
         }
         try {
+          if (workoutDays.length > 1 || workoutDays.some((d) => d.title.trim() || d.notes?.trim())) {
+            await fetch(`${apiPrefix}/training-plans/${id}`, {
+              method: "PATCH",
+              headers: { ...authHeaders(), "Content-Type": "application/json" },
+              body: JSON.stringify({ days: workoutDays }),
+            });
+          }
           const payload = normalizeWorkoutItemsForApi(workoutLines);
           if (payload.length > 0) {
             const res = await fetch(`${apiPrefix}/training-plans/${id}/items`, {
@@ -110,10 +124,10 @@ export function TrainingPlanCreate() {
   const planBuilderHandlers = useMemo(
     () => ({
       venueType,
-      onApplyWorkoutLines: setWorkoutLines,
+      onApplyWorkoutLines: applyDraftLines,
       onApplyPlanMeta,
     }),
-    [venueType, onApplyPlanMeta],
+    [venueType, onApplyPlanMeta, applyDraftLines],
   );
   useCoachAiPlanBuilder(planBuilderHandlers);
   useCoachAiPageContext(
@@ -183,17 +197,19 @@ export function TrainingPlanCreate() {
             <Box sx={{ display: "flex", justifyContent: "flex-end", mb: 1 }}>
               <TrainingPlanAiAssistant
                 venueType={venueType}
-                onApplyWorkoutLines={setWorkoutLines}
+                onApplyWorkoutLines={applyDraftLines}
                 onApplyPlanMeta={onApplyPlanMeta}
               />
             </Box>
-            <WorkoutItemsEditor
+            <WorkoutDaysEditor
               mode="training-plan"
               planVenue={venueType}
               initialItems={workoutLines}
+              initialDays={daysSeed}
               showSaveButton={false}
               hideHeader
               onChange={onWorkoutChange}
+              onDaysChange={setWorkoutDays}
             />
           </CardContent>
         </Card>
@@ -254,6 +270,7 @@ export function TrainingPlanCreate() {
             workoutRichHtml={watchedValues.workout_rich_html}
             workoutNotes={watchedValues.description}
             workoutLines={workoutLines}
+            workoutDays={workoutDays}
             dietMeals={[]}
             showDiet={false}
           />

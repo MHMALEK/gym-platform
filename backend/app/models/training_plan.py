@@ -16,6 +16,8 @@ class TrainingPlan(Base, TimestampMixin):
     workout_rich_html: Mapped[str | None] = mapped_column(Text, nullable=True)
     source_catalog_plan_id: Mapped[int | None] = mapped_column(nullable=True)
     venue_type: Mapped[str] = mapped_column(String(32), nullable=False, default="mixed", server_default="mixed")
+    # JSON list of {"title", "notes"}; items point into it with day_index.
+    days_json: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     coach = relationship("Coach", back_populates="training_plans", foreign_keys=[coach_id])
     items = relationship(
@@ -24,3 +26,9 @@ class TrainingPlan(Base, TimestampMixin):
         cascade="all, delete-orphan",
         order_by="TrainingPlanItem.sort_order",
     )
+
+    @property
+    def days(self):
+        from app.schemas.workout_days import complete_days, parse_days_json
+
+        return complete_days(parse_days_json(self.days_json), (it.day_index for it in self.__dict__.get("items", []) or []))

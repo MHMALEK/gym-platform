@@ -164,6 +164,7 @@ export function ClientPlanViewerPage() {
           workoutRichHtml={payload?.workout_rich_html}
           workoutNotes={payload?.workout_plan}
           workoutLines={lines}
+          workoutDays={payload?.workout_days}
           dietMeals={meals}
           dietNotes={payload?.diet_plan}
         />

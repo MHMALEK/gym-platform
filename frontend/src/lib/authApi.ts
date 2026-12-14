@@ -30,6 +30,7 @@ export type ClientMe = {
     diet_plan: string | null;
     diet_meals: unknown[];
     workout_items: unknown[];
+    workout_days?: { title: string; notes?: string | null }[];
     updated_at: string | null;
   };
 };

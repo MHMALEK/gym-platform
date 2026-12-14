@@ -37,8 +37,8 @@ import {
   normalizeWorkoutItemsForApi,
   type WorkoutLine,
   workoutLinesFromApiItems,
-  WorkoutItemsEditor,
 } from "../../components/WorkoutItemsEditor";
+import { WorkoutDaysEditor, type PlanDay } from "../../components/workout-builder/WorkoutDaysEditor";
 import { apiPrefix, authHeaders } from "../../lib/api";
 import { REFINE_LIST_FIRST_PAGE_200 } from "../../lib/refineListPagination";
 import { useAppMessage } from "../../lib/useAppMessage";
@@ -51,6 +51,7 @@ export type CoachingPayload = {
   program_venue?: string | null;
   diet_plan: string | null;
   diet_meals?: unknown[];
+  workout_days?: PlanDay[];
   workout_items?: Array<{
     exercise_id: number;
     sort_order: number;
@@ -111,6 +112,8 @@ export function ClientCoachingPlansEditor({
   const [saving, setSaving] = useState(false);
   const [updatedAt, setUpdatedAt] = useState<string | null>(null);
   const [lines, setLines] = useState<WorkoutLine[]>([]);
+  const [workoutDays, setWorkoutDays] = useState<PlanDay[]>([]);
+  const [daysSeed, setDaysSeed] = useState<PlanDay[]>([]);
   const [dietMeals, setDietMeals] = useState<DietMeal[]>([]);
   const [nutritionTemplateFilter, setNutritionTemplateFilter] = useState("");
   const [trainingPlanFilter, setTrainingPlanFilter] = useState("");
@@ -176,6 +179,8 @@ export function ClientCoachingPlansEditor({
         diet_plan: data.diet_plan ?? "",
       });
       setLines(workoutLinesFromApiItems(data.workout_items ?? []));
+      setWorkoutDays(data.workout_days ?? []);
+      setDaysSeed(data.workout_days ?? []);
       setDietMeals(dietMealsFromApi(data.diet_meals ?? []));
       setUpdatedAt(data.updated_at);
       setAssignedTrainingPlanId(data.assigned_training_plan_id ?? null);
@@ -222,8 +227,11 @@ export function ClientCoachingPlansEditor({
           items?: Parameters<typeof workoutLinesFromApiItems>[0];
           workout_rich_html?: string | null;
           venue_type?: string;
+          days?: PlanDay[];
         };
         setLines(workoutLinesFromApiItems(data.items ?? []));
+        setWorkoutDays(data.days ?? []);
+        setDaysSeed(data.days ?? []);
         const pv = data.venue_type;
         const programVenueOut =
           pv === "home" || pv === "commercial_gym" || pv === "mixed" ? pv : "mixed";
@@ -261,6 +269,7 @@ export function ClientCoachingPlansEditor({
         diet_plan: values.diet_plan?.trim() ? values.diet_plan.trim() : null,
         diet_meals: normalizeDietMealsForApi(dietMeals),
         workout_items: normalizeWorkoutItemsForApi(lines),
+        workout_days: workoutDays,
         assigned_training_plan_id: assignedTrainingPlanId,
         assigned_nutrition_template_id: assignedNutritionTemplateId,
       };
@@ -276,6 +285,8 @@ export function ClientCoachingPlansEditor({
       const data = (await res.json()) as CoachingPayload;
       setUpdatedAt(data.updated_at);
       setLines(workoutLinesFromApiItems(data.workout_items ?? []));
+      setWorkoutDays(data.workout_days ?? []);
+      setDaysSeed(data.workout_days ?? []);
       setDietMeals(dietMealsFromApi(data.diet_meals ?? []));
       setAssignedTrainingPlanId(data.assigned_training_plan_id ?? null);
       setAssignedNutritionTemplateId(data.assigned_nutrition_template_id ?? null);
@@ -381,13 +392,15 @@ export function ClientCoachingPlansEditor({
             )}
           />
 
-          <WorkoutItemsEditor
+          <WorkoutDaysEditor
             mode="client"
             planId={undefined}
             planVenue={planVenueForPicker}
             initialItems={lines}
+            initialDays={daysSeed}
             showSaveButton={false}
             onChange={setLines}
+            onDaysChange={setWorkoutDays}
           />
 
           <Divider sx={{ my: 2 }} />
@@ -646,6 +659,7 @@ export function ClientCoachingPlansEditor({
               workoutRichHtml={preview.values.workout_rich_html}
               workoutNotes={preview.values.workout_plan}
               workoutLines={preview.lines}
+              workoutDays={workoutDays}
               dietMeals={preview.dietMeals}
               dietNotes={preview.values.diet_plan}
             />

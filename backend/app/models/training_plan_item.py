@@ -13,6 +13,7 @@ class TrainingPlanItem(Base, TimestampMixin):
     )
     exercise_id: Mapped[int] = mapped_column(ForeignKey("exercises.id", ondelete="RESTRICT"), nullable=False)
     sort_order: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    day_index: Mapped[int] = mapped_column(Integer, default=0, server_default="0", nullable=False)
     sets: Mapped[int | None] = mapped_column(Integer, nullable=True)
     reps: Mapped[int | None] = mapped_column(Integer, nullable=True)
     duration_sec: Mapped[int | None] = mapped_column(Integer, nullable=True)

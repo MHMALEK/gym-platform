@@ -36,13 +36,16 @@ _JSON_INSTRUCTIONS = """You must respond with a single JSON object only (no mark
       "reps": integer or null,
       "duration_sec": integer or null,
       "rest_sec": integer or null,
-      "notes": string or null
+      "notes": string or null,
+      "day": integer or null (1-based training day; only for multi-day programs)
     }
-  ]
+  ],
+  "day_titles": array of strings or null (one short title per day, e.g. "Push", only for multi-day programs)
 }
 Rules:
 - 4–20 items unless the user explicitly asks for fewer or more (cap at 24 items).
 - Prefer realistic set/rep schemes; use null when unknown.
+- When the coach asks for a split or several days (e.g. "3-day push/pull/legs"), set "day" on every item (1..14, at most 14 days, up to 24 items total) and give day_titles. For a single session leave day and day_titles null.
 - exercise_name: use SHORT names that match the shared exercise catalog or common coaching terms (Bench press, Lat pulldown, Leg curl). Avoid long slash/or lists — pick one primary name per row.
 """
 
@@ -489,6 +492,7 @@ async def generate_training_plan_draft(
             ResolvedPlanLineOut(
                 exercise_id=ex.id,
                 sort_order=len(lines),
+                day_index=(row.day - 1) if row.day else 0,
                 sets=row.sets,
                 reps=row.reps,
                 duration_sec=row.duration_sec,
@@ -503,6 +507,15 @@ async def generate_training_plan_draft(
         plan_name=draft.plan_name.strip(),
         plan_description=(draft.plan_description or "").strip() or None,
         assistant_summary=(draft.assistant_summary or "").strip() or None,
-        lines=lines,
+        lines=sorted(lines, key=lambda ln: (ln.day_index, ln.sort_order)),
+        days=_draft_days(draft, lines),
         unresolved=unresolved,
     )
+
+
+def _draft_days(draft: WorkoutDraftFromLLM, lines: list[ResolvedPlanLineOut]) -> list[dict]:
+    titles = [t.strip()[:120] for t in (draft.day_titles or []) if isinstance(t, str)]
+    count = max([len(titles)] + [ln.day_index + 1 for ln in lines] + [1])
+    if count == 1 and not titles:
+        return []
+    return [{"title": titles[i] if i < len(titles) else "", "notes": None} for i in range(count)]

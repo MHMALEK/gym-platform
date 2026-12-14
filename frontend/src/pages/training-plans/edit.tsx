@@ -24,9 +24,10 @@ import { useCoachAiPlanBuilder } from "../../hooks/useCoachAiPlanBuilder";
 import { useCoachAiPageContext } from "../../hooks/useCoachAiPageContext";
 import {
   type WorkoutLine,
-  WorkoutItemsEditor,
   workoutLinesFromApiItems,
 } from "../../components/WorkoutItemsEditor";
+import { PlanSyncBanner } from "../../components/workout-builder/PlanSyncBanner";
+import { WorkoutDaysEditor, type PlanDay } from "../../components/workout-builder/WorkoutDaysEditor";
 import type {
   SaveStatus,
   WorkoutItemsEditorHandle,
@@ -58,6 +59,7 @@ type PlanRecord = {
   venue_type?: string;
   workout_rich_html?: string | null;
   items?: Item[];
+  days?: PlanDay[];
 };
 
 type FormValues = {
@@ -91,6 +93,7 @@ export function TrainingPlanEdit() {
   const [itemsSaveStatus, setItemsSaveStatus] = useState<SaveStatus>("idle");
   const [formSaveStatus, setFormSaveStatus] = useState<SaveStatus>("idle");
   const [currentLines, setCurrentLines] = useState<WorkoutLine[]>([]);
+  const [currentDays, setCurrentDays] = useState<PlanDay[] | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [assignClientsOpen, setAssignClientsOpen] = useState(false);
   const formSavedFlashRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -224,19 +227,24 @@ export function TrainingPlanEdit() {
                 <CircularProgress />
               </Box>
             ) : record?.id ? (
-              <WorkoutItemsEditor
+              <>
+              <PlanSyncBanner planId={record.id} refreshKey={assignClientsOpen} />
+              <WorkoutDaysEditor
                 ref={editorRef}
                 mode="training-plan"
                 planId={record.id}
                 planVenue={venueLive}
                 initialItems={initialLines}
+                initialDays={record.days ?? []}
                 showSaveButton={false}
                 hideHeader
                 hideAddButtons
                 hideSaveIndicator
                 onChange={setCurrentLines}
+                onDaysChange={setCurrentDays}
                 onSaveStatusChange={onItemsSaveStatusChange}
               />
+              </>
             ) : null}
           </CardContent>
         </Card>
@@ -363,6 +371,7 @@ export function TrainingPlanEdit() {
             workoutRichHtml={watchedValues.workout_rich_html}
             workoutNotes={watchedValues.description}
             workoutLines={currentLines.length ? currentLines : initialLines}
+            workoutDays={currentDays ?? record?.days}
             dietMeals={[]}
             showDiet={false}
           />
