@@ -96,7 +96,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             flex: 1,
             minWidth: 0,
             px: { xs: 2, sm: 3, md: 5 },
-            py: { xs: 2, md: 3 },
+            pt: { xs: 2, md: 3 },
+            // Room for the floating Ask AI button so it never covers the last control (e.g. Save).
+            pb: 12,
           }}
         >
           {children}
@@ -123,7 +125,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     id: "clients",
     labelKey: "nav.groupClients",
-    items: ["clients", "client-messages", "invoices"],
+    items: ["clients", "client-messages", "invoices", "finance"],
   },
   {
     id: "programs",

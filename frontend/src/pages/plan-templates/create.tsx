@@ -2,21 +2,31 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { Create } from "@refinedev/mui";
 import { useForm } from "@refinedev/react-hook-form";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+
+import { apiPrefix, authBearerHeaders } from "../../lib/api";
+import { fetchCoachDefaultCurrency } from "../../lib/payments";
 
 import { PlanTemplateFormFields, type PlanFormValues } from "./PlanTemplateFormFields";
 
 export function PlanTemplateCreate() {
   const { t } = useTranslation();
-  const { control, saveButtonProps } = useForm<PlanFormValues>({
+  const { control, saveButtonProps, getValues, setValue } = useForm<PlanFormValues>({
     refineCoreProps: { resource: "plan-templates" },
     defaultValues: {
-      currency: "USD",
+      currency: "",
       sort_order: 0,
       is_active: true,
       duration_days: undefined as unknown as number,
     },
   });
+
+  useEffect(() => {
+    void fetchCoachDefaultCurrency(apiPrefix, authBearerHeaders()).then((cur) => {
+      if (!getValues("currency")) setValue("currency", cur);
+    });
+  }, [getValues, setValue]);
 
   return (
     <Create saveButtonProps={saveButtonProps}>

@@ -15,9 +15,12 @@ import Typography from "@mui/material/Typography";
 import { useList, useOne } from "@refinedev/core";
 import { DeleteButton, EditButton } from "@refinedev/mui";
 import dayjs from "dayjs";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink, useParams } from "react-router-dom";
 
+import { RecordPaymentDialog } from "../../components/payments/InvoicePayment";
+import { paymentSummary } from "../../lib/payments";
 import { formatMoney } from "../../lib/money";
 import { ClientSubscriptionsPanel } from "../memberships/ClientSubscriptionsPanel";
 
@@ -29,6 +32,8 @@ type InvoiceRow = {
   currency: string;
   due_date: string | null;
   status: string;
+  paid_at?: string | null;
+  payment_method?: string | null;
 };
 
 function invoiceStatusColor(status: string): "success" | "error" | "warning" | "default" {
@@ -48,7 +53,8 @@ function invoiceStatusColor(status: string): "success" | "error" | "warning" | "
 /** Invoice list as cards (embeddable in tabs or standalone). */
 export function ClientInvoicesPanel({ clientId }: { clientId: number }) {
   const { t, i18n } = useTranslation();
-  const { data, isLoading } = useList<InvoiceRow>({
+  const [paying, setPaying] = useState<InvoiceRow | null>(null);
+  const { data, isLoading, refetch } = useList<InvoiceRow>({
     resource: "invoices",
     filters: [{ field: "client_id", operator: "eq", value: clientId }],
     pagination: { pageSize: 100, mode: "server" },
@@ -105,9 +111,10 @@ export function ClientInvoicesPanel({ clientId }: { clientId: number }) {
                             <Chip size="small" label={statusLabel} color={invoiceStatusColor(r.status)} variant="outlined" />
                           </Stack>
                           <Typography variant="body2" color="text.secondary" sx={{ fontSize: 13 }}>
-                            {r.due_date
-                              ? `${t("clients.finance.due")} ${dayjs(r.due_date).format("MMM D, YYYY")}`
-                              : t("clients.finance.noDueInCard")}
+                            {paymentSummary(t, r) ??
+                              (r.due_date
+                                ? `${t("clients.finance.due")} ${dayjs(r.due_date).format("MMM D, YYYY")}`
+                                : t("clients.finance.noDueInCard"))}
                           </Typography>
                         </Stack>
                       </Grid>
@@ -121,6 +128,11 @@ export function ClientInvoicesPanel({ clientId }: { clientId: number }) {
                       </Grid>
                       <Grid size={{ xs: 12, sm: 4, md: 6, lg: 6 }} sx={{ textAlign: { xs: "start", sm: "end" } }}>
                         <Stack direction="row" spacing={1} flexWrap="wrap" justifyContent="flex-end">
+                          {r.status === "pending" || r.status === "overdue" ? (
+                            <Button size="small" variant="contained" onClick={() => setPaying(r)}>
+                              {t("payments.record")}
+                            </Button>
+                          ) : null}
                           <EditButton resource="invoices" size="small" recordItemId={r.id}>
                             {t("clients.finance.editInvoice")}
                           </EditButton>
@@ -135,6 +147,7 @@ export function ClientInvoicesPanel({ clientId }: { clientId: number }) {
           </Stack>
         )}
       </CardContent>
+      <RecordPaymentDialog invoice={paying} open={paying != null} onClose={() => setPaying(null)} onRecorded={() => void refetch()} />
     </Card>
   );
 }

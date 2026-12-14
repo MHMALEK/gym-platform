@@ -63,6 +63,8 @@ class ClientMeRead(BaseModel):
     coach_id: int
     coach_name: str
     coach_tagline: str | None = None
+    # How to pay the coach directly; shown on unpaid invoices.
+    coach_payment_instructions: str | None = None
     status: str
     account_status: str
     # "active", "client_inactive" (coach paused this client) or "coach_inactive" (coach suspended)
@@ -82,5 +84,6 @@ class ClientPortalInvoiceRead(BaseModel):
     status: str
     notes: str | None
     paid_at: datetime | None
+    payment_method: str | None = None
     created_at: datetime
     updated_at: datetime

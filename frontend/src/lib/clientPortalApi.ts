@@ -12,6 +12,7 @@ export type ClientPortalInvoice = {
   status: string;
   notes: string | null;
   paid_at: string | null;
+  payment_method?: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -254,3 +255,19 @@ export function rememberLoggedDay(day: number): void {
     /* private mode */
   }
 }
+
+/** What the client should see: unpaid invoices past their due date read as overdue. */
+export function clientInvoiceState(inv: Pick<ClientPortalInvoice, "status" | "due_date">): "paid" | "unpaid" | "overdue" | "cancelled" {
+  if (inv.status === "paid") return "paid";
+  if (inv.status === "cancelled") return "cancelled";
+  if (inv.status === "overdue") return "overdue";
+  if (inv.due_date && inv.due_date < new Date().toISOString().slice(0, 10)) return "overdue";
+  return "unpaid";
+}
+
+export const CLIENT_INVOICE_STATE_COLOR = {
+  paid: "success",
+  unpaid: "warning",
+  overdue: "error",
+  cancelled: "default",
+} as const;

@@ -15,6 +15,7 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router-dom";
 
+import { PaymentSettingsCard } from "../../components/payments/PaymentSettingsCard";
 import { useCoachBranding } from "../../contexts/CoachBrandingContext";
 import { apiPrefix, authHeaders } from "../../lib/api";
 import { apiDemoReset, apiDemoSeed } from "../../lib/demoApi";
@@ -336,6 +337,7 @@ export function BrandingSettingsPage() {
           </Box>
         </CardContent>
       </Card>
+      <PaymentSettingsCard />
     </Box>
   );
 }

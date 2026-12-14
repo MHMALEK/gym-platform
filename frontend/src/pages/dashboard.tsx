@@ -47,6 +47,9 @@ type Summary = {
   invoices_pending: number;
   invoices_overdue: number;
   invoices_pending_amount: string | number;
+  /** Currency of the three amount fields; other currencies are in amounts_by_currency. */
+  amounts_currency?: string;
+  amounts_by_currency?: { currency: string; pending: string | number; paid_month: string | number; paid_30d: string | number }[];
   invoices_paid_amount_month?: string | number;
   invoices_paid_amount_30d?: string | number;
   finance_overdue?: FinanceAlertItem[];
@@ -263,6 +266,16 @@ function FinanceListBlock({
   );
 }
 
+/** Pending total per currency, home currency first; never summed across currencies. */
+function pendingLabel(
+  summary: { invoices_pending_amount: string | number; amounts_currency?: string; amounts_by_currency?: { currency: string; pending: string | number }[] },
+  loc: string,
+): string {
+  const rows = (summary.amounts_by_currency ?? []).filter((r) => Number(r.pending) > 0);
+  if (rows.length === 0) return formatMoney(summary.invoices_pending_amount, summary.amounts_currency ?? "USD", loc);
+  return rows.map((r) => formatMoney(r.pending, r.currency, loc)).join(" + ");
+}
+
 export function DashboardPage() {
   const { t, i18n } = useTranslation();
   const [me, setMe] = useState<Me | null>(null);
@@ -417,7 +430,7 @@ export function DashboardPage() {
               <StatTile
                 icon={<AttachMoneyIcon sx={iconInTile} />}
                 label={t("dashboard.pendingInvoiceTotal")}
-                value={formatMoney(summary.invoices_pending_amount, "USD", loc)}
+                value={pendingLabel(summary, loc)}
                 footer={
                   <>
                     {summary.invoices_pending} {t("dashboard.open")}{" "}
@@ -589,7 +602,7 @@ export function DashboardPage() {
                 <StatTile
                   icon={<AttachMoneyIcon sx={iconInTile} />}
                   label={t("dashboard.paidThisMonth")}
-                  value={formatMoney(summary.invoices_paid_amount_month ?? 0, "USD", loc)}
+                  value={formatMoney(summary.invoices_paid_amount_month ?? 0, summary.amounts_currency ?? "USD", loc)}
                   footer={<Link to="/invoices">{t("dashboard.viewAll")}</Link>}
                 />
               </Grid>
@@ -597,7 +610,7 @@ export function DashboardPage() {
                 <StatTile
                   icon={<AttachMoneyIcon sx={iconInTile} />}
                   label={t("dashboard.paidLast30Days")}
-                  value={formatMoney(summary.invoices_paid_amount_30d ?? 0, "USD", loc)}
+                  value={formatMoney(summary.invoices_paid_amount_30d ?? 0, summary.amounts_currency ?? "USD", loc)}
                 />
               </Grid>
             </Grid>

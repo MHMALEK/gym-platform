@@ -18,6 +18,8 @@ class CoachRead(ORMBase):
     primary_color: str | None = None
     logo_media_asset_id: int | None = None
     logo_url: str | None = None
+    payment_instructions: str | None = None
+    default_currency: str = "USD"
     insights: DashboardSummary | None = None
 
 
@@ -26,6 +28,25 @@ class CoachUpdate(BaseModel):
     tagline: str | None = Field(None, max_length=500)
     primary_color: str | None = Field(None, max_length=16)
     logo_media_asset_id: int | None = None
+    payment_instructions: str | None = Field(None, max_length=4000)
+    default_currency: str | None = Field(None, min_length=3, max_length=8)
+
+    @field_validator("payment_instructions", mode="before")
+    @classmethod
+    def blank_instructions_to_none(cls, v: str | None) -> str | None:
+        if isinstance(v, str) and not v.strip():
+            return None
+        return v.strip() if isinstance(v, str) else v
+
+    @field_validator("default_currency", mode="before")
+    @classmethod
+    def normalize_currency(cls, v: str | None) -> str | None:
+        if v is None:
+            return None
+        s = str(v).strip().upper()
+        if not re.fullmatch(r"[A-Z]{3}", s):
+            raise ValueError("default_currency must be a 3-letter currency code")
+        return s
 
     @field_validator("tagline", mode="before")
     @classmethod

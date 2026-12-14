@@ -54,6 +54,7 @@ def _client_invoice_read(inv: Invoice) -> ClientPortalInvoiceRead:
         status=inv.status,
         notes=inv.notes,
         paid_at=inv.paid_at,
+        payment_method=inv.payment_method if inv.status == "paid" else None,
         created_at=inv.created_at,
         updated_at=inv.updated_at,
     )
@@ -72,6 +73,7 @@ async def read_client_me(client: CurrentClient, db: DbSession):
         coach_id=client.coach_id,
         coach_name=coach.name,
         coach_tagline=coach.tagline,
+        coach_payment_instructions=coach.payment_instructions,
         status=client.status,
         account_status=client.account_status,
         access=access,

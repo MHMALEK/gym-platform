@@ -15,6 +15,13 @@ class FinanceAlertItem(BaseModel):
     days_until_due: int | None = None
 
 
+class CurrencyAmounts(BaseModel):
+    currency: str
+    pending: Decimal = Decimal(0)
+    paid_month: Decimal = Decimal(0)
+    paid_30d: Decimal = Decimal(0)
+
+
 class DashboardSummary(BaseModel):
     """Coach-scoped counts for the home dashboard."""
 
@@ -26,10 +33,13 @@ class DashboardSummary(BaseModel):
     invoices_total: int
     invoices_pending: int
     invoices_overdue: int
+    # The three amounts below are in amounts_currency only; other currencies are in amounts_by_currency.
     invoices_pending_amount: Decimal
 
     invoices_paid_amount_month: Decimal
     invoices_paid_amount_30d: Decimal
+    amounts_currency: str = "USD"
+    amounts_by_currency: list[CurrencyAmounts] = []
 
     finance_overdue: list[FinanceAlertItem]
     finance_due_soon: list[FinanceAlertItem]

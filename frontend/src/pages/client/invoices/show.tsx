@@ -18,23 +18,21 @@ import {
   apiClientInvoice,
   downloadClientInvoicePdf,
   type ClientPortalInvoice,
+  clientInvoiceState,
+  CLIENT_INVOICE_STATE_COLOR,
 } from "../../../lib/clientPortalApi";
+import { PayOnlineComingSoon } from "../../../components/payments/InvoicePayment";
+import { useClientMe } from "../../../contexts/ClientMeContext";
 import { downloadBlob } from "../../../lib/downloadBlob";
 import { formatMoney } from "../../../lib/money";
 import { useAppMessage } from "../../../lib/useAppMessage";
-
-const statusColor: Record<string, "warning" | "success" | "error" | "default"> = {
-  pending: "warning",
-  paid: "success",
-  overdue: "error",
-  cancelled: "default",
-};
 
 export function ClientInvoiceShowPage() {
   const { id } = useParams<{ id: string }>();
   const invoiceId = id ? Number(id) : Number.NaN;
   const { t, i18n } = useTranslation();
   const message = useAppMessage();
+  const { me } = useClientMe();
   const [inv, setInv] = useState<ClientPortalInvoice | null>(null);
   const [loading, setLoading] = useState(true);
   const [pdfBusy, setPdfBusy] = useState(false);
@@ -110,7 +108,12 @@ export function ClientInvoiceShowPage() {
       <Stack direction="row" justifyContent="space-between" alignItems="flex-start" gap={1}>
         <Box>
           <Typography variant="h5">{inv.reference ?? `#${inv.id}`}</Typography>
-          <Chip size="small" sx={{ mt: 1 }} color={statusColor[inv.status] ?? "default"} label={inv.status} />
+          <Chip
+            size="small"
+            sx={{ mt: 1 }}
+            color={CLIENT_INVOICE_STATE_COLOR[clientInvoiceState(inv)]}
+            label={t(`clientPortal.invoiceState.${clientInvoiceState(inv)}`)}
+          />
         </Box>
         <LoadingButton variant="outlined" startIcon={<PictureAsPdfIcon />} loading={pdfBusy} onClick={() => void onPdf()}>
           {t("clientPortal.downloadPdf")}
@@ -125,8 +128,11 @@ export function ClientInvoiceShowPage() {
               label={t("clientPortal.due")}
               value={inv.due_date ? dayjs(inv.due_date).format("MMM D, YYYY") : t("clientPortal.noDueDate")}
             />
-            {inv.paid_at ? (
-              <Row label={t("clientPortal.paidAt")} value={dayjs(inv.paid_at).format("MMM D, YYYY HH:mm")} />
+            {inv.status === "paid" && inv.paid_at ? (
+              <Row label={t("clientPortal.paidAt")} value={dayjs(inv.paid_at).format("MMM D, YYYY")} />
+            ) : null}
+            {inv.status === "paid" && inv.payment_method ? (
+              <Row label={t("payments.method")} value={t(`payments.methods.${inv.payment_method}`)} />
             ) : null}
             {inv.invoice_period_start || inv.invoice_period_end ? (
               <Row
@@ -147,6 +153,24 @@ export function ClientInvoiceShowPage() {
           </Stack>
         </CardContent>
       </Card>
+
+      {inv.status !== "paid" && inv.status !== "cancelled" ? (
+        <Card variant="outlined">
+          <CardContent>
+            <Stack spacing={1.5}>
+              <Typography variant="subtitle1" fontWeight={700}>
+                {t("clientPortal.payCoachDirectly")}
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: "pre-wrap" }}>
+                {me?.coach_payment_instructions?.trim() || t("clientPortal.payCoachDirectlyDefault", { coach: me?.coach_name ?? "" })}
+              </Typography>
+              <Box>
+                <PayOnlineComingSoon />
+              </Box>
+            </Stack>
+          </CardContent>
+        </Card>
+      ) : null}
     </Stack>
   );
 }
