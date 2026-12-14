@@ -1,3 +1,4 @@
+import mimetypes
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -98,6 +99,7 @@ async def health():
 # Client-side routes (/login, /c/<slug>, /client/register?invite=…) must load index.html,
 # so every unknown GET outside the API falls back to it.
 _spa_dir = Path(__file__).resolve().parent.parent / "spa"
+mimetypes.add_type("application/manifest+json", ".webmanifest")
 if (_spa_dir / "index.html").is_file():
     _assets_dir = _spa_dir / "assets"
     if _assets_dir.is_dir():

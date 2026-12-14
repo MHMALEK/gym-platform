@@ -3,6 +3,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from app.core.media_util import asset_public_url
 from app.models.exercise import Exercise, ExerciseVideoLink
 
 ExerciseVenue = Literal["home", "commercial_gym", "both"]
@@ -78,6 +79,14 @@ class ExerciseVideoLinkUpdate(BaseModel):
     source: Literal["manual", "seed", "generated"] | None = None
 
 
+class ExerciseMediaItem(BaseModel):
+    """An uploaded image, GIF or video attached to the exercise, ready to display."""
+
+    url: str
+    content_type: str
+    role: str = "gallery"
+
+
 class ExerciseVideoLinkRead(BaseModel):
     id: int
     exercise_id: int
@@ -116,6 +125,7 @@ class ExerciseRead(BaseModel):
     source_url: str | None = None
     license_status: str | None = None
     video_links: list[ExerciseVideoLinkRead] = Field(default_factory=list)
+    media: list[ExerciseMediaItem] = Field(default_factory=list)
 
 
 def encoded_list(value: list[str] | None) -> str | None:
@@ -193,4 +203,23 @@ def exercise_to_read(ex: Exercise) -> ExerciseRead:
         source_url=ex.source_url,
         license_status=ex.license_status,
         video_links=[video_link_to_read(link) for link in sorted(ex.video_links or [], key=lambda x: (x.sort_order, x.id))],
+        media=_media_items(ex),
     )
+
+
+def _media_items(ex: Exercise) -> list[ExerciseMediaItem]:
+    # Only when the caller loaded the links; never trigger a lazy load from here.
+    links = ex.__dict__.get("media_links") or []
+    out = []
+    for link in sorted(links, key=lambda x: (x.sort_order, x.id)):
+        asset = link.media_asset
+        if asset is None:
+            continue
+        out.append(
+            ExerciseMediaItem(
+                url=asset_public_url(asset.storage_provider, asset.storage_path),
+                content_type=asset.content_type,
+                role=link.role,
+            )
+        )
+    return out

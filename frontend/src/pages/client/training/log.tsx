@@ -7,12 +7,14 @@ import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link as RouterLink, useNavigate } from "react-router-dom";
+import { Link as RouterLink, useNavigate, useSearchParams } from "react-router-dom";
 
 import { useClientMe } from "../../../contexts/ClientMeContext";
 import {
   apiClientCreateTrainingSession,
   buildEntriesFromPlanItems,
+  nextProgramDay,
+  rememberLoggedDay,
   type WorkoutEntryLog,
 } from "../../../lib/clientPortalApi";
 import { useAppMessage } from "../../../lib/useAppMessage";
@@ -28,11 +30,21 @@ export function ClientTrainingLogPage() {
   const [saving, setSaving] = useState(false);
   const [ready, setReady] = useState(false);
 
-  const workoutItems = useMemo(
-    () =>
-      (me?.coaching_plan.workout_items ?? []) as Parameters<typeof buildEntriesFromPlanItems>[0],
-    [me?.coaching_plan.workout_items],
-  );
+  const [params] = useSearchParams();
+  const dayParam = params.get("day");
+  const days = me?.coaching_plan.workout_days ?? [];
+  const multiDay = days.length > 1;
+  // Links without a day (home, history) log the next day in the program.
+  const day = dayParam != null && /^\d+$/.test(dayParam) ? Number(dayParam) : multiDay ? nextProgramDay(days.length) : null;
+  const dayTitle =
+    day != null && multiDay ? days[day]?.title?.trim() || t("workouts.days.defaultTitle", { n: day + 1 }) : null;
+
+  const workoutItems = useMemo(() => {
+    const all = (me?.coaching_plan.workout_items ?? []) as Array<
+      Parameters<typeof buildEntriesFromPlanItems>[0][number] & { day_index?: number }
+    >;
+    return day != null && multiDay ? all.filter((it) => (it.day_index ?? 0) === day) : all;
+  }, [me?.coaching_plan.workout_items, day, multiDay]);
 
   useEffect(() => {
     setEntries(buildEntriesFromPlanItems(workoutItems));
@@ -48,7 +60,8 @@ export function ClientTrainingLogPage() {
     }
     setSaving(true);
     try {
-      await apiClientCreateTrainingSession({ entries, notes: notes.trim() || null });
+      await apiClientCreateTrainingSession({ entries, notes: notes.trim() || null, title: dayTitle });
+      if (day != null && multiDay) rememberLoggedDay(day);
       message.success(t("clientPortal.trainingSaved"));
       navigate("/client/training/history", { replace: true });
     } catch (e: unknown) {
@@ -72,7 +85,7 @@ export function ClientTrainingLogPage() {
         {t("clientPortal.backToWorkoutPlan")}
       </Button>
 
-      <Typography variant="h5">{t("clientPortal.logWorkout")}</Typography>
+      <Typography variant="h5">{dayTitle ? `${t("clientPortal.logWorkout")} · ${dayTitle}` : t("clientPortal.logWorkout")}</Typography>
 
       {entries.length === 0 ? (
         <Typography variant="body2" color="text.secondary">

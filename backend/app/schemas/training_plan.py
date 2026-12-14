@@ -2,6 +2,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
+from app.core.html import SafeHtml
 from app.models.exercise import Exercise
 from app.schemas.common import ORMBase
 from app.schemas.exercise import ExerciseRead, exercise_to_read
@@ -18,7 +19,7 @@ class TrainingPlanCreate(BaseModel):
     name: str
     description: str | None = None
     venue_type: PlanVenue = "mixed"
-    workout_rich_html: str | None = None
+    workout_rich_html: SafeHtml = None
     days: list[PlanDay] | None = Field(default=None, max_length=MAX_DAYS)
 
 
@@ -26,7 +27,7 @@ class TrainingPlanUpdate(BaseModel):
     name: str | None = None
     description: str | None = None
     venue_type: PlanVenue | None = None
-    workout_rich_html: str | None = None
+    workout_rich_html: SafeHtml = None
     days: list[PlanDay] | None = Field(default=None, max_length=MAX_DAYS)
 
 
@@ -140,7 +141,7 @@ class TrainingPlanRead(ORMBase):
     coach_id: int | None
     name: str
     description: str | None
-    workout_rich_html: str | None = None
+    workout_rich_html: SafeHtml = None
     source_catalog_plan_id: int | None
     venue_type: str = "mixed"
     days: list[PlanDay] = Field(default_factory=list)
@@ -152,7 +153,7 @@ class TrainingPlanSummary(ORMBase):
     coach_id: int | None
     name: str
     description: str | None
-    workout_rich_html: str | None = None
+    workout_rich_html: SafeHtml = None
     source_catalog_plan_id: int | None
     venue_type: str = "mixed"
     days: list[PlanDay] = Field(default_factory=list)

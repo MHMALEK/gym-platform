@@ -140,22 +140,56 @@ export type ClientWorkoutSession = {
   started_at: string;
   completed_at: string | null;
   notes: string | null;
+  title?: string | null;
   entries: WorkoutEntryLog[];
   exercise_count: number;
   completed_exercise_count: number;
   created_at: string;
 };
 
-export function buildEntriesFromPlanItems(
-  items: { exercise_id: number; exercise_name?: string | null; sets?: number | null; reps?: number | null; notes?: string | null }[],
-): WorkoutEntryLog[] {
-  return items.map((item, idx) => {
-    const prescribed_sets = item.sets ?? null;
-    const prescribed_reps = item.reps ?? null;
-    const n = prescribed_sets && prescribed_sets > 0 ? prescribed_sets : 1;
+type PlanItemForLog = {
+  exercise_id: number;
+  exercise_name?: string | null;
+  sets?: number | null;
+  reps?: number | null;
+  weight_kg?: number | null;
+  notes?: string | null;
+  row_type?: string | null;
+  exercise_instance_id?: string | null;
+};
+
+/** One entry per exercise. Newer plans store an exercise row followed by one row per set. */
+export function buildEntriesFromPlanItems(items: PlanItemForLog[]): WorkoutEntryLog[] {
+  const groups: { head: PlanItemForLog; setRows: PlanItemForLog[] }[] = [];
+  for (const item of items) {
+    const last = groups[groups.length - 1];
+    if (
+      item.row_type === "set" &&
+      last &&
+      (!item.exercise_instance_id || item.exercise_instance_id === last.head.exercise_instance_id)
+    ) {
+      last.setRows.push(item);
+    } else {
+      groups.push({ head: item, setRows: [] });
+    }
+  }
+  return groups.map(({ head: item, setRows }, idx) => {
     const sets: WorkoutSetLog[] = [];
-    for (let s = 1; s <= n; s += 1) {
-      sets.push({ set_number: s, reps: prescribed_reps, weight_kg: null, completed: false });
+    let prescribed_sets: number | null;
+    let prescribed_reps: number | null;
+    if (setRows.length) {
+      prescribed_sets = setRows.length;
+      prescribed_reps = setRows[0].reps ?? item.reps ?? null;
+      setRows.forEach((r, i) =>
+        sets.push({ set_number: i + 1, reps: r.reps ?? item.reps ?? null, weight_kg: r.weight_kg ?? null, completed: false }),
+      );
+    } else {
+      prescribed_sets = item.sets ?? null;
+      prescribed_reps = item.reps ?? null;
+      const n = prescribed_sets && prescribed_sets > 0 ? prescribed_sets : 1;
+      for (let s = 1; s <= n; s += 1) {
+        sets.push({ set_number: s, reps: prescribed_reps, weight_kg: item.weight_kg ?? null, completed: false });
+      }
     }
     return {
       exercise_id: item.exercise_id,
@@ -180,6 +214,7 @@ export async function apiClientTrainingSessions(): Promise<ClientWorkoutSession[
 export async function apiClientCreateTrainingSession(body: {
   entries: WorkoutEntryLog[];
   notes?: string | null;
+  title?: string | null;
 }): Promise<ClientWorkoutSession> {
   const res = await fetch(`${apiPrefix}/client/training/sessions`, {
     method: "POST",
@@ -197,3 +232,25 @@ export async function apiClientTrainingSession(id: number): Promise<ClientWorkou
 }
 
 export type { ClientMe };
+
+const LAST_DAY_KEY = "client.lastLoggedDay";
+
+/** The day to show first: the one after the day the client logged last. */
+export function nextProgramDay(dayCount: number): number {
+  if (dayCount <= 1) return 0;
+  try {
+    const raw = localStorage.getItem(LAST_DAY_KEY);
+    const last = raw == null ? NaN : Number(raw);
+    return Number.isInteger(last) && last >= 0 ? (last + 1) % dayCount : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function rememberLoggedDay(day: number): void {
+  try {
+    localStorage.setItem(LAST_DAY_KEY, String(day));
+  } catch {
+    /* private mode */
+  }
+}

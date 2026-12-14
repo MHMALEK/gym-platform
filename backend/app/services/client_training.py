@@ -51,6 +51,7 @@ def _session_read(row: ClientWorkoutSession) -> ClientWorkoutSessionRead:
         started_at=row.started_at,
         completed_at=row.completed_at,
         notes=row.notes,
+        title=row.title,
         entries=entries,
         exercise_count=len(entries),
         completed_exercise_count=completed,
@@ -144,6 +145,7 @@ async def create_client_session(
         started_at=started,
         completed_at=completed_at,
         notes=(body.notes or "").strip() or None,
+        title=(body.title or "").strip() or None,
         entries_json=_dump_entries(body.entries),
     )
     db.add(row)

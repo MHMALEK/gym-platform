@@ -4,6 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, computed_field, field_validator, model_validator
 
+from app.core.html import SafeHtml
 from app.constants.client_billing import CLIENT_BILLING_PREFERENCE_VALUES
 from app.schemas.workout_days import MAX_DAYS, PlanDay
 from app.schemas.common import ORMBase
@@ -138,7 +139,7 @@ CoachingProgramVenue = Literal["mixed", "home", "commercial_gym"]
 
 class ClientCoachingPlanRead(BaseModel):
     workout_plan: str | None = None
-    workout_rich_html: str | None = None
+    workout_rich_html: SafeHtml = None
     program_venue: CoachingProgramVenue = "mixed"
     diet_plan: str | None = None
     diet_meals: list[DietMeal] = Field(default_factory=list)
@@ -151,7 +152,7 @@ class ClientCoachingPlanRead(BaseModel):
 
 class ClientCoachingPlanUpsert(BaseModel):
     workout_plan: str | None = None
-    workout_rich_html: str | None = None
+    workout_rich_html: SafeHtml = None
     program_venue: CoachingProgramVenue | None = None
     diet_plan: str | None = None
     diet_meals: list[DietMeal] | None = Field(default=None, max_length=64)
