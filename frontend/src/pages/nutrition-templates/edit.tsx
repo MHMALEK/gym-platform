@@ -14,7 +14,7 @@ import { Link } from "react-router-dom";
 
 import { AssignPlanToClientsDialog } from "../../components/AssignPlanToClientsDialog";
 import { NutritionMealsEditor } from "../../components/NutritionMealsEditor";
-import { dietMealsFromApi, normalizeDietMealsForApi, type DietMeal } from "../../lib/nutritionTotals";
+import { dietMealsFromApi, normalizeDietMealsForApi, normalizeTargetsForApi, targetsFromApi, type DietMeal, type NutritionTargets } from "../../lib/nutritionTotals";
 
 type RecordShape = {
   id?: number;
@@ -22,6 +22,7 @@ type RecordShape = {
   description?: string | null;
   notes_plan?: string | null;
   meals?: unknown[];
+  targets?: unknown;
 };
 
 type NutritionFormValues = {
@@ -34,6 +35,7 @@ export function NutritionTemplateEdit() {
   const { t } = useTranslation();
   const [assignOpen, setAssignOpen] = useState(false);
   const [dietMeals, setDietMeals] = useState<DietMeal[]>([]);
+  const [targets, setTargets] = useState<NutritionTargets>({});
   const hydratedIdRef = useRef<number | null>(null);
 
   const { control, saveButtonProps, handleSubmit, refineCore } = useForm<NutritionFormValues>({
@@ -48,7 +50,8 @@ export function NutritionTemplateEdit() {
     if (hydratedIdRef.current === record.id) return;
     hydratedIdRef.current = record.id;
     setDietMeals(dietMealsFromApi(record.meals ?? []));
-  }, [query?.isSuccess, record?.id, record?.meals]);
+    setTargets(targetsFromApi(record.targets));
+  }, [query?.isSuccess, record?.id, record?.meals, record?.targets]);
 
   const mergedSave = useMemo(
     () => ({
@@ -59,11 +62,12 @@ export function NutritionTemplateEdit() {
           void refineCore.onFinish({
             ...values,
             meals: normalizeDietMealsForApi(dietMeals),
+            targets: normalizeTargetsForApi(targets),
           }),
         )();
       },
     }),
-    [saveButtonProps, handleSubmit, refineCore, dietMeals],
+    [saveButtonProps, handleSubmit, refineCore, dietMeals, targets],
   );
 
   return (
@@ -137,7 +141,7 @@ export function NutritionTemplateEdit() {
             />
           </Box>
           <Stack sx={{ mt: 2, maxWidth: 880 }}>
-            <NutritionMealsEditor meals={dietMeals} onChange={setDietMeals} />
+            <NutritionMealsEditor meals={dietMeals} onChange={setDietMeals} targets={targets} onTargetsChange={setTargets} />
           </Stack>
         </>
       )}

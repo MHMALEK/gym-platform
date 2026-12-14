@@ -99,10 +99,30 @@ class ClientWorkoutItemRead(ClientWorkoutItemWrite):
     block_sequence: int | None = None
 
 
+class NutritionTargets(BaseModel):
+    """Daily targets for a nutrition plan. Every field is optional."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    calories: float | None = Field(default=None, ge=0, le=20000)
+    protein_g: float | None = Field(default=None, ge=0, le=2000)
+    carbs_g: float | None = Field(default=None, ge=0, le=2000)
+    fat_g: float | None = Field(default=None, ge=0, le=2000)
+    water_ml: float | None = Field(default=None, ge=0, le=20000)
+
+    def is_empty(self) -> bool:
+        return all(v is None for v in self.model_dump().values())
+
+
+FOOD_UNITS = ("g", "ml", "piece", "cup", "tbsp", "tsp", "slice", "scoop", "serving", "oz")
+
+
 class DietFoodLine(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
     description: str = Field(default="", max_length=2000)
+    quantity: float | None = Field(default=None, ge=0, le=100000)
+    unit: str | None = Field(default=None, max_length=24)
     calories: float | None = Field(default=None, ge=0)
     protein_g: float | None = Field(default=None, ge=0)
     carbs_g: float | None = Field(default=None, ge=0)
@@ -112,6 +132,8 @@ class DietFoodLine(BaseModel):
     def strip_description(self):
         d = (self.description or "").strip()
         object.__setattr__(self, "description", d)
+        u = (self.unit or "").strip().lower()
+        object.__setattr__(self, "unit", u or None)
         return self
 
 
@@ -120,6 +142,10 @@ class DietMeal(BaseModel):
 
     sort_order: int = 0
     name: str = Field(default="", max_length=200)
+    # 24-hour "HH:MM"; blank means no set time.
+    time: str | None = Field(default=None, max_length=5)
+    # Day variant this meal belongs to, e.g. "Training day"; blank means every day.
+    variant: str | None = Field(default=None, max_length=60)
     notes: str | None = Field(default=None, max_length=8000)
     foods: list[DietFoodLine] = Field(default_factory=list, max_length=200)
 
@@ -127,6 +153,15 @@ class DietMeal(BaseModel):
     def strip_meal_fields(self):
         n = (self.name or "").strip() or "Meal"
         object.__setattr__(self, "name", n)
+        t = (self.time or "").strip()
+        if t:
+            parts = t.split(":")
+            if len(parts) != 2 or not all(p.isdigit() for p in parts) or int(parts[0]) > 23 or int(parts[1]) > 59:
+                raise ValueError("Meal time must be HH:MM")
+            t = f"{int(parts[0]):02d}:{int(parts[1]):02d}"
+        object.__setattr__(self, "time", t or None)
+        v = (self.variant or "").strip()
+        object.__setattr__(self, "variant", v or None)
         nt = self.notes
         if nt is not None:
             s = nt.strip()
@@ -143,6 +178,9 @@ class ClientCoachingPlanRead(BaseModel):
     program_venue: CoachingProgramVenue = "mixed"
     diet_plan: str | None = None
     diet_meals: list[DietMeal] = Field(default_factory=list)
+    diet_targets: NutritionTargets | None = None
+    # Notes of the assigned nutrition template, shown next to the client's own diet notes.
+    diet_template_notes: str | None = None
     workout_items: list[ClientWorkoutItemRead] = Field(default_factory=list)
     workout_days: list[PlanDay] = Field(default_factory=list)
     updated_at: datetime | None = None
@@ -156,6 +194,7 @@ class ClientCoachingPlanUpsert(BaseModel):
     program_venue: CoachingProgramVenue | None = None
     diet_plan: str | None = None
     diet_meals: list[DietMeal] | None = Field(default=None, max_length=64)
+    diet_targets: NutritionTargets | None = None
     workout_items: list[ClientWorkoutItemWrite] | None = None
     workout_days: list[PlanDay] | None = Field(default=None, max_length=MAX_DAYS)
     assigned_training_plan_id: int | None = None

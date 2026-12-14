@@ -20,12 +20,21 @@ import {
 import { useMemo, useState } from "react";
 import type React from "react";
 
-import type { DietMeal } from "../lib/nutritionTotals";
+import {
+  formatPortion,
+  hasTargets,
+  mealsForVariant,
+  mealVariants,
+  sortMealsByTime,
+  type DietMeal,
+  type NutritionTargets,
+} from "../lib/nutritionTotals";
 import { dayTotals, mealTotals } from "../lib/nutritionTotals";
 import type { WorkoutBlockType, WorkoutLine } from "../lib/workoutLineModel";
 import { effectiveNumeric, effectiveText, exerciseGroupRange, setOrdinalInGroup } from "../lib/workoutLineModel";
 import { safeHtml } from "../lib/safeHtml";
-import { ExerciseMediaPreview, youtubeEmbedUrl } from "./ExerciseMediaPreview";
+import { youtubeEmbedUrl } from "../lib/youtube";
+import { ExerciseMediaPreview } from "./ExerciseMediaPreview";
 
 type WorkoutGroup = {
   key: string;
@@ -52,8 +61,11 @@ export function CoachingPlanPreview({
   workoutNotes,
   workoutLines,
   dietMeals,
+  dietTargets,
   dietNotes,
+  dietTemplateNotes,
   showDiet = true,
+  showWorkout = true,
   workoutDays,
   selectedDay: selectedDayProp,
   onSelectedDayChange,
@@ -66,8 +78,12 @@ export function CoachingPlanPreview({
   workoutNotes?: string | null;
   workoutLines: WorkoutLine[];
   dietMeals: DietMeal[];
+  dietTargets?: NutritionTargets | null;
   dietNotes?: string | null;
+  /** General guidance from the assigned nutrition template. */
+  dietTemplateNotes?: string | null;
   showDiet?: boolean;
+  showWorkout?: boolean;
   /** Training days of a multi-day program; tabs appear when there is more than one. */
   workoutDays?: { title: string; notes?: string | null }[];
   selectedDay?: number;
@@ -87,17 +103,24 @@ export function CoachingPlanPreview({
     [dayCount, selectedDay, workoutLines],
   );
   const groups = useMemo(() => workoutGroups(visibleLines), [visibleLines]);
-  const totals = useMemo(() => dayTotals(dietMeals), [dietMeals]);
+  const dietVariantNames = useMemo(() => mealVariants(dietMeals).filter((v): v is string => v !== null), [dietMeals]);
+  const [dietVariant, setDietVariant] = useState(0);
+  const activeVariant = dietVariantNames.length ? dietVariantNames[Math.min(dietVariant, dietVariantNames.length - 1)]! : null;
+  const shownMeals = useMemo(
+    () => (activeVariant ? mealsForVariant(dietMeals, activeVariant) : sortMealsByTime(dietMeals)),
+    [activeVariant, dietMeals],
+  );
+  const totals = useMemo(() => dayTotals(shownMeals), [shownMeals]);
   const heading = title ?? (clientName ? `${clientName}'s coaching plan` : "Coaching plan");
   const totalSets = groups.reduce((sum, group) => sum + previewSetCount(group), 0);
   const videoCount = groups.reduce((sum, group) => sum + (group.head.exercise?.video_links?.length ?? 0), 0);
 
   const summaryParts = [
-    `${groups.length} ${groups.length === 1 ? "exercise" : "exercises"}`,
-    totalSets ? `${totalSets} ${totalSets === 1 ? "set" : "sets"}` : null,
-    videoCount ? `${videoCount} ${videoCount === 1 ? "video" : "videos"}` : null,
-    programVenue ? `Venue · ${programVenue}` : null,
-    showDiet ? `${dietMeals.length} ${dietMeals.length === 1 ? "meal" : "meals"}` : null,
+    showWorkout ? `${groups.length} ${groups.length === 1 ? "exercise" : "exercises"}` : null,
+    showWorkout && totalSets ? `${totalSets} ${totalSets === 1 ? "set" : "sets"}` : null,
+    showWorkout && videoCount ? `${videoCount} ${videoCount === 1 ? "video" : "videos"}` : null,
+    showWorkout && programVenue ? `Venue · ${programVenue}` : null,
+    showDiet ? `${shownMeals.length} ${shownMeals.length === 1 ? "meal" : "meals"}` : null,
     showDiet && totals.kcal ? `${Math.round(totals.kcal)} kcal` : null,
   ].filter(Boolean) as string[];
 
@@ -105,6 +128,8 @@ export function CoachingPlanPreview({
     <Stack className="coaching-preview" spacing={{ xs: 2.5, md: 3 }}>
       <PlanHero eyebrow={eyebrow} title={heading} summary={summaryParts} />
 
+      {showWorkout ? (
+        <>
       {dayCount > 1 ? (
         <Tabs
           value={selectedDay}
@@ -166,23 +191,39 @@ export function CoachingPlanPreview({
         <EmptyState>No workout exercises yet.</EmptyState>
       )}
       {workoutNotes?.trim() ? <NoteCallout title="Workout notes" body={workoutNotes} /> : null}
+        </>
+      ) : null}
 
       {showDiet ? (
         <>
           <SectionHeader
             eyebrow="Nutrition"
             title="Daily fuel"
-            meta={`${dietMeals.length} ${dietMeals.length === 1 ? "meal" : "meals"} · ${Math.round(totals.kcal)} kcal`}
+            meta={`${shownMeals.length} ${shownMeals.length === 1 ? "meal" : "meals"} · ${Math.round(totals.kcal)} kcal`}
           />
+          {dietVariantNames.length > 1 ? (
+            <Tabs
+              value={Math.min(dietVariant, dietVariantNames.length - 1)}
+              onChange={(_, v: number) => setDietVariant(v)}
+              variant="scrollable"
+              allowScrollButtonsMobile
+              sx={{ minHeight: 40, borderBottom: "1px solid", borderColor: "divider" }}
+            >
+              {dietVariantNames.map((v, i) => (
+                <Tab key={v} value={i} label={v} sx={{ minHeight: 40, textTransform: "none", fontWeight: 700 }} />
+              ))}
+            </Tabs>
+          ) : null}
+          {hasTargets(dietTargets) ? <TargetsStrip totals={totals} targets={dietTargets!} /> : null}
           <MacroBar
             kcal={totals.kcal}
             protein={totals.protein_g}
             carbs={totals.carbs_g}
             fat={totals.fat_g}
           />
-          {dietMeals.length ? (
+          {shownMeals.length ? (
             <Stack spacing={1.25}>
-              {dietMeals.map((meal, index) => (
+              {shownMeals.map((meal, index) => (
                 <MealCard key={`${meal.name}-${index}`} meal={meal} index={index} />
               ))}
             </Stack>
@@ -190,6 +231,9 @@ export function CoachingPlanPreview({
             <EmptyState>No diet meals yet.</EmptyState>
           )}
           {dietNotes?.trim() ? <NoteCallout title="Diet notes" body={dietNotes} /> : null}
+          {dietTemplateNotes?.trim() && dietTemplateNotes.trim() !== dietNotes?.trim() ? (
+            <NoteCallout title="About this plan" body={dietTemplateNotes} />
+          ) : null}
         </>
       ) : null}
     </Stack>
@@ -1110,15 +1154,15 @@ function MealCard({ meal, index }: { meal: DietMeal; index: number }) {
         <Typography
           sx={{
             fontWeight: 900,
-            fontSize: 16,
+            fontSize: meal.time ? 14 : 16,
             lineHeight: 1,
             color: ACCENT,
             fontVariantNumeric: "tabular-nums",
             pt: 0.25,
-            minWidth: 24,
+            minWidth: meal.time ? 44 : 24,
           }}
         >
-          {numberLabel}
+          {meal.time || numberLabel}
         </Typography>
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Stack
@@ -1156,7 +1200,14 @@ function MealCard({ meal, index }: { meal: DietMeal; index: number }) {
                     borderColor: "divider",
                   }}
                 >
-                  <Box sx={{ color: "text.primary", fontWeight: 600 }}>{food.description || "Food"}</Box>
+                  <Box sx={{ color: "text.primary", fontWeight: 600, minWidth: 0 }}>
+                    {food.description || "Food"}
+                    {formatPortion(food) ? (
+                      <Box component="span" sx={{ color: "text.secondary", fontWeight: 500, ml: 0.75, whiteSpace: "nowrap" }}>
+                        {formatPortion(food)}
+                      </Box>
+                    ) : null}
+                  </Box>
                   <Box sx={{ textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
                     {food.calories ?? "—"} kcal
                   </Box>
@@ -1298,4 +1349,47 @@ function workoutBlocks(groups: WorkoutGroup[]): WorkoutBlock[] {
     }
   }
   return out;
+}
+
+function TargetsStrip({
+  totals,
+  targets,
+}: {
+  totals: { kcal: number; protein_g: number; carbs_g: number; fat_g: number };
+  targets: NutritionTargets;
+}) {
+  const cells = [
+    { label: "Calories", value: totals.kcal, target: targets.calories, unit: "" },
+    { label: "Protein", value: totals.protein_g, target: targets.protein_g, unit: "g" },
+    { label: "Carbs", value: totals.carbs_g, target: targets.carbs_g, unit: "g" },
+    { label: "Fat", value: totals.fat_g, target: targets.fat_g, unit: "g" },
+    { label: "Water", value: null, target: targets.water_ml != null ? targets.water_ml / 1000 : null, unit: " L" },
+  ].filter((c) => c.target != null);
+  return (
+    <Box
+      sx={{
+        display: "grid",
+        gridTemplateColumns: { xs: "repeat(2, 1fr)", sm: `repeat(${cells.length}, 1fr)` },
+        gap: 1,
+      }}
+    >
+      {cells.map((c) => (
+        <Box key={c.label} sx={{ p: 1.25, borderRadius: 1.25, border: "1px solid", borderColor: "divider" }}>
+          <Typography variant="caption" color="text.secondary" sx={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em" }}>
+            {c.label} target
+          </Typography>
+          <Typography sx={{ fontWeight: 800, fontSize: 16, fontVariantNumeric: "tabular-nums" }}>
+            {Number(c.target).toLocaleString()}
+            {c.unit}
+          </Typography>
+          {c.value != null ? (
+            <Typography variant="caption" color="text.secondary" sx={{ fontSize: 11.5 }}>
+              Plan: {Math.round(c.value).toLocaleString()}
+              {c.unit}
+            </Typography>
+          ) : null}
+        </Box>
+      ))}
+    </Box>
+  );
 }

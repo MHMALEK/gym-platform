@@ -13,7 +13,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import { NutritionMealsEditor } from "../../components/NutritionMealsEditor";
-import { normalizeDietMealsForApi, type DietMeal } from "../../lib/nutritionTotals";
+import { normalizeDietMealsForApi, normalizeTargetsForApi, type DietMeal, type NutritionTargets } from "../../lib/nutritionTotals";
 
 type NutritionFormValues = {
   name: string;
@@ -24,6 +24,7 @@ type NutritionFormValues = {
 export function NutritionTemplateCreate() {
   const { t } = useTranslation();
   const [dietMeals, setDietMeals] = useState<DietMeal[]>([]);
+  const [targets, setTargets] = useState<NutritionTargets>({});
   const { control, saveButtonProps, handleSubmit, refineCore } = useForm<NutritionFormValues>({
     refineCoreProps: { resource: "nutrition-templates" },
     defaultValues: { name: "", description: "", notes_plan: "" },
@@ -38,11 +39,12 @@ export function NutritionTemplateCreate() {
           void refineCore.onFinish({
             ...values,
             meals: normalizeDietMealsForApi(dietMeals),
+            targets: normalizeTargetsForApi(targets),
           }),
         )();
       },
     }),
-    [saveButtonProps, handleSubmit, refineCore, dietMeals],
+    [saveButtonProps, handleSubmit, refineCore, dietMeals, targets],
   );
 
   return (
@@ -119,7 +121,7 @@ export function NutritionTemplateCreate() {
         <Card variant="outlined">
           <CardHeader title={t("nutritionTemplates.create.sectionMeals")} subheader={t("nutritionTemplates.create.sectionMealsHint")} />
           <CardContent>
-            <NutritionMealsEditor meals={dietMeals} onChange={setDietMeals} />
+            <NutritionMealsEditor meals={dietMeals} onChange={setDietMeals} targets={targets} onTargetsChange={setTargets} />
           </CardContent>
         </Card>
       </Stack>

@@ -16,7 +16,7 @@ from app.schemas.muscle_group import MuscleGroupRead
 from app.schemas.goal_type import GoalTypeRead
 from app.schemas.nutrition_template import NutritionTemplateRead, NutritionTemplateSummary
 from app.schemas.training_plan import TrainingPlanItemRead, TrainingPlanRead, TrainingPlanSummary
-from app.services.diet_meals_json import parse_diet_meals_raw
+from app.services.diet_meals_json import parse_diet_meals_raw, parse_targets_raw
 
 router = APIRouter(prefix="/directory", tags=["directory"])
 
@@ -288,6 +288,7 @@ async def get_catalog_nutrition_template(
         name=row.name,
         description=row.description,
         notes_plan=row.notes_plan,
+        targets=parse_targets_raw(row.targets_json),
         meals=parse_diet_meals_raw(row.meals_json),
         source_catalog_template_id=row.source_catalog_template_id,
     )

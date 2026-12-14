@@ -42,7 +42,14 @@ import { WorkoutDaysEditor, type PlanDay } from "../../components/workout-builde
 import { apiPrefix, authHeaders } from "../../lib/api";
 import { REFINE_LIST_FIRST_PAGE_200 } from "../../lib/refineListPagination";
 import { useAppMessage } from "../../lib/useAppMessage";
-import { dietMealsFromApi, normalizeDietMealsForApi, type DietMeal } from "../../lib/nutritionTotals";
+import {
+  dietMealsFromApi,
+  normalizeDietMealsForApi,
+  normalizeTargetsForApi,
+  targetsFromApi,
+  type DietMeal,
+  type NutritionTargets,
+} from "../../lib/nutritionTotals";
 import { clientPlanViewerPath } from "./ClientPlansCta";
 
 export type CoachingPayload = {
@@ -51,6 +58,8 @@ export type CoachingPayload = {
   program_venue?: string | null;
   diet_plan: string | null;
   diet_meals?: unknown[];
+  diet_targets?: unknown;
+  diet_template_notes?: string | null;
   workout_days?: PlanDay[];
   workout_items?: Array<{
     exercise_id: number;
@@ -122,6 +131,7 @@ export function ClientCoachingPlansEditor({
   const [assignedTrainingPlanId, setAssignedTrainingPlanId] = useState<number | null>(null);
   const [assignedNutritionTemplateId, setAssignedNutritionTemplateId] = useState<number | null>(null);
   const [preview, setPreview] = useState<PreviewSnapshot | null>(null);
+  const [dietTargets, setDietTargets] = useState<NutritionTargets>({});
 
   const { control, handleSubmit, reset, getValues } = useForm<FormValues>({
     defaultValues: {
@@ -182,6 +192,7 @@ export function ClientCoachingPlansEditor({
       setWorkoutDays(data.workout_days ?? []);
       setDaysSeed(data.workout_days ?? []);
       setDietMeals(dietMealsFromApi(data.diet_meals ?? []));
+      setDietTargets(targetsFromApi(data.diet_targets));
       setUpdatedAt(data.updated_at);
       setAssignedTrainingPlanId(data.assigned_training_plan_id ?? null);
       setAssignedNutritionTemplateId(data.assigned_nutrition_template_id ?? null);
@@ -202,8 +213,9 @@ export function ClientCoachingPlansEditor({
           message.error(t("clients.plans.templateApplyError"));
           return;
         }
-        const json = (await res.json()) as { meals?: unknown[] };
+        const json = (await res.json()) as { meals?: unknown[]; targets?: unknown };
         setDietMeals(dietMealsFromApi(json.meals ?? []));
+        setDietTargets(targetsFromApi(json.targets));
         setAssignedNutritionTemplateId(templateId);
         message.success(t("clients.plans.templateApplied"));
       } catch {
@@ -268,6 +280,7 @@ export function ClientCoachingPlansEditor({
         workout_rich_html: workoutRich,
         diet_plan: values.diet_plan?.trim() ? values.diet_plan.trim() : null,
         diet_meals: normalizeDietMealsForApi(dietMeals),
+        diet_targets: normalizeTargetsForApi(dietTargets),
         workout_items: normalizeWorkoutItemsForApi(lines),
         workout_days: workoutDays,
         assigned_training_plan_id: assignedTrainingPlanId,
@@ -288,6 +301,7 @@ export function ClientCoachingPlansEditor({
       setWorkoutDays(data.workout_days ?? []);
       setDaysSeed(data.workout_days ?? []);
       setDietMeals(dietMealsFromApi(data.diet_meals ?? []));
+      setDietTargets(targetsFromApi(data.diet_targets));
       setAssignedTrainingPlanId(data.assigned_training_plan_id ?? null);
       setAssignedNutritionTemplateId(data.assigned_nutrition_template_id ?? null);
       message.success(t("clients.plans.saved"));
@@ -626,7 +640,7 @@ export function ClientCoachingPlansEditor({
             {nutritionTemplatesLoading ? <CircularProgress size={24} /> : null}
           </Stack>
 
-          <NutritionMealsEditor meals={dietMeals} onChange={setDietMeals} />
+          <NutritionMealsEditor meals={dietMeals} onChange={setDietMeals} targets={dietTargets} onTargetsChange={setDietTargets} />
 
           <Controller
             name="diet_plan"
@@ -661,6 +675,7 @@ export function ClientCoachingPlansEditor({
               workoutLines={preview.lines}
               workoutDays={workoutDays}
               dietMeals={preview.dietMeals}
+              dietTargets={dietTargets}
               dietNotes={preview.values.diet_plan}
             />
           ) : null}

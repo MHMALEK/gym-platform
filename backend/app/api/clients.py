@@ -38,7 +38,7 @@ from app.services.client_chat import (
     get_thread_for_coach_client,
     list_messages,
 )
-from app.services.diet_meals_json import diet_meals_to_json_column
+from app.services.diet_meals_json import diet_meals_to_json_column, targets_to_json_column
 from app.services.exercise_access import exercise_ids_allowed_for_coach
 from app.services.workout_item_tree import validate_any_workout_item_writes
 from app.services.client_workout import apply_plan, coaching_plan_read, parse_workout_items_raw, workout_fingerprint, workout_items_to_json
@@ -441,6 +441,8 @@ async def upsert_coaching_plans(
             row.diet_meals_json = diet_meals_to_json_column(list(meals))
         else:
             row.diet_meals_json = None
+    if "diet_targets" in dump:
+        row.diet_targets_json = targets_to_json_column(body.diet_targets)
     if "workout_items" in dump:
         items = body.workout_items
         if items is not None:
