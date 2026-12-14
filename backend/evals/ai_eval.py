@@ -11,7 +11,7 @@ rate, p50/p95 latency and token cost per model.
     python -m evals.ai_eval --only chat --repeat 2 --json out.json
 
 OpenRouter (Gemini, DeepSeek): set OPENAI_BASE_URL=https://openrouter.ai/api/v1 and
-OPENAI_API_KEY to an OpenRouter key, then pass model ids like google/gemini-2.5-flash.
+OPENAI_API_KEY to an OpenRouter key, then pass OpenRouter model ids (openai/gpt-4.1-mini, google/gemini-2.5-flash, ...).
 
 This spends real money: roughly one to a few cents per full run on mini/nano models.
 """
@@ -148,7 +148,8 @@ class Usage:
     def cost(self, prices: dict[str, tuple[float, float]]) -> float | None:
         total = 0.0
         for model, (pt, ct) in self.by_model.items():
-            price = prices.get(model) or next((p for k, p in prices.items() if model.startswith(k + "-")), None)
+            bare = model.split("/", 1)[1] if model.startswith("openai/") else model
+            price = prices.get(model) or prices.get(bare) or next((p for k, p in prices.items() if bare.startswith(k + "-")), None)
             if price is None:
                 return None
             total += pt / 1e6 * price[0] + ct / 1e6 * price[1]
