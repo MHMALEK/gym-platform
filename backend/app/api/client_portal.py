@@ -1,7 +1,6 @@
 from fastapi import APIRouter, HTTPException, Query, Response
 from sqlalchemy import func, select
 
-from app.api.clients import _enrich_client_workout_items
 from app.api.deps import ActiveClient, CurrentClient, DbSession, client_access
 from app.models.client_coaching_plan import ClientCoachingPlan
 from app.models.coach import Coach
@@ -16,7 +15,7 @@ from app.services.client_chat import (
     get_thread_for_coach_client,
     list_messages,
 )
-from app.services.diet_meals_json import parse_diet_meals_raw
+from app.services.client_workout import coaching_plan_read
 from app.services.client_feed import build_client_promotions, build_client_reminders
 from app.services.invoice_pdf import render_invoice_pdf
 from app.schemas.client_feed import ClientPromotionListResponse, ClientReminderListResponse
@@ -40,33 +39,7 @@ router = APIRouter(prefix="/client", tags=["client-portal"])
 
 async def _coaching_plan_read(db: DbSession, client_id: int) -> ClientCoachingPlanRead:
     result = await db.execute(select(ClientCoachingPlan).where(ClientCoachingPlan.client_id == client_id))
-    row = result.scalar_one_or_none()
-    if not row:
-        return ClientCoachingPlanRead(
-            workout_plan=None,
-            workout_rich_html=None,
-            program_venue="mixed",
-            diet_plan=None,
-            diet_meals=[],
-            workout_items=[],
-            updated_at=None,
-            assigned_training_plan_id=None,
-            assigned_nutrition_template_id=None,
-        )
-    items = await _enrich_client_workout_items(db, row.workout_items_json)
-    diet_meals = parse_diet_meals_raw(row.diet_meals_json)
-    pv = row.program_venue if row.program_venue in ("mixed", "home", "commercial_gym") else "mixed"
-    return ClientCoachingPlanRead(
-        workout_plan=row.workout_plan,
-        workout_rich_html=row.workout_rich_html,
-        program_venue=pv,  # type: ignore[arg-type]
-        diet_plan=row.diet_plan,
-        diet_meals=diet_meals,
-        workout_items=items,
-        updated_at=row.updated_at,
-        assigned_training_plan_id=row.assigned_training_plan_id,
-        assigned_nutrition_template_id=row.assigned_nutrition_template_id,
-    )
+    return await coaching_plan_read(db, result.scalar_one_or_none())
 
 
 def _client_invoice_read(inv: Invoice) -> ClientPortalInvoiceRead:

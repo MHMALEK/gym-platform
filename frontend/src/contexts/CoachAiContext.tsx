@@ -7,7 +7,7 @@ import type { WorkoutItemsEditorHandle } from "../components/workout-builder/typ
 export type PlanBuilderHandlers = {
   venueType: string;
   workoutEditorRef?: RefObject<WorkoutItemsEditorHandle | null>;
-  onApplyWorkoutLines?: (lines: WorkoutLine[]) => void;
+  onApplyWorkoutLines?: (lines: WorkoutLine[], days?: { title: string; notes: string | null }[]) => void;
   onApplyPlanMeta?: (meta: { planName: string; planDescription: string | null }) => void;
 };
 

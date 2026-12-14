@@ -15,7 +15,7 @@ import { TrainingPlanDraftPanel } from "./ai/TrainingPlanDraftPanel";
 export type TrainingPlanAiAssistantProps = {
   venueType: string;
   workoutEditorRef?: RefObject<WorkoutItemsEditorHandle | null>;
-  onApplyWorkoutLines?: (lines: WorkoutLine[]) => void;
+  onApplyWorkoutLines?: (lines: WorkoutLine[], days?: { title: string; notes: string | null }[]) => void;
   onApplyPlanMeta?: (meta: { planName: string; planDescription: string | null }) => void;
 };
 

@@ -7,7 +7,8 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import { AssignPlanToClientsDialog } from "../../components/AssignPlanToClientsDialog";
-import { WorkoutItemsEditor, workoutLinesFromApiItems } from "../../components/WorkoutItemsEditor";
+import { workoutLinesFromApiItems } from "../../components/WorkoutItemsEditor";
+import { WorkoutDaysEditor, type PlanDay } from "../../components/workout-builder/WorkoutDaysEditor";
 import { trainingPlanPreviewPath } from "./preview";
 
 type Item = {
@@ -35,6 +36,7 @@ type PlanRecord = {
   workout_rich_html?: string | null;
   venue_type?: string;
   items?: Item[];
+  days?: PlanDay[];
 };
 
 export function TrainingPlanShow() {
@@ -86,11 +88,12 @@ export function TrainingPlanShow() {
       ) : null}
 
       {record?.id ? (
-        <WorkoutItemsEditor
+        <WorkoutDaysEditor
           mode="training-plan"
           planId={record.id}
           planVenue={record.venue_type ?? null}
           initialItems={initialLines}
+          initialDays={record.days ?? []}
           showSaveButton
         />
       ) : null}

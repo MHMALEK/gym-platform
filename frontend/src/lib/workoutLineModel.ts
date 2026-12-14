@@ -6,6 +6,8 @@ export type WorkoutLine = {
   localId: string;
   exercise_id: number;
   sort_order: number;
+  /** 0-based training day this row belongs to. Missing = first day. */
+  day_index?: number;
   sets: number | null;
   reps: number | null;
   duration_sec: number | null;
@@ -663,6 +665,7 @@ export function normalizeWorkoutLinesForApi(items: WorkoutLine[]) {
   return stripped.map((it, index) => ({
     exercise_id: it.exercise_id,
     sort_order: index,
+    day_index: it.day_index ?? 0,
     sets: it.sets ?? null,
     reps: it.reps ?? null,
     duration_sec: it.duration_sec ?? null,
@@ -682,6 +685,7 @@ export function workoutLinesFromApiItems(
   raw: Array<{
     exercise_id: number;
     sort_order: number;
+    day_index?: number | null;
     sets?: number | null;
     reps?: number | null;
     duration_sec?: number | null;
@@ -700,7 +704,7 @@ export function workoutLinesFromApiItems(
   }>,
 ): WorkoutLine[] {
   const mapped = [...raw]
-    .sort((a, b) => a.sort_order - b.sort_order)
+    .sort((a, b) => (a.day_index ?? 0) - (b.day_index ?? 0) || a.sort_order - b.sort_order)
     .map((row) => {
       const rt = (row.row_type as WorkoutRowType | undefined) ?? "legacy_line";
       const rowType: WorkoutRowType =
@@ -710,6 +714,7 @@ export function workoutLinesFromApiItems(
         localId: newLocalId(),
         exercise_id: row.exercise_id,
         sort_order: row.sort_order,
+        day_index: row.day_index ?? 0,
         sets: row.sets ?? null,
         reps: row.reps ?? null,
         duration_sec: row.duration_sec ?? null,

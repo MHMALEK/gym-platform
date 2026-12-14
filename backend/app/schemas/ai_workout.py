@@ -27,6 +27,7 @@ class WorkoutDraftLineIn(BaseModel):
     duration_sec: int | None = Field(default=None, ge=0, le=86_400)
     rest_sec: int | None = Field(default=None, ge=0, le=3600)
     notes: str | None = Field(default=None, max_length=2000)
+    day: int | None = Field(default=None, ge=1, le=14)
 
 
 class WorkoutDraftFromLLM(BaseModel):
@@ -36,6 +37,7 @@ class WorkoutDraftFromLLM(BaseModel):
     plan_description: str | None = Field(default=None, max_length=2000)
     assistant_summary: str | None = Field(default=None, max_length=2000)
     items: list[WorkoutDraftLineIn] = Field(..., min_length=1, max_length=60)
+    day_titles: list[str] | None = Field(default=None, max_length=14)
 
 
 class ExerciseIdMappingRow(BaseModel):
@@ -64,6 +66,7 @@ class ResolvedPlanLineOut(BaseModel):
 
     exercise_id: int
     sort_order: int
+    day_index: int = 0
     sets: int | None = None
     reps: int | None = None
     duration_sec: int | None = None
@@ -84,4 +87,5 @@ class TrainingPlanDraftResponse(BaseModel):
     plan_description: str | None = None
     assistant_summary: str | None = None
     lines: list[ResolvedPlanLineOut] = Field(default_factory=list)
+    days: list[dict] = Field(default_factory=list)
     unresolved: list[UnresolvedExerciseOut] = Field(default_factory=list)

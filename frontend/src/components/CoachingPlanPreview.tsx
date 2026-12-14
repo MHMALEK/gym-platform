@@ -3,6 +3,8 @@ import ButtonBase from "@mui/material/ButtonBase";
 import Collapse from "@mui/material/Collapse";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
+import Tab from "@mui/material/Tab";
+import Tabs from "@mui/material/Tabs";
 import Typography from "@mui/material/Typography";
 import {
   AlertTriangle,
@@ -51,6 +53,9 @@ export function CoachingPlanPreview({
   dietMeals,
   dietNotes,
   showDiet = true,
+  workoutDays,
+  selectedDay: selectedDayProp,
+  onSelectedDayChange,
 }: {
   clientName?: string | null;
   title?: string | null;
@@ -62,8 +67,25 @@ export function CoachingPlanPreview({
   dietMeals: DietMeal[];
   dietNotes?: string | null;
   showDiet?: boolean;
+  /** Training days of a multi-day program; tabs appear when there is more than one. */
+  workoutDays?: { title: string; notes?: string | null }[];
+  selectedDay?: number;
+  onSelectedDayChange?: (day: number) => void;
 }) {
-  const groups = useMemo(() => workoutGroups(workoutLines), [workoutLines]);
+  const dayCount = Math.max(workoutDays?.length ?? 0, ...workoutLines.map((l) => (l.day_index ?? 0) + 1), 1);
+  const [ownDay, setOwnDay] = useState(0);
+  const selectedDay = Math.min(selectedDayProp ?? ownDay, dayCount - 1);
+  const selectDay = (d: number) => {
+    setOwnDay(d);
+    onSelectedDayChange?.(d);
+  };
+  const dayTitle = (i: number) => workoutDays?.[i]?.title?.trim() || `Day ${i + 1}`;
+  const dayNotes = workoutDays?.[selectedDay]?.notes?.trim() || null;
+  const visibleLines = useMemo(
+    () => (dayCount > 1 ? workoutLines.filter((l) => (l.day_index ?? 0) === selectedDay) : workoutLines),
+    [dayCount, selectedDay, workoutLines],
+  );
+  const groups = useMemo(() => workoutGroups(visibleLines), [visibleLines]);
   const totals = useMemo(() => dayTotals(dietMeals), [dietMeals]);
   const heading = title ?? (clientName ? `${clientName}'s coaching plan` : "Coaching plan");
   const totalSets = groups.reduce((sum, group) => sum + previewSetCount(group), 0);
@@ -82,11 +104,27 @@ export function CoachingPlanPreview({
     <Stack className="coaching-preview" spacing={{ xs: 2.5, md: 3 }}>
       <PlanHero eyebrow={eyebrow} title={heading} summary={summaryParts} />
 
+      {dayCount > 1 ? (
+        <Tabs
+          value={selectedDay}
+          onChange={(_, v: number) => selectDay(v)}
+          variant="scrollable"
+          scrollButtons="auto"
+          allowScrollButtonsMobile
+          sx={{ borderBottom: 1, borderColor: "divider", "& .MuiTab-root": { textTransform: "none", fontWeight: 700 } }}
+        >
+          {Array.from({ length: dayCount }, (_, i) => (
+            <Tab key={i} value={i} label={dayTitle(i)} />
+          ))}
+        </Tabs>
+      ) : null}
+
       <SectionHeader
-        eyebrow="Workout"
-        title={groups.length ? "Today's training" : "Workout"}
+        eyebrow={dayCount > 1 ? `Day ${selectedDay + 1} of ${dayCount}` : "Workout"}
+        title={dayCount > 1 ? dayTitle(selectedDay) : groups.length ? "Today's training" : "Workout"}
         meta={`${groups.length} ${groups.length === 1 ? "exercise" : "exercises"} · ${totalSets || 0} sets`}
       />
+      {dayNotes ? <NoteCallout title="Coach notes for this day" body={dayNotes} /> : null}
       {workoutRichHtml ? (
         <Box
           className="workout-rich-preview"
@@ -108,7 +146,7 @@ export function CoachingPlanPreview({
                     key={`block-${block.blockId}`}
                     block={block}
                     startIndex={startIndex}
-                    allRows={workoutLines}
+                    allRows={visibleLines}
                   />
                 );
               }
@@ -117,7 +155,7 @@ export function CoachingPlanPreview({
                   key={block.groups[0].key}
                   group={block.groups[0]}
                   index={startIndex}
-                  allRows={workoutLines}
+                  allRows={visibleLines}
                 />
               );
             });

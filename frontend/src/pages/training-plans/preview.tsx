@@ -28,6 +28,7 @@ type PlanRecord = {
   workout_rich_html?: string | null;
   venue_type?: string | null;
   items?: Parameters<typeof workoutLinesFromApiItems>[0];
+  days?: { title: string; notes?: string | null }[];
 };
 
 export function TrainingPlanPreviewPage() {
@@ -129,6 +130,7 @@ export function TrainingPlanPreviewPage() {
           workoutRichHtml={record?.workout_rich_html}
           workoutNotes={record?.description}
           workoutLines={lines}
+          workoutDays={record?.days}
           dietMeals={[]}
           showDiet={false}
         />

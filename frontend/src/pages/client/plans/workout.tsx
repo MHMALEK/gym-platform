@@ -62,6 +62,7 @@ export function ClientWorkoutPlanPage() {
         workoutRichHtml={plan.workout_rich_html}
         workoutNotes={plan.workout_plan}
         workoutLines={lines}
+        workoutDays={plan.workout_days}
         dietMeals={[]}
         showDiet={false}
       />

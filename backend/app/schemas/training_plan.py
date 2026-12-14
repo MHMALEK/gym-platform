@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 from app.models.exercise import Exercise
 from app.schemas.common import ORMBase
 from app.schemas.exercise import ExerciseRead, exercise_to_read
+from app.schemas.workout_days import MAX_DAYS, PlanDay
 
 PlanVenue = Literal["home", "commercial_gym", "mixed"]
 
@@ -18,6 +19,7 @@ class TrainingPlanCreate(BaseModel):
     description: str | None = None
     venue_type: PlanVenue = "mixed"
     workout_rich_html: str | None = None
+    days: list[PlanDay] | None = Field(default=None, max_length=MAX_DAYS)
 
 
 class TrainingPlanUpdate(BaseModel):
@@ -25,11 +27,14 @@ class TrainingPlanUpdate(BaseModel):
     description: str | None = None
     venue_type: PlanVenue | None = None
     workout_rich_html: str | None = None
+    days: list[PlanDay] | None = Field(default=None, max_length=MAX_DAYS)
 
 
 class TrainingPlanItemWrite(BaseModel):
     exercise_id: int
     sort_order: int = 0
+    # 0-based index into the plan's days.
+    day_index: int = Field(default=0, ge=0, lt=MAX_DAYS)
     sets: int | None = None
     reps: int | None = None
     duration_sec: int | None = None
@@ -103,6 +108,7 @@ class TrainingPlanItemRead(ORMBase):
     training_plan_id: int
     exercise_id: int
     sort_order: int
+    day_index: int = 0
     sets: int | None
     reps: int | None
     duration_sec: int | None
@@ -137,6 +143,7 @@ class TrainingPlanRead(ORMBase):
     workout_rich_html: str | None = None
     source_catalog_plan_id: int | None
     venue_type: str = "mixed"
+    days: list[PlanDay] = Field(default_factory=list)
     items: list[TrainingPlanItemRead] = Field(default_factory=list)
 
 
@@ -148,3 +155,4 @@ class TrainingPlanSummary(ORMBase):
     workout_rich_html: str | None = None
     source_catalog_plan_id: int | None
     venue_type: str = "mixed"
+    days: list[PlanDay] = Field(default_factory=list)

@@ -46,6 +46,11 @@ export type WorkoutItemsEditorProps = {
   /** Notifies the parent of items-side save activity. */
   onSaveStatusChange?: (status: SaveStatus) => void;
   onChange?: (items: WorkoutLine[]) => void;
+  /**
+   * When the editor shows one day of a multi-day plan, maps its rows to the
+   * whole program before validating and saving (training-plan mode).
+   */
+  expandForSave?: (items: WorkoutLine[]) => WorkoutLine[];
 };
 
 /** Imperative handle exposed by `<WorkoutItemsEditor>` so a parent page
@@ -54,7 +59,7 @@ export type WorkoutItemsEditorHandle = {
   openAddExercise: () => void;
   openAddGroup: () => void;
   /** Replace the full workout list (e.g. AI draft apply) and persist like other edits. */
-  replaceItems: (items: WorkoutLine[]) => void;
+  replaceItems: (items: WorkoutLine[], days?: { title: string; notes: string | null }[]) => void;
 };
 
 /**

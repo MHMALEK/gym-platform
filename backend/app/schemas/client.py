@@ -5,6 +5,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, computed_field, field_validator, model_validator
 
 from app.constants.client_billing import CLIENT_BILLING_PREFERENCE_VALUES
+from app.schemas.workout_days import MAX_DAYS, PlanDay
 from app.schemas.common import ORMBase
 from app.schemas.exercise import ExerciseRead
 from app.schemas.goal_type import GoalTypeSummary
@@ -50,6 +51,7 @@ class ClientWorkoutItemWrite(BaseModel):
 
     exercise_id: int
     sort_order: int = 0
+    day_index: int = Field(default=0, ge=0, lt=MAX_DAYS)
     sets: int | None = None
     reps: int | None = None
     duration_sec: int | None = None
@@ -141,6 +143,7 @@ class ClientCoachingPlanRead(BaseModel):
     diet_plan: str | None = None
     diet_meals: list[DietMeal] = Field(default_factory=list)
     workout_items: list[ClientWorkoutItemRead] = Field(default_factory=list)
+    workout_days: list[PlanDay] = Field(default_factory=list)
     updated_at: datetime | None = None
     assigned_training_plan_id: int | None = None
     assigned_nutrition_template_id: int | None = None
@@ -153,6 +156,7 @@ class ClientCoachingPlanUpsert(BaseModel):
     diet_plan: str | None = None
     diet_meals: list[DietMeal] | None = Field(default=None, max_length=64)
     workout_items: list[ClientWorkoutItemWrite] | None = None
+    workout_days: list[PlanDay] | None = Field(default=None, max_length=MAX_DAYS)
     assigned_training_plan_id: int | None = None
     assigned_nutrition_template_id: int | None = None
 

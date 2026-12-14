@@ -113,6 +113,7 @@ export const WorkoutItemsEditor = forwardRef<
     hideSaveIndicator = false,
     onSaveStatusChange,
     onChange,
+    expandForSave,
   },
   forwardedRef,
 ) {
@@ -226,12 +227,13 @@ export const WorkoutItemsEditor = forwardRef<
     async (normalized: WorkoutLine[], opts?: { silent?: boolean }) => {
       if (!planId || mode !== "training-plan") return false;
       if (validateWorkoutLinesSequence(normalized) !== null) return false;
+      const full = expandForSave ? expandForSave(normalized) : normalized;
       setSaveStatus("saving");
       try {
         const res = await fetch(`${apiPrefix}/training-plans/${planId}/items`, {
           method: "PUT",
           headers: authHeaders(),
-          body: JSON.stringify(normalizeWorkoutLinesForApi(normalized)),
+          body: JSON.stringify(normalizeWorkoutLinesForApi(full)),
         });
         if (!res.ok) {
           setSaveStatus("idle");
@@ -255,7 +257,7 @@ export const WorkoutItemsEditor = forwardRef<
         return false;
       }
     },
-    [invalidate, message, mode, planId, t],
+    [expandForSave, invalidate, message, mode, planId, t],
   );
 
   /** Debounced auto-save: persists every local edit (input changes, add/remove

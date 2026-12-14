@@ -20,6 +20,7 @@ import type { WorkoutItemsEditorHandle } from "../workout-builder/types";
 type DraftApiLine = {
   exercise_id: number;
   sort_order: number;
+  day_index?: number;
   sets?: number | null;
   reps?: number | null;
   duration_sec?: number | null;
@@ -39,13 +40,14 @@ type DraftApiResponse = {
   plan_description?: string | null;
   assistant_summary?: string | null;
   lines: DraftApiLine[];
+  days?: { title: string; notes: string | null }[];
   unresolved: DraftApiUnresolved[];
 };
 
 export type TrainingPlanDraftPanelProps = {
   venueType: string;
   workoutEditorRef?: RefObject<WorkoutItemsEditorHandle | null>;
-  onApplyWorkoutLines?: (lines: WorkoutLine[]) => void;
+  onApplyWorkoutLines?: (lines: WorkoutLine[], days?: { title: string; notes: string | null }[]) => void;
   onApplyPlanMeta?: (meta: { planName: string; planDescription: string | null }) => void;
   /** Prefill prompt when opened from contextual panel chips. */
   initialPrompt?: string;
@@ -114,9 +116,9 @@ export function TrainingPlanDraftPanel({
     if (!draft?.lines?.length) return;
     const lines = workoutLinesFromApiItems(draft.lines);
     if (workoutEditorRef?.current) {
-      workoutEditorRef.current.replaceItems(lines);
+      workoutEditorRef.current.replaceItems(lines, draft.days);
     } else if (onApplyWorkoutLines) {
-      onApplyWorkoutLines(lines);
+      onApplyWorkoutLines(lines, draft.days);
     }
     if (onApplyPlanMeta && draft.plan_name?.trim()) {
       onApplyPlanMeta({
