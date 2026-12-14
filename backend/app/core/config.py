@@ -84,8 +84,10 @@ class Settings(BaseSettings):
 
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
-    # POST /api/v1/billing/run-renewals — empty disables the endpoint (403).
+    # /api/v1/billing/run-renewals accepts X-Billing-Secret: <billing_cron_secret>
+    # or Authorization: Bearer <cron_secret> (Vercel Cron sends CRON_SECRET). Both empty disables it.
     billing_cron_secret: str = ""
+    cron_secret: str = ""
 
     # Local media uploads (multipart POST /media/upload). Use object storage + register in production if preferred.
     media_upload_dir: Path = _BACKEND_ROOT / "uploads"

@@ -512,6 +512,7 @@ async def create_subscription(
         ends_at=ends_at,
         status="active",
         notes=body.notes,
+        auto_renew=body.auto_renew,
     )
     db.add(sub)
     await db.commit()

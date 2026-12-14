@@ -11,5 +11,11 @@
       "main": true,
       "*": false
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/v1/billing/run-renewals",
+      "schedule": "0 3 * * *"
+    }
+  ]
 }

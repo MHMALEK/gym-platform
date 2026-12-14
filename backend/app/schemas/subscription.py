@@ -11,6 +11,7 @@ class ClientSubscriptionCreate(BaseModel):
     starts_at: datetime
     ends_at: datetime | None = None
     notes: str | None = None
+    auto_renew: bool = True
 
 
 class ClientSubscriptionUpdate(BaseModel):
@@ -18,6 +19,7 @@ class ClientSubscriptionUpdate(BaseModel):
     ends_at: datetime | None = None
     status: str | None = None
     notes: str | None = None
+    auto_renew: bool | None = None
 
 
 class ClientSubscriptionRead(ORMBase):
@@ -28,4 +30,5 @@ class ClientSubscriptionRead(ORMBase):
     ends_at: datetime | None
     status: str
     notes: str | None
+    auto_renew: bool = True
     plan_template: PlanTemplateRead | None = None
