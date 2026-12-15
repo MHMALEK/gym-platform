@@ -1,0 +1,30 @@
+# CLI deploys (`vercel deploy`) upload the working tree; keep it to what a git deploy would ship.
+# Local env files must never reach a deployment: backend/.env enables the dev login bypass.
+.env
+**/.env
+**/.env.local
+**/.env.*.local
+*.local
+
+# Local databases, uploads and build/tool caches
+backend/*.db
+backend/uploads/
+backend/spa/
+backend/.venv/
+backend/.pip_vendor/
+backend/vendor-fpdf2/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+*.pyc
+**/node_modules/
+frontend/dist/
+mobile/.expo/
+.DS_Store
+*.log
+
+# Licensed templates (never deployed from a local checkout)
+.vendor/
+frontend/public/hub/
+frontend/public/porto/
+frontend/public/fuse/
