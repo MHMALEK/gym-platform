@@ -619,6 +619,8 @@ const translation = {
     inviteCode: "Coach invite code",
     inviteHint: "It's in the link or QR code your coach shared. Opening that link fills it in.",
     invalidInvite: "Invalid invite code.",
+    notLinked: "This account isn't linked to a coach yet. Open the invite link your coach sent you, then sign in again.",
+    isCoach: "This account is a coach account. Sign in on the coach page, or use a different account here.",
     joiningCoach: "You are joining {{name}}",
     devHint: "Dev mode: paste a coach invite code (My website → share card).",
     devInviteHint: "Required on first client signup in dev.",

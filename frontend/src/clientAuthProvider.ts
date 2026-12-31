@@ -1,6 +1,7 @@
 import type { AuthProvider } from "@refinedev/core";
 
 import { apiClientBootstrap, clearUserRole, DEV_CLIENT_TOKEN, setUserRole } from "./lib/authApi";
+import i18n from "./i18n";
 import { apiErrorDetail, apiPrefix, authHeaders } from "./lib/api";
 import {
   ACCESS_TOKEN_KEY,
@@ -17,6 +18,13 @@ const fail = (name: string, error: unknown) => ({
   error: { name, message: apiErrorDetail(error) ?? authErrorMessage(error) },
 });
 
+/** Refusals from /auth/client/bootstrap that a client can act on, in their language. */
+const REFUSED: Record<number, string> = {
+  400: "clientAuth.notLinked",
+  403: "clientAuth.isCoach",
+  404: "clientAuth.invalidInvite",
+};
+
 /**
  * Link the signed-in user to their coach. The invite code is only needed the
  * first time; it is kept in the user's metadata at sign-up so it survives the
@@ -31,13 +39,19 @@ async function bootstrapClient(body: { invite_code?: string; name?: string }) {
     if (!devAuth) await requireSupabase().auth.signOut();
     storeSession(null);
     clearUserRole();
-    return fail("Sign-in refused", e);
+    const key = REFUSED[(e as { statusCode?: number } | null)?.statusCode ?? 0];
+    return fail("Sign-in refused", key ? new Error(i18n.t(key)) : e);
   }
 }
 
 function metadataString(meta: Record<string, unknown> | undefined, key: string): string | undefined {
   const v = meta?.[key];
   return typeof v === "string" && v.trim() ? v.trim() : undefined;
+}
+
+/** The invite link just opened wins over the code remembered from sign-up. */
+function inviteFrom(fromUrl: unknown, meta: Record<string, unknown> | undefined): string | undefined {
+  return (typeof fromUrl === "string" && fromUrl.trim()) || metadataString(meta, "invite_code");
 }
 
 export const clientAuthProvider: AuthProvider = {
@@ -53,7 +67,7 @@ export const clientAuthProvider: AuthProvider = {
         if (!session) return fail("Sign-in failed", new Error("Please sign in."));
         const meta = session.user?.user_metadata;
         return bootstrapClient({
-          invite_code: typeof inviteCode === "string" && inviteCode ? inviteCode : metadataString(meta, "invite_code"),
+          invite_code: inviteFrom(inviteCode, meta),
           name: metadataString(meta, "full_name"),
         });
       }
@@ -65,7 +79,7 @@ export const clientAuthProvider: AuthProvider = {
       storeSession(data.session);
       const meta = data.user?.user_metadata;
       return bootstrapClient({
-        invite_code: metadataString(meta, "invite_code"),
+        invite_code: inviteFrom(inviteCode, meta),
         name: metadataString(meta, "full_name"),
       });
     } catch (e) {

@@ -78,7 +78,7 @@ export function ClientLoginPage() {
             onSubmit={(e) => {
               e.preventDefault();
               const fd = new FormData(e.currentTarget);
-              login({ email: String(fd.get("email") ?? ""), password: String(fd.get("password") ?? "") });
+              login({ email: String(fd.get("email") ?? ""), password: String(fd.get("password") ?? ""), invite_code: inviteFromUrl });
             }}
           >
             <TextField name="email" label={t("login.email")} type="email" required fullWidth margin="normal" autoComplete="email" autoFocus />
