@@ -83,6 +83,8 @@ import { ClientWorkoutPlanPage } from "./pages/client/plans/workout";
 import { ClientTrainingHistoryPage } from "./pages/client/training/history";
 import { ClientTrainingLogPage } from "./pages/client/training/log";
 import { ClientTrainingSessionPage } from "./pages/client/training/show";
+import { ClientProfilePage } from "./pages/client/profile";
+import { ClientProgressPage } from "./pages/client/progress";
 import { ClientPromotionsPage } from "./pages/client/promotions";
 import { ClientRegisterPage } from "./pages/client/register";
 import { BrandingSettingsPage } from "./pages/settings/branding";
@@ -186,6 +188,8 @@ function ClientApp() {
           <Route path="invoices" element={<ClientInvoiceListPage />} />
           <Route path="invoices/:id" element={<ClientInvoiceShowPage />} />
           <Route path="promotions" element={<ClientPromotionsPage />} />
+          <Route path="progress" element={<ClientProgressPage />} />
+          <Route path="profile" element={<ClientProfilePage />} />
         </Route>
       </Routes>
       <UnsavedChangesNotifier />

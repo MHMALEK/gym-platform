@@ -2,6 +2,7 @@ backend/.venv/
 backend/.pip_vendor/
 backend/*.db
 backend/uploads/
+backend/private_uploads/
 backend/vendor-fpdf2/
 backend/**/__pycache__/
 *.pyc

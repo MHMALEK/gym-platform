@@ -36,12 +36,18 @@ import {
 import { ClientInvoicesPanel, ClientMembershipPanel } from "./finance";
 import { ClientFormSections, type ClientFormValues } from "./formSections";
 
+/** Progress is view-only, so it has no tab here. */
+function editTabFromHash(hash: string): ClientDetailTab {
+  const tab = tabFromHash(hash);
+  return tab === "progress" ? "profile" : tab;
+}
+
 export function ClientEdit() {
   const { t } = useTranslation();
   const { id: idFromRoute } = useParams<{ id: string }>();
   const location = useLocation();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<ClientDetailTab>(() => tabFromHash(window.location.hash));
+  const [activeTab, setActiveTab] = useState<ClientDetailTab>(() => editTabFromHash(window.location.hash));
 
   const {
     control,
@@ -71,7 +77,7 @@ export function ClientEdit() {
   const validId = Number.isFinite(clientId);
 
   useEffect(() => {
-    setActiveTab(tabFromHash(location.hash));
+    setActiveTab(editTabFromHash(location.hash));
   }, [location.hash]);
 
   useEffect(() => {
