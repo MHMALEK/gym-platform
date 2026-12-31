@@ -32,6 +32,20 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@mui/*"
         update-types: ["version-update:semver-major"]
+      # Refine 4 supports React 18 and react-router 6 only.
+      - dependency-name: react
+        update-types: ["version-update:semver-major"]
+      - dependency-name: react-dom
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: react-router-dom
+        update-types: ["version-update:semver-major"]
+      # Follows the Node version CI builds with, not the newest one.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
       # Must match the exact version @emotion/cache uses, or RTL styles can break.
       - dependency-name: stylis
 

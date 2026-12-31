@@ -126,8 +126,8 @@ export function ProgressMeasurements({ entries, onEdit, onDelete }: Props) {
                   width={44}
                 />
                 <Tooltip
-                  labelFormatter={(v: number) => day(v)}
-                  formatter={(v: number) => [`${v} ${unit}`, t(`progress.fields.${metric}`)]}
+                  labelFormatter={(v) => day(Number(v))}
+                  formatter={(v) => [`${v} ${unit}`, t(`progress.fields.${metric}`)]}
                   contentStyle={{
                     background: theme.palette.background.paper,
                     border: `1px solid ${theme.palette.divider}`,
