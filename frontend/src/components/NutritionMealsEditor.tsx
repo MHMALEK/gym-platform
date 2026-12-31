@@ -415,7 +415,7 @@ export function NutritionMealsEditor({ meals, onChange, targets, onTargetsChange
                             ))}
                           </Pie>
                           <Tooltip formatter={(v) => [`${fmt(Number(v ?? 0))} kcal`, t("nutrition.kcal")]} />
-                          <Legend />
+                          <Legend itemSorter={null} />
                         </PieChart>
                       </ResponsiveContainer>
                     </Box>
