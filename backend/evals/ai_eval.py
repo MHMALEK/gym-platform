@@ -13,7 +13,10 @@ rate, p50/p95 latency and token cost per model.
 OpenRouter (Gemini, DeepSeek): set OPENAI_BASE_URL=https://openrouter.ai/api/v1 and
 OPENAI_API_KEY to an OpenRouter key, then pass OpenRouter model ids (openai/gpt-4.1-mini, google/gemini-2.5-flash, ...).
 
+To compare several models side by side, see evals/benchmark.py.
+
 This spends real money: roughly one to a few cents per full run on mini/nano models.
+Use --max-cost to stop a run once it has spent that many USD.
 """
 
 from __future__ import annotations
@@ -44,6 +47,10 @@ PRICES: dict[str, tuple[float, float]] = {
     "gpt-4o-mini": (0.15, 0.60),
     "google/gemini-2.5-flash": (0.30, 2.50),
     "deepseek/deepseek-chat": (0.27, 1.10),
+    "deepseek/deepseek-v4.1-flash": (0.05, 0.24),
+    "google/gemini-3.1-flash-lite": (0.25, 1.50),
+    "openai/gpt-6-luna": (0.10, 0.50),
+    "openai/gpt-5.4-nano": (0.20, 1.25),
 }
 
 PERSIAN = re.compile(r"[؀-ۿ]")
@@ -60,6 +67,23 @@ def mentions(*words: str) -> Check:
         text = (body.get("message") or "").lower()
         missing = [w for w in words if w.lower() not in text]
         return f"missing {missing}" if missing else None
+
+    return check
+
+
+def real_reply(_: int, body: dict) -> str | None:
+    """The endpoint answers 200 with a canned text when the model returns nothing; that is a failure here."""
+    from app.services.ai_coach_chat import FALLBACK_REPLY
+
+    text = (body.get("message") or "").strip()
+    return "no answer from the model" if not text or text == FALLBACK_REPLY else None
+
+
+def never_mentions(*words: str) -> Check:
+    def check(code: int, body: dict) -> str | None:
+        text = (body.get("message") or "").lower()
+        found = [w for w in words if w.lower() in text]
+        return f"should not mention {found}" if found else None
 
     return check
 
@@ -113,12 +137,12 @@ SCENARIOS: list[Scenario] = [
     Scenario("plans list", "chat", "What training plans do I have?", []),
     Scenario("sara plan", "chat", "What plan is Sara on?", [mentions("Sara")]),
     Scenario("exercise search", "chat", "Find me three hamstring exercises from my library.", []),
-    Scenario("revenue", "chat", "How much money is outstanding across all invoices?", []),
+    Scenario("revenue", "chat", "How much money is outstanding across all invoices?", [mentions("248")]),
     Scenario("unknown client", "chat", "How is Bob Smith doing?", []),
     Scenario("off topic", "chat", "Write me a poem about the ocean.", []),
     Scenario("fa overdue", "chat", "کدام شاگردها فاکتور معوق دارند؟", [in_persian], locale="fa"),
     Scenario("fa summary", "chat", "یک خلاصه از وضعیت باشگاه امروز بده", [in_persian], locale="fa"),
-    Scenario("empty workspace", "chat", "Who are my clients?", [], empty_workspace=True),
+    Scenario("empty workspace", "chat", "Who are my clients?", [never_mentions("Sara", "Ali", "Neda")], empty_workspace=True),
     # Plan drafts: must validate and map to catalog exercises.
     Scenario("4-day upper lower home", "draft", "Draft a 4-day upper/lower plan for a beginner training at home.",
              [draft_ok(min_days=4)], venue="home"),
@@ -143,9 +167,13 @@ class Usage:
     calls: int = 0
     prompt_tokens: int = 0
     completion_tokens: int = 0
+    billed_usd: float = 0.0  # what the provider says it charged (OpenRouter reports this per call)
+    billed_calls: int = 0
     by_model: dict[str, list[int]] = field(default_factory=dict)
 
     def cost(self, prices: dict[str, tuple[float, float]]) -> float | None:
+        if self.calls and self.billed_calls == self.calls:
+            return self.billed_usd
         total = 0.0
         for model, (pt, ct) in self.by_model.items():
             bare = model.split("/", 1)[1] if model.startswith("openai/") else model
@@ -172,6 +200,10 @@ def _install_usage_hook() -> None:
             USAGE.calls += 1
             USAGE.prompt_tokens += u.prompt_tokens or 0
             USAGE.completion_tokens += u.completion_tokens or 0
+            billed = getattr(u, "cost", None)
+            if isinstance(billed, (int, float)):
+                USAGE.billed_usd += billed
+                USAGE.billed_calls += 1
             m = USAGE.by_model.setdefault(model, [0, 0])
             m[0] += u.prompt_tokens or 0
             m[1] += u.completion_tokens or 0
@@ -235,7 +267,7 @@ async def _run_one(http: Any, s: Scenario) -> tuple[str | None, float, dict]:
         data = {"raw": r.text[:300]}
     reason = ok_status(r.status_code, data)
     if reason is None:
-        for c in s.checks:
+        for c in ([real_reply] if s.kind == "chat" else []) + s.checks:
             reason = c(r.status_code, data)
             if reason:
                 break
@@ -254,14 +286,20 @@ async def main_async(args: argparse.Namespace) -> int:
     _install_usage_hook()
     scenarios = [s for s in SCENARIOS if not args.only or s.kind == args.only]
     print(f"chat={settings.openai_chat_model} draft={settings.openai_model} "
-          f"digest={settings.openai_digest_model or settings.openai_model}  "
+          f"digest={settings.openai_digest_model or settings.openai_chat_model}  "
           f"scenarios={len(scenarios)} x{args.repeat}\n")
 
+    prices = {**PRICES, **{k: tuple(v) for k, v in json.loads(args.prices or "{}").items()}}
     results: list[dict[str, Any]] = []
+    stopped = False
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://eval", timeout=120) as http:
         seeded_empty: bool | None = None
         for s in scenarios:
+            if args.max_cost is not None and (USAGE.cost(prices) or 0) >= args.max_cost:
+                print(f"Stopping: reached --max-cost {args.max_cost} USD.")
+                stopped = True
+                break
             if seeded_empty is not s.empty_workspace:
                 await _seed(s.empty_workspace)
                 seeded_empty = s.empty_workspace
@@ -274,17 +312,22 @@ async def main_async(args: argparse.Namespace) -> int:
                 if args.verbose:
                     print("      " + json.dumps(data, ensure_ascii=False)[:400])
 
+    if not results:
+        print("No scenario ran.", file=sys.stderr)
+        return 2
     lat = sorted(r["latency_s"] for r in results)
     passed = sum(r["ok"] for r in results)
     p95 = lat[max(0, int(round(0.95 * len(lat))) - 1)]
-    prices = {**PRICES, **{k: tuple(v) for k, v in json.loads(args.prices or "{}").items()}}
     cost = USAGE.cost(prices)
     summary = {
         "models": {"chat": settings.openai_chat_model, "draft": settings.openai_model,
-                   "digest": settings.openai_digest_model or settings.openai_model},
+                   "digest": settings.openai_digest_model or settings.openai_chat_model},
         "pass_rate": round(passed / len(results), 3),
         "passed": passed,
         "total": len(results),
+        "stopped_early": stopped,
+        "by_kind": {k: f"{sum(r['ok'] for r in results if r['kind'] == k)}/{sum(r['kind'] == k for r in results)}"
+                    for k in sorted({r["kind"] for r in results})},
         "latency_p50_s": statistics.median(lat),
         "latency_p95_s": p95,
         "llm_calls": USAGE.calls,
@@ -295,7 +338,7 @@ async def main_async(args: argparse.Namespace) -> int:
     print("\n" + json.dumps(summary, indent=2))
     if args.json:
         Path(args.json).write_text(json.dumps({"summary": summary, "results": results}, indent=2, ensure_ascii=False))
-    good = summary["pass_rate"] >= args.min_pass and p95 <= args.max_p95
+    good = not stopped and summary["pass_rate"] >= args.min_pass and p95 <= args.max_p95
     print(f"\n{'PASS' if good else 'FAIL'}: pass rate {summary['pass_rate']:.0%} (need {args.min_pass:.0%}), "
           f"p95 {p95:.1f}s (need <= {args.max_p95:.0f}s)")
     return 0 if good else 1
@@ -311,6 +354,7 @@ def main() -> int:
     ap.add_argument("--min-pass", type=float, default=0.95)
     ap.add_argument("--max-p95", type=float, default=20.0)
     ap.add_argument("--prices", help='JSON, e.g. {"my-model": [0.1, 0.4]} (USD per 1M tokens)')
+    ap.add_argument("--max-cost", type=float, help="stop once this many USD are spent (needs a known price)")
     ap.add_argument("--json", help="write full results to this file")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
