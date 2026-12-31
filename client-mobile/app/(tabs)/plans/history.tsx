@@ -51,6 +51,7 @@ export default function TrainingHistoryScreen() {
         renderItem={({ item }) => (
           <Pressable style={styles.row} onPress={() => router.push(`/(tabs)/plans/${item.id}`)}>
             <View style={styles.rowLeft}>
+              {item.title ? <Text style={styles.title}>{item.title}</Text> : null}
               <Text style={styles.date}>{fmtWhen(item.started_at)}</Text>
               <Text style={styles.meta}>
                 {item.completed_exercise_count}/{item.exercise_count} exercises
@@ -68,6 +69,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
   list: { padding: spacing.md, paddingBottom: spacing.xxl },
   empty: { flexGrow: 1, justifyContent: "center" },
+  title: { ...typography.subtitle, color: colors.primaryDark, marginBottom: 2 },
   row: {
     flexDirection: "row",
     alignItems: "center",
