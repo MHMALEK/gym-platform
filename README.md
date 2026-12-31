@@ -120,6 +120,22 @@ Model per feature: `OPENAI_MODEL` (plan draft), `OPENAI_CHAT_MODEL` (assistant),
 
 **Live eval** (spends real API credit, a few cents per run): `cd backend && OPENAI_API_KEY=... python -m evals.ai_eval --chat-model gpt-4.1-mini --draft-model gpt-4.1-nano`. It seeds a throwaway demo workspace, runs 25 scenarios (English and Persian) and reports pass rate, p95 latency and cost per request. To compare candidate models side by side (OpenRouter key, runs them in parallel, capped spend): `python -m evals.benchmark --max-cost 0.5`.
 
+Results on 2026-12-31 through OpenRouter, using the same model for all three features (gate: at least 95% pass, p95 under 20 s):
+
+| Model | Pass | p95 | USD per request |
+|---|---|---|---|
+| `openai/gpt-6-luna` | 100% (100/100) | 11-12 s | 0.0004 |
+| `google/gemini-3.1-flash-lite` | 98% (98/100) | 5-6 s | 0.0014 |
+| `openai/gpt-4.1` (code default for chat) | 96% (48/50) | 8 s | 0.0083 |
+| `openai/gpt-4.1-mini` (leaves OpenRouter 2027-01-14) | 96% (24/25) | 16 s | 0.0013 |
+| `openai/gpt-4.1-nano` (code default for drafts) | 91% (91/100) | 5 s | 0.0002 |
+| `openai/gpt-4o-mini` | 88% (22/25) | 25 s | 0.0006 |
+| `deepseek/deepseek-v4.1-flash` | 88% (22/25) | 17 s | 0.0011 |
+
+`gpt-4.1` failed the same question in both runs: asked for the total outstanding across invoices, it did not give the right total.
+
+Recommended: `OPENAI_BASE_URL=https://openrouter.ai/api/v1` with `openai/gpt-6-luna` for all three model settings. Do not point `gpt-6-luna` straight at OpenAI: its Chat Completions API supports function calling for this model only with `reasoning_effort` set to `none`, which the app does not send.
+
 ## Payments
 
 Online/card payments are **not implemented** (`NoOpPaymentProvider`). Invoices support manual status updates and **PDF download**.
