@@ -1,6 +1,7 @@
 """AI endpoints with a mocked OpenAI client: tool rounds, error mapping, bad JSON, MCP confirm."""
 
 import json
+from datetime import datetime, timedelta
 from types import SimpleNamespace
 from typing import Any
 
@@ -180,3 +181,52 @@ async def test_mcp_write_tools_need_confirm(http, coach):
                         json={"name": "create_client", "arguments": {"name": "Sara", "confirm": True}})
     assert r.status_code == 200, r.text
     assert r.json()["result"]["name"] == "Sara"
+
+
+DRAFT = {"messages": [{"role": "user", "content": "plan"}], "locale": "fa"}
+
+
+async def test_daily_limit_is_shared_by_chat_and_drafts_and_per_coach(http, coach, other_coach, fake_ai, monkeypatch):
+    monkeypatch.setattr(settings, "ai_daily_request_limit", 2)
+    fake = fake_ai([_msg("one"), _msg("two"), _msg("other coach")])
+    assert (await http.post("/ai/coach-chat", headers=coach.headers, json=CHAT)).status_code == 200
+    assert (await http.post("/mcp/assistant/chat", headers=coach.headers, json=CHAT)).status_code == 200
+
+    r = await http.post("/ai/coach-chat", headers=coach.headers, json=CHAT)
+    assert r.status_code == 429 and "all 2 AI requests" in r.json()["detail"]
+    r = await http.post("/ai/training-plan-draft", headers=coach.headers, json=DRAFT)
+    assert r.status_code == 429 and "سقف روزانه" in r.json()["detail"]
+    assert len(fake.calls) == 2  # the provider was not called again
+
+    assert (await http.post("/ai/coach-chat", headers=other_coach.headers, json=CHAT)).status_code == 200
+
+
+async def test_daily_limit_resets_on_a_new_day(http, coach, fake_ai, monkeypatch):
+    monkeypatch.setattr(settings, "ai_daily_request_limit", 1)
+    fake_ai([_msg("today"), _msg("tomorrow")])
+    assert (await http.post("/ai/coach-chat", headers=coach.headers, json=CHAT)).status_code == 200
+    assert (await http.post("/ai/coach-chat", headers=coach.headers, json=CHAT)).status_code == 429
+
+    class Tomorrow(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime.now(tz) + timedelta(days=1)
+
+    monkeypatch.setattr("app.services.ai_usage.datetime", Tomorrow)
+    assert (await http.post("/ai/coach-chat", headers=coach.headers, json=CHAT)).status_code == 200
+
+
+async def test_zero_means_no_daily_limit(http, coach, fake_ai, monkeypatch):
+    monkeypatch.setattr(settings, "ai_daily_request_limit", 0)
+    fake_ai([_msg("a"), _msg("b")])
+    for _ in range(2):
+        assert (await http.post("/ai/coach-chat", headers=coach.headers, json=CHAT)).status_code == 200
+
+
+async def test_digest_has_its_own_limit_and_falls_back(http, coach, fake_ai, monkeypatch):
+    monkeypatch.setattr(settings, "ai_daily_digest_limit", 1)
+    fake = fake_ai([_api_error(), _msg("chat still works")])
+    for _ in range(3):
+        assert (await http.post("/dashboard/ai-digest", headers=coach.headers)).status_code == 200
+    assert len(fake.calls) == 1
+    assert (await http.post("/ai/coach-chat", headers=coach.headers, json=CHAT)).status_code == 200

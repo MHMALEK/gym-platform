@@ -93,6 +93,7 @@ If you turn on "Enhanced security for push notifications" at expo.dev, set `EXPO
 - `SUPABASE_SERVICE_ROLE_KEY` is server-only. The frontend only gets the anon/publishable key.
 - The `client-photos` bucket must stay private (body photos). Uploads fail if it is public.
 - Anyone can create a coach account. Suspend or reactivate a coach with `scripts/coach_status.py`.
+- Each coach has a daily AI allowance (`AI_DAILY_REQUEST_LIMIT`, `AI_DAILY_DIGEST_LIMIT`; see the README), because every coach spends the credit behind `OPENAI_API_KEY`. Usage per day is in the table `coach_ai_usage`.
 - `CRON_SECRET` protects `/api/v1/billing/run-renewals` and `/api/v1/notifications/run-daily` (Vercel Cron sends it automatically).
 
 ## Email

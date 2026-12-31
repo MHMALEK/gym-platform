@@ -220,6 +220,8 @@ def _prepare_env(args: argparse.Namespace) -> None:
             "DEV_BYPASS_AUTH": "true",
             "ENVIRONMENT": "development",
             "DEV_CLIENT_NAME": "Sara Demo",
+            "AI_DAILY_REQUEST_LIMIT": "0",
+            "AI_DAILY_DIGEST_LIMIT": "0",
             "MEDIA_UPLOAD_DIR": str(tmp / "uploads"),
         }
     )

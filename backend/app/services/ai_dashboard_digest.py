@@ -17,6 +17,7 @@ from app.services.ai_client import (
     make_ai_client,
     parse_json_reply,
 )
+from app.services.ai_usage import DIGEST, AIDailyLimitError, use_ai_request
 from app.models.client import Client
 from app.models.invoice import Invoice
 from app.models.plan_template import PlanTemplate
@@ -156,6 +157,10 @@ async def generate_coach_dashboard_digest(
 ) -> AIDashboardDigest:
     """AI digest of the dashboard; any AI failure returns the rule-based digest instead."""
     if not ai_configured():
+        return _fallback_digest(summary)
+    try:
+        await use_ai_request(db, coach_id, DIGEST)
+    except AIDailyLimitError:
         return _fallback_digest(summary)
 
     context = _json_safe(await _build_digest_context(db, coach_id, summary))

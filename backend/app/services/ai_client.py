@@ -18,6 +18,7 @@ from openai import AsyncOpenAI
 from pydantic import BaseModel
 
 from app.core.config import settings
+from app.services.ai_usage import AIDailyLimitError
 
 log = logging.getLogger(__name__)
 
@@ -147,9 +148,11 @@ def language_rule(locale: str | None) -> str:
 
 
 def ai_http_error(e: Exception) -> HTTPException:
-    """Map an AI failure to an HTTP error: 400 bad input, 503 not configured, 502 anything upstream."""
+    """Map an AI failure to an HTTP error: 400 bad input, 429 daily limit, 503 not configured, 502 anything upstream."""
     if isinstance(e, ValueError):
         return HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+    if isinstance(e, AIDailyLimitError):
+        return HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail=str(e))
     if isinstance(e, AINotConfiguredError):
         return HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(e))
     if isinstance(e, AIUpstreamError):
