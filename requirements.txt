@@ -14,3 +14,4 @@ fpdf2>=2.8.0
 uharfbuzz>=0.50.0
 openai>=3.66.0
 nh3>=0.2.18
+pillow>=11.0.0

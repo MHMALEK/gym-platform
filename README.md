@@ -96,6 +96,8 @@ Clients (web `/client/*` or `client-mobile/`) can:
 - **Log workouts** — mark sets/reps/weight from the assigned plan; browse **history**
 - View and download **invoice PDFs**
 - **Message** their coach (bidirectional chat)
+- Track **progress** (web only): weight, body measurements and private photos, visible to their coach
+- Edit their own **profile** (web only): name, phone, height and goal
 - See **reminders** (e.g. overdue invoices) and **promotions** (discounted membership plans)
 
 Training log API (client auth):
@@ -162,6 +164,7 @@ Auth, Postgres and media storage all run on one Supabase project; the app is hos
 2. Backend env: `ENVIRONMENT=production`, `DATABASE_URL=postgresql+asyncpg://…` (the Supabase pooler URL), `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (server-side only; used to sign uploads), `API_KEY_PEPPER`, `COACH_SIGNUP_ALLOWLIST`, `CORS_ORIGINS`. The API refuses to start if any of these is unsafe or missing.
 3. Frontend env: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (the publishable key). Leave `VITE_DEV_AUTH` unset.
 4. Media: the API creates a public-read `media` bucket on first upload (50 MB limit, images and mp4/webm only). Browsers upload straight to Storage with a signed URL under `coaches/<coach_id>/`, then the API registers the object using the size and type Storage reports. Disk uploads (`/media/upload`, `/uploads`) exist for local development only.
+   Clients' progress photos are separate: the API creates a **private** `client-photos` bucket and refuses to use it if it is ever public. Uploads go through the API, which re-encodes them (removing GPS and other metadata), and each view is an authenticated API request. No URL to the file is handed out.
 5. Run migrations against the production database: `cd backend && DATABASE_URL=… alembic upgrade head`.
 
 ## Project layout

@@ -5,6 +5,7 @@ import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
 import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
+import ShowChartIcon from "@mui/icons-material/ShowChart";
 import TrackChangesOutlinedIcon from "@mui/icons-material/TrackChangesOutlined";
 import Alert from "@mui/material/Alert";
 import AlertTitle from "@mui/material/AlertTitle";
@@ -32,6 +33,7 @@ import { formatMoney } from "../../lib/money";
 import { ClientCoachingPlanAssignmentPanel } from "./ClientCoachingPlanAssignmentPanel";
 import { ClientMessagesPanel } from "./ClientMessagesPanel";
 import { ClientPlansCta, clientPlanViewerPath, clientWorkoutDietPath } from "./ClientPlansCta";
+import { ClientProgressPanel } from "./ClientProgressPanel";
 import {
   type ClientDetailTab,
   clientDetailTabsSx,
@@ -395,6 +397,14 @@ export function ClientShow() {
           ) : null}
           {clientId != null ? (
             <Tab
+              icon={<ShowChartIcon fontSize="small" />}
+              iconPosition="start"
+              label={t("clients.show.tabProgress")}
+              value="progress"
+            />
+          ) : null}
+          {clientId != null ? (
+            <Tab
               icon={<ArticleOutlinedIcon fontSize="small" />}
               iconPosition="start"
               label={t("clients.show.tabInvoices")}
@@ -436,6 +446,11 @@ export function ClientShow() {
               summaryVariant="view"
               hideNutritionSection
             />
+          </Box>
+        ) : null}
+        {clientId != null && activeTab === "progress" ? (
+          <Box id={clientTabScrollIds.progress} sx={{ pt: 0.5 }}>
+            <ClientProgressPanel clientId={clientId} />
           </Box>
         ) : null}
         {clientId != null ? (

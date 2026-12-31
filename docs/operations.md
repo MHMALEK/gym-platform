@@ -36,7 +36,7 @@ SMOKE_COACH_EMAIL=<allowlisted address> python scripts/smoke_prod.py
 
 - Supabase's free plan keeps no downloadable backups. Before risky migrations, take a dump: `pg_dump "$MIGRATIONS_DATABASE_URL" -Fc -f prod-$(date +%F).dump` (direct connection, not the pooler). Keep dumps out of git; they contain client data.
 - On a paid plan, daily backups and point-in-time recovery are available under Database → Backups.
-- Media lives in the Supabase Storage bucket `media`; it is not part of database dumps.
+- Media lives in the Supabase Storage bucket `media`, and clients' progress photos in the private bucket `client-photos`; neither is part of database dumps.
 
 ## Rollback
 
@@ -49,6 +49,7 @@ SMOKE_COACH_EMAIL=<allowlisted address> python scripts/smoke_prod.py
 - `DEV_BYPASS_AUTH=false` and `ENVIRONMENT=production`; the API refuses to start otherwise.
 - RLS is on for every public table with no policies, so the anon and authenticated keys cannot read tables directly; the API connects as the database owner.
 - `SUPABASE_SERVICE_ROLE_KEY` is server-only. The frontend only gets the anon/publishable key.
+- The `client-photos` bucket must stay private (body photos). Uploads fail if it is public.
 - `COACH_SIGNUP_ALLOWLIST` limits who can create a coach account. Suspend or reactivate a coach with `scripts/coach_status.py`.
 - `CRON_SECRET` protects `/api/v1/billing/run-renewals` (Vercel Cron sends it automatically).
 

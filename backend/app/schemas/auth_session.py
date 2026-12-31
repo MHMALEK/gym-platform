@@ -2,7 +2,7 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.schemas.client import ClientCoachingPlanRead
 from app.schemas.common import ORMBase
@@ -67,10 +67,29 @@ class ClientMeRead(BaseModel):
     coach_payment_instructions: str | None = None
     status: str
     account_status: str
+    # The client's own profile; editable through PATCH /client/me (weight comes from the progress log).
+    phone: str | None = None
+    height_cm: float | None = None
+    weight_kg: float | None = None
+    goal: str | None = None
     # "active", "client_inactive" (coach paused this client) or "coach_inactive" (coach suspended)
     access: str = "active"
     # Withheld unless access is "active".
     coaching_plan: ClientCoachingPlanRead | None = None
+
+
+class ClientMeUpdate(BaseModel):
+    """What clients may change about themselves. Email is their sign-in identity, so it is not here."""
+
+    name: str | None = Field(default=None, max_length=255)
+    phone: str | None = Field(default=None, max_length=64)
+    height_cm: float | None = Field(default=None, ge=50, le=260)
+    goal: str | None = Field(default=None, max_length=500)
+
+    @field_validator("name", "phone", "goal")
+    @classmethod
+    def blank_to_none(cls, v: str | None) -> str | None:
+        return (v or "").strip() or None
 
 
 class ClientPortalInvoiceRead(BaseModel):

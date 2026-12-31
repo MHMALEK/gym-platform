@@ -3,6 +3,9 @@
 Media lives in one public-read bucket under ``coaches/<coach_id>/``. The browser
 uploads straight to Storage with a short-lived signed upload URL, so large
 videos never pass through the API (Vercel caps request bodies at 4.5 MB).
+
+Clients' progress photos live in a second, private bucket that only this module
+touches, with the service-role key (see services/private_photos.py).
 """
 
 from dataclasses import dataclass
@@ -43,10 +46,10 @@ def public_url(path: str) -> str:
 _bucket_ready = False
 
 
-async def _request(method: str, url: str, **kwargs) -> httpx.Response:
+async def _request(method: str, url: str, headers: dict[str, str] | None = None, **kwargs) -> httpx.Response:
     try:
         async with httpx.AsyncClient(timeout=15) as client:
-            return await client.request(method, url, headers=_headers(), **kwargs)
+            return await client.request(method, url, headers={**_headers(), **(headers or {})}, **kwargs)
     except httpx.HTTPError as e:
         raise StorageError(f"Storage unreachable: {e}") from e
 
@@ -101,5 +104,57 @@ async def delete_object(path: str) -> None:
         f"{_base()}/object/{settings.supabase_storage_bucket}",
         json={"prefixes": [path]},
     )
+    if res.status_code >= 400:
+        raise StorageError(f"Could not delete object: {res.status_code} {res.text[:200]}")
+
+
+_private_bucket_ready = False
+
+
+async def ensure_private_bucket() -> None:
+    """Create the private bucket if needed, and refuse to use it if it is public."""
+    global _private_bucket_ready
+    if _private_bucket_ready:
+        return
+    bucket = settings.supabase_private_bucket
+    res = await _request(
+        "POST",
+        f"{_base()}/bucket",
+        json={"id": bucket, "name": bucket, "public": False, "allowed_mime_types": ["image/jpeg"]},
+    )
+    if res.status_code >= 400 and "already exists" not in res.text.lower():
+        raise StorageError(f"Could not create bucket: {res.status_code} {res.text[:200]}")
+    info = await _request("GET", f"{_base()}/bucket/{bucket}")
+    if info.status_code >= 400:
+        raise StorageError(f"Could not read bucket: {info.status_code} {info.text[:200]}")
+    if info.json().get("public") is not False:
+        raise StorageError(f"Bucket {bucket} is public; refusing to store private photos in it")
+    _private_bucket_ready = True
+
+
+async def upload_private(path: str, data: bytes, content_type: str) -> None:
+    await ensure_private_bucket()
+    res = await _request(
+        "POST",
+        f"{_base()}/object/{settings.supabase_private_bucket}/{path}",
+        headers={"Content-Type": content_type},
+        content=data,
+    )
+    if res.status_code >= 400:
+        raise StorageError(f"Could not upload object: {res.status_code} {res.text[:200]}")
+
+
+async def download_private(path: str) -> bytes | None:
+    res = await _request("GET", f"{_base()}/object/authenticated/{settings.supabase_private_bucket}/{path}")
+    if res.status_code in (400, 404):
+        return None
+    if res.status_code >= 400:
+        raise StorageError(f"Could not read object: {res.status_code} {res.text[:200]}")
+    return res.content
+
+
+async def delete_private(path: str) -> None:
+    """Deleting an object that is already gone succeeds."""
+    res = await _request("DELETE", f"{_base()}/object/{settings.supabase_private_bucket}", json={"prefixes": [path]})
     if res.status_code >= 400:
         raise StorageError(f"Could not delete object: {res.status_code} {res.text[:200]}")

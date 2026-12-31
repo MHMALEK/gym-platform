@@ -59,3 +59,6 @@ class Client(Base, TimestampMixin):
         back_populates="client",
         cascade="all, delete-orphan",
     )
+    # The database cascades these. Photo files are removed by services/client_progress.py first.
+    progress_entries = relationship("ClientProgressEntry", back_populates="client", passive_deletes="all")
+    progress_photos = relationship("ClientProgressPhoto", back_populates="client", passive_deletes="all")

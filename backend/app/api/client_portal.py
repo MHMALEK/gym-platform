@@ -1,11 +1,14 @@
-from fastapi import APIRouter, HTTPException, Query, Response
+from typing import Annotated
+
+from fastapi import APIRouter, File, Form, HTTPException, Query, Response, UploadFile
 from sqlalchemy import func, select
 
 from app.api.deps import ActiveClient, CurrentClient, DbSession, client_access
+from app.models.client import Client
 from app.models.client_coaching_plan import ClientCoachingPlan
 from app.models.coach import Coach
 from app.models.invoice import Invoice
-from app.schemas.auth_session import ClientMeRead, ClientPortalInvoiceRead
+from app.schemas.auth_session import ClientMeRead, ClientMeUpdate, ClientPortalInvoiceRead
 from app.schemas.client import ClientCoachingPlanRead
 from app.schemas.client_chat import ChatMessageCreate, ChatMessageListResponse, ChatMessagePostResponse, ChatMessageRead
 from app.services.client_chat import (
@@ -26,6 +29,16 @@ from app.schemas.client_training import (
     ClientWorkoutSessionUpdate,
     WorkoutEntryLog,
 )
+from app.schemas.client_progress import (
+    ClientProgressRead,
+    PastDate,
+    PhotoPose,
+    ProgressEntryCreate,
+    ProgressEntryRead,
+    ProgressEntryUpdate,
+    ProgressPhotoRead,
+)
+from app.services import client_progress, private_photos
 from app.services.client_training import (
     create_client_session,
     entries_from_plan_items,
@@ -60,8 +73,7 @@ def _client_invoice_read(inv: Invoice) -> ClientPortalInvoiceRead:
     )
 
 
-@router.get("/me", response_model=ClientMeRead)
-async def read_client_me(client: CurrentClient, db: DbSession):
+async def _me_read(db: DbSession, client: Client) -> ClientMeRead:
     coach_result = await db.execute(select(Coach).where(Coach.id == client.coach_id))
     coach = coach_result.scalar_one()
     access = client_access(client, coach)
@@ -76,9 +88,29 @@ async def read_client_me(client: CurrentClient, db: DbSession):
         coach_payment_instructions=coach.payment_instructions,
         status=client.status,
         account_status=client.account_status,
+        phone=client.phone,
+        height_cm=client.height_cm,
+        weight_kg=client.weight_kg,
+        goal=client.goal,
         access=access,
         coaching_plan=coaching_plan,
     )
+
+
+@router.get("/me", response_model=ClientMeRead)
+async def read_client_me(client: CurrentClient, db: DbSession):
+    return await _me_read(db, client)
+
+
+@router.patch("/me", response_model=ClientMeRead)
+async def update_client_me(body: ClientMeUpdate, client: ActiveClient, db: DbSession):
+    data = body.model_dump(exclude_unset=True)
+    if "name" in data and data["name"] is None:
+        raise HTTPException(status_code=422, detail="Name is required")
+    for k, v in data.items():
+        setattr(client, k, v)
+    await db.commit()
+    return await _me_read(db, client)
 
 
 @router.get("/invoices", response_model=dict)
@@ -198,6 +230,48 @@ async def patch_training_session(
     if not row:
         raise HTTPException(status_code=404, detail="Session not found")
     return await update_client_session(db, row, body)
+
+
+@router.get("/progress", response_model=ClientProgressRead)
+async def get_progress(client: ActiveClient, db: DbSession):
+    return await client_progress.read_progress(db, client.id)
+
+
+@router.post("/progress/entries", response_model=ProgressEntryRead, status_code=201)
+async def create_progress_entry(body: ProgressEntryCreate, client: ActiveClient, db: DbSession):
+    return await client_progress.create_entry(db, client, body)
+
+
+@router.patch("/progress/entries/{entry_id}", response_model=ProgressEntryRead)
+async def update_progress_entry(entry_id: int, body: ProgressEntryUpdate, client: ActiveClient, db: DbSession):
+    return await client_progress.update_entry(db, client, entry_id, body)
+
+
+@router.delete("/progress/entries/{entry_id}", status_code=204)
+async def delete_progress_entry(entry_id: int, client: ActiveClient, db: DbSession):
+    await client_progress.delete_entry(db, client, entry_id)
+
+
+@router.post("/progress/photos", response_model=ProgressPhotoRead, status_code=201)
+async def upload_progress_photo(
+    client: ActiveClient,
+    db: DbSession,
+    taken_on: Annotated[PastDate, Form()],
+    pose: Annotated[PhotoPose, Form()] = "front",
+    file: UploadFile = File(...),
+):
+    data = await file.read(private_photos.MAX_UPLOAD_BYTES + 1)
+    return await client_progress.add_photo(db, client, data, taken_on, pose)
+
+
+@router.get("/progress/photos/{photo_id}/image")
+async def get_progress_photo_image(photo_id: int, client: ActiveClient, db: DbSession):
+    return await client_progress.photo_response(db, client.id, photo_id)
+
+
+@router.delete("/progress/photos/{photo_id}", status_code=204)
+async def delete_progress_photo(photo_id: int, client: ActiveClient, db: DbSession):
+    await client_progress.delete_photo(db, client.id, photo_id)
 
 
 @router.get("/messages", response_model=ChatMessageListResponse)
