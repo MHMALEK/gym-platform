@@ -222,6 +222,11 @@ export const WorkoutItemsEditor = forwardRef<
     setItems(next);
   }, [initialItems]);
 
+  /** Visible auto-save status. "saving" while a sync is in flight; "saved"
+   *  briefly after success so the user gets a confirmation flash; "idle"
+   *  otherwise (no recent activity). */
+  const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved">("idle");
+
   /** PUT plan items (block_id / order / row types). Used by Save and after DnD merge/reorder. */
   const syncPlanItemsToApi = useCallback(
     async (normalized: WorkoutLine[], opts?: { silent?: boolean }) => {
@@ -376,10 +381,6 @@ export const WorkoutItemsEditor = forwardRef<
     });
   }, []);
 
-  /** Visible auto-save status. "saving" while a sync is in flight; "saved"
-   *  briefly after success so the user gets a confirmation flash; "idle"
-   *  otherwise (no recent activity). */
-  const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved">("idle");
   const savedFlashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Surface the same status to the parent page (used by the sticky bar to

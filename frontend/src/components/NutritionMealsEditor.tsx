@@ -413,7 +413,7 @@ export function NutritionMealsEditor({ meals, onChange, targets, onTargetsChange
                               <Cell key={s.key} fill={s.fill} />
                             ))}
                           </Pie>
-                          <Tooltip formatter={(v: number | undefined) => [`${fmt(v ?? 0)} kcal`, t("nutrition.kcal")]} />
+                          <Tooltip formatter={(v) => [`${fmt(Number(v ?? 0))} kcal`, t("nutrition.kcal")]} />
                           <Legend />
                         </PieChart>
                       </ResponsiveContainer>
@@ -435,7 +435,7 @@ export function NutritionMealsEditor({ meals, onChange, targets, onTargetsChange
                             <CartesianGrid strokeDasharray="3 3" />
                             <XAxis dataKey="name" tick={{ fontSize: 11 }} interval={0} angle={-18} textAnchor="end" height={56} />
                             <YAxis tick={{ fontSize: 11 }} width={40} />
-                            <Tooltip formatter={(v: number | undefined) => [`${fmt(v ?? 0)} kcal`, t("nutrition.kcal")]} />
+                            <Tooltip formatter={(v) => [`${fmt(Number(v ?? 0))} kcal`, t("nutrition.kcal")]} />
                             <Bar dataKey="kcal" name={t("nutrition.kcal")} radius={[4, 4, 0, 0]}>
                               {mealBars.map((_, i) => (
                                 <Cell key={mealBars[i]!.key} fill={MACRO_CHART_COLORS.meal[i % MACRO_CHART_COLORS.meal.length]} />

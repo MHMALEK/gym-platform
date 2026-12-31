@@ -12,7 +12,7 @@ export default defineConfig([
     extends: [
       js.configs.recommended,
       tseslint.configs.recommended,
-      reactHooks.configs['recommended-latest'],
+      reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
     ],
     languageOptions: {
@@ -20,6 +20,9 @@ export default defineConfig([
       globals: globals.browser,
     },
     rules: {
+      // Most screens load their data in an effect on mount. Keep the new
+      // react-hooks 7 rule visible, but do not fail CI on that pattern.
+      'react-hooks/set-state-in-effect': 'warn',
       // Hot-reload hint only; matches the Vite React template default.
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       '@typescript-eslint/no-unused-vars': [

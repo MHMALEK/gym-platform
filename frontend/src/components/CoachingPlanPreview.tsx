@@ -17,7 +17,7 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { createElement, useMemo, useState } from "react";
 import type React from "react";
 
 import {
@@ -934,7 +934,6 @@ function SetTable({ rows, allRows }: { rows: WorkoutLine[]; allRows: WorkoutLine
 }
 
 function DetailTextSection({ title, text }: { title: string; text?: string | null }) {
-  const Icon = detailCardIcon(title);
   const lines = text
     ?.split("\n")
     .map((line) => line.trim())
@@ -945,7 +944,7 @@ function DetailTextSection({ title, text }: { title: string; text?: string | nul
   return (
     <Box>
       <Stack direction="row" alignItems="center" gap={0.85} sx={{ mb: 0.65 }}>
-        <Icon size={13} strokeWidth={2.4} color="var(--app-accent)" />
+        {createElement(detailCardIcon(title), { size: 13, strokeWidth: 2.4, color: "var(--app-accent)" })}
         <Typography
           sx={{
             fontWeight: 800,

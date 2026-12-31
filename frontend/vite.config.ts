@@ -22,6 +22,11 @@ function refuseDevAuthInProduction(mode: string): Plugin {
 
 export default defineConfig(({ mode }) => ({
   plugins: [react(), refuseDevAuthInProduction(mode)],
+  build: {
+    // Vite 8 raised its default to browsers from 2023+. Keep supporting the older
+    // phones that Vite 5 builds did.
+    target: ["es2020", "edge88", "firefox78", "chrome87", "safari14"],
+  },
   server: {
     port: 5173,
     /** Avoid stale HTML/JS when switching branches or ports during local dev. */

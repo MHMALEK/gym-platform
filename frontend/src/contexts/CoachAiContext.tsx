@@ -1,5 +1,5 @@
 import type { RefObject, ReactNode } from "react";
-import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useMemo, useState } from "react";
 
 import type { WorkoutLine } from "../lib/workoutLineModel";
 import type { WorkoutItemsEditorHandle } from "../components/workout-builder/types";
@@ -29,8 +29,7 @@ const CoachAiContext = createContext<CoachAiContextValue | null>(null);
 
 export function CoachAiProvider({ children }: { children: ReactNode }) {
   const [pageContext, setPageContextState] = useState("");
-  const planBuilderRef = useRef<PlanBuilderHandlers | null>(null);
-  const [planBuilderVersion, setPlanBuilderVersion] = useState(0);
+  const [planBuilder, setPlanBuilder] = useState<PlanBuilderHandlers | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const [panelTab, setPanelTab] = useState<"ask" | "build">("ask");
   const [buildPrefill, setBuildPrefill] = useState("");
@@ -40,8 +39,7 @@ export function CoachAiProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const registerPlanBuilder = useCallback((handlers: PlanBuilderHandlers | null) => {
-    planBuilderRef.current = handlers;
-    setPlanBuilderVersion((v) => v + 1);
+    setPlanBuilder(handlers);
   }, []);
 
   const openPanel = useCallback((opts?: { tab?: "ask" | "build"; prefill?: string }) => {
@@ -54,12 +52,6 @@ export function CoachAiProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const closePanel = useCallback(() => setPanelOpen(false), []);
-
-  const planBuilder = useMemo(() => {
-    void planBuilderVersion;
-    return planBuilderRef.current;
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- version bumps when registration changes
-  }, [planBuilderVersion]);
 
   const value = useMemo(
     () => ({
