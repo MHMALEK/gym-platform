@@ -118,7 +118,7 @@ Without a key, AI endpoints return **503** — safe to skip in demos. Upstream f
 
 Model per feature: `OPENAI_MODEL` (plan draft), `OPENAI_CHAT_MODEL` (assistant), `OPENAI_DIGEST_MODEL` (dashboard digest).
 
-**Live eval** (spends real API credit, a few cents per run): `cd backend && OPENAI_API_KEY=... python -m evals.ai_eval --chat-model gpt-4.1-mini --draft-model gpt-4.1-nano`. It seeds a throwaway demo workspace, runs 25 scenarios (English and Persian) and reports pass rate, p95 latency and cost per request.
+**Live eval** (spends real API credit, a few cents per run): `cd backend && OPENAI_API_KEY=... python -m evals.ai_eval --chat-model gpt-4.1-mini --draft-model gpt-4.1-nano`. It seeds a throwaway demo workspace, runs 25 scenarios (English and Persian) and reports pass rate, p95 latency and cost per request. To compare candidate models side by side (OpenRouter key, runs them in parallel, capped spend): `python -m evals.benchmark --max-cost 0.5`.
 
 ## Payments
 
