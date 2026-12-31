@@ -38,7 +38,7 @@
     "react-hook-form": "^7.94.0",
     "react-i18next": "^17.0.2",
     "react-quill": "^2.0.0",
-    "react-router-dom": "^6.28.0",
+    "react-router-dom": "^7.18.8",
     "recharts": "^2.15.0",
     "stylis": "4.2.0",
     "stylis-plugin-rtl": "^2.1.1"
