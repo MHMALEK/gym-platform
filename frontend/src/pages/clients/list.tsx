@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
 import MuiLink from "@mui/material/Link";
@@ -68,7 +69,7 @@ type SubscriptionPlanTemplateRow = { name?: string; code?: string | null } | nul
 function membershipPlanTitle(
   row: BaseRecord,
   ms: MembershipSummary,
-  t: (key: string, opt?: Record<string, unknown>) => string,
+  t: TFunction,
 ): string {
   const rowName = String(row.name ?? "").trim();
   const raw = (ms.plan_name ?? "").trim();

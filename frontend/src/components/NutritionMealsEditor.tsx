@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
@@ -464,7 +465,7 @@ type MealCardProps = {
   meal: DietMeal;
   canUp: boolean;
   canDown: boolean;
-  t: (k: string, o?: Record<string, unknown>) => string;
+  t: TFunction;
   onName: (v: string) => void;
   onTime: (v: string) => void;
   onNotes: (v: string) => void;
@@ -718,7 +719,7 @@ function TargetProgress({
 }: {
   totals: { kcal: number; protein_g: number; carbs_g: number; fat_g: number };
   targets: NutritionTargets;
-  t: (k: string, o?: Record<string, unknown>) => string;
+  t: TFunction;
 }) {
   const rows = [
     { key: "calories", value: totals.kcal, target: targets.calories },

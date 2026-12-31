@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import BookIcon from "@mui/icons-material/Book";
@@ -211,7 +212,7 @@ function FinanceListBlock({
   rows: FinanceAlertItem[];
   overdueMeta?: boolean;
   loc: string;
-  t: (k: string, o?: Record<string, unknown>) => string;
+  t: TFunction;
 }) {
   if (rows.length === 0) return null;
   return (
