@@ -101,6 +101,7 @@ import { TrainingPlanPreviewPage } from "./pages/training-plans/preview";
 import { TrainingPlanShow } from "./pages/training-plans/show";
 import { HubLandingPage } from "./pages/landing/HubLandingPage";
 import { LandingPage } from "./pages/landing/LandingPage";
+import { PrivacyPage } from "./pages/public/PrivacyPage";
 import { CoachPublicSitePage } from "./pages/public/CoachPublicSitePage";
 
 function MuiLocaleBridge({ children }: { children: ReactNode }) {
@@ -147,6 +148,7 @@ function ClientApp() {
       dataProvider={dataProvider}
       authProvider={clientAuthProvider}
       notificationProvider={notificationProvider}
+      options={{ disableTelemetry: true }}
       resources={[]}
     >
       <Routes>
@@ -317,6 +319,7 @@ function CoachApp() {
       dataProvider={dataProvider}
       authProvider={authProvider}
       notificationProvider={notificationProvider}
+      options={{ disableTelemetry: true }}
       resources={resources}
     >
       <Routes>
@@ -413,6 +416,7 @@ export default function App() {
                 )
               }
             />
+            <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/c/:slug" element={<CoachPublicSitePage />} />
             <Route path="/client/*" element={<ClientApp />} />
             <Route path="/*" element={<CoachApp />} />

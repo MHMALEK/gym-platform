@@ -126,6 +126,56 @@ const translation = {
     googleNoCoach: "No coach account uses that Google account yet. Continue with Google below to create one.",
     googleNoClient: "That Google account isn't linked to a coach yet. Enter your coach's invite code, then continue with Google.",
   },
+  privacy: {
+    title: "Privacy policy",
+    updated: "Last updated: 31 December 2026",
+    intro: "Gym Coach is an app that coaches use to run their work with clients. This page says what we store, why, and who can see it.",
+    contact: "Questions, or want your data or account deleted? Write to {{email}}.",
+    contactFallback: "Questions, or want your data or account deleted? Ask your coach, or write to the support address on Google's sign-in screen for this app.",
+    sections: [
+      {
+        title: "What we store",
+        items: [
+          "Your account: name, email address, and your password in hashed form if you signed up with one.",
+          "If you use Google sign-in: the name, email address and profile picture link that Google shares with us. We don't get your Google password or access to your Gmail, contacts, calendar or files.",
+          "Coaching data: phone, height, weight, body measurements, goals, coach's notes, training and nutrition plans, workout logs, messages, invoices, and progress photos if you add them.",
+          "Coaches' own content, such as their public page, logo, exercises and plan templates.",
+        ],
+      },
+      {
+        title: "How we use it",
+        items: [
+          "To sign you in and run the app: showing plans, logging workouts, sending messages and invoices.",
+          "We don't sell your data, show ads, or use tracking or analytics cookies. The browser's local storage keeps you signed in and remembers your settings.",
+          "Data from Google is used only to create your account and sign you in.",
+        ],
+      },
+      {
+        title: "Who can see it",
+        items: [
+          "A client's data is visible to that client and their own coach, not to other coaches or clients. Progress photos are kept in private storage.",
+          "What a coach puts on their public page can be seen by anyone with the link.",
+          "The people who run the app can access data when needed to keep it working or fix a problem.",
+        ],
+      },
+      {
+        title: "Services we rely on",
+        items: [
+          "Supabase stores the database, accounts and files, on servers in the United States. Vercel hosts the app. Google handles Google sign-in and serves the fonts, so it receives your IP address.",
+          "When a coach uses the AI assistant, the data needed to answer is sent to OpenRouter and the AI model provider behind it. That can include a client's name, email, phone, goal, notes, plans, invoices and messages. Progress photos are not sent.",
+          "If online payment is on, Stripe or ZarinPal handles the payment; we never see your full card number. If phone notifications are on, Expo delivers them.",
+        ],
+      },
+      {
+        title: "Keeping and deleting it",
+        items: [
+          "We keep your data while your account is in use. You can edit your profile, and delete your progress entries and photos, in the app.",
+          "When a coach deletes a client, that client's record and progress photos are deleted.",
+          "You can ask us for a copy of your data, or to correct or delete it.",
+        ],
+      },
+    ],
+  },
   landing: {
     navFeatures: "Features",
     navAi: "AI",

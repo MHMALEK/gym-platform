@@ -9,6 +9,8 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_URL: string;
   /** Supabase anon (public) key. Safe in the browser; never use the service-role key here. */
   readonly VITE_SUPABASE_ANON_KEY: string;
+  /** Public contact address on the privacy page; unset, the page points to the coach and Google's consent screen. */
+  readonly VITE_CONTACT_EMAIL?: string;
   /** Set to "true" to allow a production build with VITE_DEV_AUTH=true (public demo only). */
   readonly VITE_ALLOW_DEV_AUTH: string;
 }

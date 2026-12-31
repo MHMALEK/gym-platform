@@ -93,6 +93,10 @@ export function AuthShell({ audience, title, subtitle, busyText, children, foote
           <Link component={RouterLink} to="/" color="inherit">
             {t("landing.backHome")}
           </Link>
+          {" · "}
+          <Link component={RouterLink} to="/privacy" color="inherit">
+            {t("privacy.title")}
+          </Link>
         </Typography>
       </Stack>
 
