@@ -21,6 +21,9 @@ Backend must be running (`uvicorn app.main:app --reload --host 0.0.0.0 --port 80
 | `EXPO_PUBLIC_API_URL` | `http://127.0.0.1:8000` | Full API origin, no trailing slash |
 | `EXPO_PUBLIC_DEV_AUTH` | `true` | Use Bearer token `dev-client` |
 | `EXPO_PUBLIC_DEV_INVITE_CODE` | from coach Settings | Required on first client signup |
+| `EXPO_PUBLIC_SUPABASE_URL` | `https://<ref>.supabase.co` | Real sign-in; same as the web app's `VITE_SUPABASE_URL` |
+| `EXPO_PUBLIC_SUPABASE_ANON_KEY` | anon/publishable key | Same as the web app's `VITE_SUPABASE_ANON_KEY` |
+| `EXPO_PUBLIC_WEB_URL` | empty | Web app origin for the email-confirmation link, if it differs from the API origin |
 
 ### API URL by target
 
@@ -63,7 +66,7 @@ lib/
 
 ## Features
 
-- **Plans tab** — view assigned workout/nutrition; **Log workout** and **History** from workout plan
+- **Plans tab** — view assigned workout/nutrition; **Log workout** and **History** from workout plan. Multi-day programs get a day picker that opens on the day after the one last logged on this device
 - **Training log** — mark sets complete, enter reps/weight, session notes; saved via `POST /client/training/sessions`
 - **Home** — reminders, promotions teaser, quick link to log workout
 - **Invoices** — list, detail, PDF download
@@ -71,7 +74,7 @@ lib/
 
 ## Production
 
-Set `EXPO_PUBLIC_DEV_AUTH=false` and configure `EXPO_PUBLIC_FIREBASE_*` in `.env`. Clients register with the coach **invite code** via Firebase email/password.
+Set `EXPO_PUBLIC_DEV_AUTH=false`, `EXPO_PUBLIC_API_URL` and `EXPO_PUBLIC_SUPABASE_*` in `.env`. Clients register with the coach **invite code** via Supabase email/password. If email confirmation is on, the link opens the web portal; the client then signs in here.
 
 ## Notes
 

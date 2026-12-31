@@ -31,7 +31,7 @@ export default function PlansScreen() {
           </Pressable>
         </View>
       </View>
-      {tab === "workout" ? <WorkoutPlanView plan={plan} /> : <NutritionPlanView plan={plan} />}
+      {tab === "workout" ? <WorkoutPlanView clientId={me?.id} plan={plan} /> : <NutritionPlanView plan={plan} />}
     </View>
   );
 }

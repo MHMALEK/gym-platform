@@ -157,8 +157,8 @@ CI (`.github/workflows/ci.yml`) runs both on every pull request and on pushes to
 |-----------|------|--------------|
 | Backend | `backend/.env.example` | `DATABASE_URL`, `DEV_BYPASS_AUTH`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `CORS_ORIGINS`, `OPENAI_API_KEY`, `CRON_SECRET` (daily renewals) |
 | Coach web | `frontend/.env.development` | `VITE_DEV_AUTH=true`, `VITE_API_URL`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` |
-| Client mobile | `client-mobile/.env.example` | `EXPO_PUBLIC_API_URL`, `EXPO_PUBLIC_DEV_AUTH`, `EXPO_PUBLIC_DEV_INVITE_CODE` |
-| Coach mobile | `mobile/.env.example` | `EXPO_PUBLIC_API_URL`, `EXPO_PUBLIC_DEV_AUTH` |
+| Client mobile | `client-mobile/.env.example` | `EXPO_PUBLIC_API_URL`, `EXPO_PUBLIC_DEV_AUTH`, `EXPO_PUBLIC_DEV_INVITE_CODE`, `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` |
+| Coach mobile | `mobile/.env.example` | `EXPO_PUBLIC_API_URL`, `EXPO_PUBLIC_DEV_AUTH`, `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` |
 | MCP | `mcp/README.md` | `GYM_COACH_API_KEY`, `GYM_COACH_API_BASE_URL` |
 
 ## Supabase (production)

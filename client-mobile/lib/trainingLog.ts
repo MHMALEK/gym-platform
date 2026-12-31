@@ -23,26 +23,43 @@ export type ClientWorkoutSession = {
   started_at: string;
   completed_at: string | null;
   notes: string | null;
+  title?: string | null;
   entries: WorkoutEntryLog[];
   exercise_count: number;
   completed_exercise_count: number;
   created_at: string;
 };
 
-export function buildEntriesFromPlanItems(items: ClientWorkoutItem[]): WorkoutEntryLog[] {
-  return items.map((item, idx) => {
-    const prescribed_sets = item.sets ?? null;
-    const prescribed_reps = item.reps ?? null;
-    const n = prescribed_sets && prescribed_sets > 0 ? prescribed_sets : 1;
-    const sets: WorkoutSetLog[] = [];
-    for (let s = 1; s <= n; s += 1) {
-      sets.push({
-        set_number: s,
-        reps: prescribed_reps,
-        weight_kg: item.weight_kg ?? null,
-        completed: false,
-      });
+type PlanExercise = { head: ClientWorkoutItem; setRows: ClientWorkoutItem[] };
+
+/** One group per exercise. Newer plans store an exercise row followed by one row per set. */
+export function groupPlanItems(items: ClientWorkoutItem[]): PlanExercise[] {
+  const groups: PlanExercise[] = [];
+  for (const item of items) {
+    const last = groups[groups.length - 1];
+    if (
+      item.row_type === "set" &&
+      last &&
+      (!item.exercise_instance_id || item.exercise_instance_id === last.head.exercise_instance_id)
+    ) {
+      last.setRows.push(item);
+    } else {
+      groups.push({ head: item, setRows: [] });
     }
+  }
+  return groups;
+}
+
+export function buildEntriesFromPlanItems(items: ClientWorkoutItem[]): WorkoutEntryLog[] {
+  return groupPlanItems(items).map(({ head: item, setRows }, idx) => {
+    const prescribed_sets = setRows.length || (item.sets ?? null);
+    const prescribed_reps = setRows[0]?.reps ?? item.reps ?? null;
+    const sets = Array.from({ length: Math.max(prescribed_sets ?? 1, 1) }, (_, i): WorkoutSetLog => ({
+      set_number: i + 1,
+      reps: setRows[i]?.reps ?? item.reps ?? null,
+      weight_kg: setRows[i]?.weight_kg ?? item.weight_kg ?? null,
+      completed: false,
+    }));
     return {
       exercise_id: item.exercise_id,
       exercise_name: item.exercise_name ?? `Exercise #${item.exercise_id}`,
@@ -54,6 +71,17 @@ export function buildEntriesFromPlanItems(items: ClientWorkoutItem[]): WorkoutEn
       notes: item.notes ?? null,
     };
   });
+}
+
+/** "3 sets · 10/8/6 reps", or null when the plan gives no numbers. */
+export function prescriptionLabel({ head, setRows }: PlanExercise): string | null {
+  const sets = setRows.length || head.sets;
+  const reps = setRows.length ? setRows.map((s) => s.reps ?? head.reps) : [head.reps];
+  const known = reps.filter((r) => r != null);
+  const repsText = new Set(reps).size === 1 ? reps[0] : reps.map((r) => r ?? "–").join("/");
+  return (
+    [sets ? `${sets} sets` : null, known.length ? `${repsText} reps` : null].filter(Boolean).join("  ·  ") || null
+  );
 }
 
 export function toggleEntryComplete(entry: WorkoutEntryLog, completed: boolean): WorkoutEntryLog {
