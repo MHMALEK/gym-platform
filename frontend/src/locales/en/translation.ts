@@ -119,6 +119,12 @@ const translation = {
     confirmedSignIn: "Your email is confirmed. Sign in to continue.",
     checkEmail: "We sent you a confirmation link. Open it from your inbox and you'll be signed in.",
     passwordHint: "At least 8 characters.",
+    google: "Continue with Google",
+    or: "or",
+    signingIn: "Signing you in…",
+    googleNotFinished: "Google sign-in was not completed. Try again, or use your email.",
+    googleNoCoach: "No coach account uses that Google account yet. Continue with Google below to create one.",
+    googleNoClient: "That Google account isn't linked to a coach yet. Enter your coach's invite code, then continue with Google.",
   },
   landing: {
     navFeatures: "Features",

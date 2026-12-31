@@ -48,12 +48,12 @@ export const clientAuthProvider: AuthProvider = {
     }
     try {
       if (resume) {
-        // Arrived from the email-confirmation link: the session is already in the URL.
+        // Arrived from the email-confirmation link or Google: the session is already in the URL.
         const session = await currentSession();
         if (!session) return fail("Sign-in failed", new Error("Please sign in."));
         const meta = session.user?.user_metadata;
         return bootstrapClient({
-          invite_code: metadataString(meta, "invite_code"),
+          invite_code: typeof inviteCode === "string" && inviteCode ? inviteCode : metadataString(meta, "invite_code"),
           name: metadataString(meta, "full_name"),
         });
       }
