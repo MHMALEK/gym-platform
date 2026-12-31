@@ -1,10 +1,11 @@
+import hashlib
 import mimetypes
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.api import (
@@ -111,12 +112,22 @@ if (_spa_dir / "index.html").is_file():
     if _assets_dir.is_dir():
         app.mount("/assets", StaticFiles(directory=str(_assets_dir)), name="spa-assets")
 
+    # FileResponse builds the ETag from modification time and size. Vercel sets the same time
+    # on every file, and index.html keeps its size because only asset hashes change, so a
+    # browser's old copy passed revalidation after a deploy and asked for scripts that were
+    # gone: a blank page. Tag it by content, and send no Last-Modified.
+    _index_html = (_spa_dir / "index.html").read_bytes()
+    _index_headers = {
+        "ETag": f'"{hashlib.sha256(_index_html).hexdigest()[:32]}"',
+        "Cache-Control": "public, max-age=0, must-revalidate",
+    }
+
     @app.get("/{full_path:path}", include_in_schema=False)
     async def spa_fallback(full_path: str):
         if full_path.startswith(("api/", "uploads/")):
             raise HTTPException(status_code=404, detail="Not Found")
         root = _spa_dir.resolve()
         candidate = (root / full_path).resolve()
-        if candidate.is_file() and candidate.is_relative_to(root):
+        if candidate != root / "index.html" and candidate.is_file() and candidate.is_relative_to(root):
             return FileResponse(candidate)
-        return FileResponse(root / "index.html")
+        return HTMLResponse(_index_html, headers=_index_headers)
