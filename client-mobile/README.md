@@ -66,7 +66,7 @@ lib/
 
 ## Features
 
-- **Plans tab** — view assigned workout/nutrition; **Log workout** and **History** from workout plan
+- **Plans tab** — view assigned workout/nutrition; **Log workout** and **History** from workout plan. Multi-day programs get a day picker that opens on the day after the one last logged on this device
 - **Training log** — mark sets complete, enter reps/weight, session notes; saved via `POST /client/training/sessions`
 - **Home** — reminders, promotions teaser, quick link to log workout
 - **Invoices** — list, detail, PDF download

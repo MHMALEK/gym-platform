@@ -46,6 +46,7 @@ export default function TrainingSessionDetailScreen() {
 
   return (
     <Screen>
+      {session.title ? <Text style={styles.title}>{session.title}</Text> : null}
       <Text style={styles.meta}>Started {fmtWhen(session.started_at)}</Text>
       {session.completed_at ? <Text style={styles.meta}>Finished {fmtWhen(session.completed_at)}</Text> : null}
       {session.notes ? (
@@ -72,6 +73,7 @@ export default function TrainingSessionDetailScreen() {
 }
 
 const styles = StyleSheet.create({
+  title: { ...typography.title, marginBottom: spacing.xs },
   meta: { ...typography.bodySmall, marginBottom: spacing.xs },
   notesBox: {
     backgroundColor: colors.primaryLight,

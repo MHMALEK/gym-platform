@@ -65,11 +65,14 @@ export async function authBearerHeaders(): Promise<HeadersInit> {
 
 export type ClientWorkoutItem = {
   exercise_id: number;
+  day_index?: number;
   exercise_name?: string | null;
   sets?: number | null;
   reps?: number | null;
   weight_kg?: number | null;
   notes?: string | null;
+  row_type?: string | null;
+  exercise_instance_id?: string | null;
 };
 
 export type DietMeal = {
@@ -85,6 +88,7 @@ export type ClientCoachingPlan = {
   diet_plan: string | null;
   diet_meals: DietMeal[];
   workout_items: ClientWorkoutItem[];
+  workout_days?: { title: string; notes?: string | null }[];
   updated_at: string | null;
 };
 
@@ -268,6 +272,7 @@ export async function apiGetTrainingSession(id: number): Promise<import("@/lib/t
 export async function apiCreateTrainingSession(body: {
   entries: import("@/lib/trainingLog").WorkoutEntryLog[];
   notes?: string | null;
+  title?: string | null;
   complete?: boolean;
 }): Promise<import("@/lib/trainingLog").ClientWorkoutSession> {
   const res = await apiFetch(`${apiPrefix()}/client/training/sessions`, {
