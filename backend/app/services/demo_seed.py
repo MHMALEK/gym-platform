@@ -24,8 +24,9 @@ from app.models.training_plan_item import TrainingPlanItem
 from app.schemas.demo import DemoSeedSummary
 from app.services.client_chat import append_client_message, append_coach_message, ensure_thread
 from app.services.client_training import entries_from_plan_items
+from app.services.client_workout import apply_plan
 from app.services.invite_codes import ensure_coach_invite_code
-from app.services.workout_blocks import block_sequences_for_ordered_items, inject_block_sequences_into_item_dicts
+from app.services.workout_blocks import block_sequences_for_ordered_items
 
 
 async def ensure_dev_coach(db: AsyncSession) -> Coach:
@@ -130,31 +131,6 @@ async def _copy_nutrition_template(db: AsyncSession, coach_id: int, catalog: Nut
     return row
 
 
-def _workout_items_json_from_plan(plan: TrainingPlan) -> str:
-    items: list[dict] = []
-    for idx, it in enumerate(sorted(plan.items, key=lambda x: x.sort_order)):
-        items.append(
-            {
-                "exercise_id": it.exercise_id,
-                "sort_order": idx,
-                "sets": it.sets,
-                "reps": it.reps,
-                "duration_sec": it.duration_sec,
-                "rest_sec": it.rest_sec,
-                "weight_kg": it.weight_kg,
-                "rpe": it.rpe,
-                "tempo": it.tempo,
-                "notes": it.notes,
-                "block_id": it.block_id,
-                "block_type": it.block_type,
-                "row_type": it.row_type or "legacy_line",
-                "exercise_instance_id": it.exercise_instance_id,
-            }
-        )
-    inject_block_sequences_into_item_dicts(items)
-    return json.dumps(items)
-
-
 async def _assign_coaching_plan(
     db: AsyncSession,
     *,
@@ -164,10 +140,8 @@ async def _assign_coaching_plan(
 ) -> None:
     row = ClientCoachingPlan(client_id=client_id)
     if training_plan:
-        row.assigned_training_plan_id = training_plan.id
-        row.program_venue = training_plan.venue_type or "mixed"
+        apply_plan(row, training_plan)
         row.workout_plan = training_plan.description
-        row.workout_items_json = _workout_items_json_from_plan(training_plan)
     if nutrition:
         row.assigned_nutrition_template_id = nutrition.id
         row.diet_plan = nutrition.notes_plan
@@ -319,6 +293,7 @@ async def seed_coach_demo_data(db: AsyncSession, coach: Coach) -> DemoSeedSummar
                     exercise_name=None,
                 )
                 for it in sorted(training_plan.items, key=lambda x: x.sort_order)
+                if it.day_index == 0
             ]
             entries = entries_from_plan_items(items)
             if entries:
@@ -334,6 +309,7 @@ async def seed_coach_demo_data(db: AsyncSession, coach: Coach) -> DemoSeedSummar
                     started_at=started,
                     completed_at=started + timedelta(minutes=52),
                     notes="Felt strong on squats.",
+                    title=training_plan.days[0].title or None if len(training_plan.days) > 1 else None,
                     entries_json=json.dumps([e.model_dump() for e in entries]),
                 )
             )

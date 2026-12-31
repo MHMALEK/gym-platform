@@ -13,7 +13,7 @@ BACKEND = Path(__file__).resolve().parents[1]
 REPO = BACKEND.parent
 
 SCRIPT = """
-import sqlite3, sys
+import json, sqlite3, sys
 sys.path.insert(0, {backend!r})
 from app.services.demo_bootstrap import bootstrap_demo_database
 first = bootstrap_demo_database()
@@ -22,7 +22,14 @@ con = sqlite3.connect({db!r})
 coaches = con.execute("select count(*) from coaches").fetchone()[0]
 clients = con.execute("select count(*) from clients").fetchone()[0]
 exercises = con.execute("select count(*) from exercises").fetchone()[0]
-print(first, second, coaches, clients, exercises)
+plan_days = max(
+    len(json.loads(raw or "[]")) for (raw,) in con.execute("select workout_days_json from client_coaching_plans")
+)
+item_days = max(
+    len({{it["day_index"] for it in json.loads(raw or "[]")}})
+    for (raw,) in con.execute("select workout_items_json from client_coaching_plans")
+)
+print(first, second, coaches, clients, exercises, plan_days, item_days)
 """
 
 
@@ -40,9 +47,11 @@ def test_bootstrap_migrates_and_seeds_once(tmp_path):
         cwd=tmp_path, env=env, capture_output=True, text=True, timeout=120,
     )
     assert out.returncode == 0, out.stderr[-2000:]
-    first, second, coaches, clients, exercises = out.stdout.split()[-5:]
+    first, second, coaches, clients, exercises, plan_days, item_days = out.stdout.split()[-7:]
     assert (first, second) == ("True", "False")
     assert int(coaches) == 1 and int(clients) > 0 and int(exercises) > 0
+    # The demo client's plan keeps the training days of the coach's plan.
+    assert int(plan_days) == int(item_days) > 1
 
 
 def test_vercel_entry_boots_the_demo(tmp_path):
