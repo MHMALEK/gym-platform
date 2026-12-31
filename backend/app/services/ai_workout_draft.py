@@ -15,6 +15,7 @@ from app.services.ai_client import (
     make_ai_client,
     parse_json_reply,
 )
+from app.services.ai_usage import ASSISTANT, use_ai_request
 from sqlalchemy import and_, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -416,6 +417,7 @@ async def generate_training_plan_draft(
         raise ValueError("Message content is too long.")
 
     client = make_ai_client()
+    await use_ai_request(db, coach.id, ASSISTANT, body.locale)
     deadline = Deadline()
 
     system = "\n".join(

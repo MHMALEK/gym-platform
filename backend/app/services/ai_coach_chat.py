@@ -21,6 +21,7 @@ from sqlalchemy.orm import selectinload
 from app.api.dashboard import build_dashboard_summary
 from app.core.config import settings
 from app.services.ai_client import Deadline, create_completion, make_ai_client
+from app.services.ai_usage import ASSISTANT, use_ai_request
 from app.models.client import Client
 from app.models.client_coaching_plan import ClientCoachingPlan
 from app.models.client_subscription import ClientSubscription
@@ -823,6 +824,7 @@ async def run_coach_chat(
         raise ValueError("Message content is too long.")
 
     client = make_ai_client()
+    await use_ai_request(db, coach.id, ASSISTANT, locale)
     deadline = Deadline()
 
     system = _build_system_prompt(locale)

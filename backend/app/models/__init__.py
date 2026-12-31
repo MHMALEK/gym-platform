@@ -7,6 +7,7 @@ from app.models.client_device_token import ClientDeviceToken
 from app.models.client_subscription import ClientSubscription
 from app.models.client_workout_session import ClientWorkoutSession
 from app.models.coach import Coach
+from app.models.coach_ai_usage import CoachAIUsage
 from app.models.coach_api_key import CoachApiKey
 from app.models.coach_device_token import CoachDeviceToken
 from app.models.exercise import Exercise, ExerciseVideoLink
@@ -34,6 +35,7 @@ __all__ = [
     "ClientSubscription",
     "ClientWorkoutSession",
     "Coach",
+    "CoachAIUsage",
     "CoachApiKey",
     "CoachDeviceToken",
     "Exercise",

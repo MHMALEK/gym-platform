@@ -145,6 +145,9 @@ class Settings(BaseSettings):
     ai_chat_max_rounds: int = 4
     ai_coach_chat_max_messages: int = 32
     ai_coach_chat_max_chars: int = 48_000
+    # Paid AI requests per coach per UTC day (services/ai_usage.py). 0 = no limit.
+    ai_daily_request_limit: int = 50  # assistant chat + plan drafts
+    ai_daily_digest_limit: int = 20  # then the dashboard shows the rule-based digest
 
     @property
     def is_production(self) -> bool:
