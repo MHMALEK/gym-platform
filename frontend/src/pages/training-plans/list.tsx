@@ -82,7 +82,7 @@ export function TrainingPlanList() {
         <Stack direction="row" flexWrap="wrap" gap={0.5} alignItems="center">
           <Button
             component={Link}
-            to={trainingPlanPreviewPath(row.id)}
+            to={trainingPlanPreviewPath(String(row.id))}
             variant="outlined"
             size="small"
             sx={{ textTransform: "none" }}

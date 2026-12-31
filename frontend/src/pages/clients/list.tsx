@@ -338,7 +338,7 @@ export function ClientList() {
             </MuiLink>
             <MuiLink
               component={Link}
-              to={clientPlanViewerPath(row.id)}
+              to={clientPlanViewerPath(String(row.id))}
               variant="body2"
               sx={{
                 color: "primary.main",

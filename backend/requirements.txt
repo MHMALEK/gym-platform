@@ -12,5 +12,5 @@ python-multipart>=0.0.17
 httpx>=0.29.0
 fpdf2>=2.8.0
 uharfbuzz>=0.50.0
-openai>=3.66.0
+openai>=3.76.1
 nh3>=0.2.18

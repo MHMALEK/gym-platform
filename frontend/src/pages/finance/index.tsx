@@ -237,7 +237,7 @@ export function FinancePage() {
                     <CartesianGrid strokeDasharray="3 3" vertical={false} />
                     <XAxis dataKey="month" tick={{ fontSize: 11 }} />
                     <YAxis tick={{ fontSize: 11 }} width={64} />
-                    <Tooltip formatter={(v: number | undefined) => money(v ?? 0, activeCurrency ?? "USD")} />
+                    <Tooltip formatter={(v) => money(Number(v ?? 0), activeCurrency ?? "USD")} />
                     <Legend />
                     <Bar dataKey="invoiced" name={t("finance.invoiced")} fill="#8c8c8c" radius={[3, 3, 0, 0]} />
                     <Bar dataKey="collected" name={t("finance.collected")} fill="#2e7d32" radius={[3, 3, 0, 0]} />
