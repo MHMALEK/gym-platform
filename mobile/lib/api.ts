@@ -33,9 +33,21 @@ export class ApiError extends Error {
   }
 }
 
+/** FastAPI errors look like {"detail": "text"} or {"detail": {"code", "message"}}. */
+function errorDetail(body: string): string | null {
+  try {
+    const detail = (JSON.parse(body) as { detail?: unknown }).detail;
+    if (typeof detail === "string") return detail;
+    const message = (detail as { message?: unknown } | null | undefined)?.message;
+    return typeof message === "string" ? message : null;
+  } catch {
+    return null;
+  }
+}
+
 async function parseErr(res: Response): Promise<never> {
   const t = (await res.text()).trim();
-  throw new ApiError(t || res.statusText || `HTTP ${res.status}`, res.status);
+  throw new ApiError(errorDetail(t) || t || res.statusText || `HTTP ${res.status}`, res.status);
 }
 
 export async function authHeadersJson(): Promise<HeadersInit> {

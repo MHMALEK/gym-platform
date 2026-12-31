@@ -7,20 +7,18 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import {
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut as firebaseSignOut,
-} from "firebase/auth";
+import { AppState } from "react-native";
 
 import {
+  ApiError,
   apiClientBootstrap,
+  apiCoachPreview,
   apiGetClientMe,
   type ClientMe,
 } from "../lib/api";
-import { DEV_CLIENT_TOKEN, devAuthEnabled, devInviteCode } from "../lib/config";
-import { getFirebaseAuth } from "../lib/firebase";
-import { clearAccessToken, getAccessToken, setAccessToken } from "../lib/token";
+import { DEV_CLIENT_TOKEN, devAuthEnabled, devInviteCode, webAppUrl } from "../lib/config";
+import { getSupabase, requireSupabase } from "../lib/supabase";
+import { clearDevToken, clearSession, getAccessToken, setDevToken } from "../lib/token";
 
 type AuthContextValue = {
   ready: boolean;
@@ -29,19 +27,21 @@ type AuthContextValue = {
   refreshMe: () => Promise<void>;
   signInWithPassword: (email: string, password: string) => Promise<void>;
   signInDev: (inviteCode?: string) => Promise<void>;
-  register: (email: string, password: string, name: string, inviteCode: string) => Promise<void>;
+  /** Resolves to "confirm-email" when the address must be confirmed before signing in. */
+  register: (
+    email: string,
+    password: string,
+    name: string,
+    inviteCode: string,
+  ) => Promise<"signed-in" | "confirm-email">;
   signOut: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-async function validateClientSession(): Promise<boolean> {
-  try {
-    await apiGetClientMe();
-    return true;
-  } catch {
-    return false;
-  }
+function metadataString(meta: Record<string, unknown> | undefined, key: string): string | undefined {
+  const v = meta?.[key];
+  return typeof v === "string" && v.trim() ? v.trim() : undefined;
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -66,33 +66,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     (async () => {
       let t = await getAccessToken();
-      const auth = getFirebaseAuth();
-      if (!t && auth?.currentUser) {
-        try {
-          t = await auth.currentUser.getIdToken();
-          await setAccessToken(t);
-        } catch {
-          t = null;
-        }
-      }
+      let profile: ClientMe | null = null;
       if (t) {
-        const ok = await validateClientSession();
-        if (!ok) {
-          await clearAccessToken();
-          t = null;
+        try {
+          profile = await apiGetClientMe();
+        } catch (e) {
+          // Only a refusal ends the session; being offline must not sign the user out.
+          if (e instanceof ApiError && (e.status === 401 || e.status === 403)) {
+            await clearSession();
+            t = null;
+          }
         }
       }
       if (cancelled) return;
       setToken(t);
-      if (t) {
-        try {
-          setMe(await apiGetClientMe());
-        } catch {
-          setMe(null);
-        }
-      } else {
-        setMe(null);
-      }
+      setMe(profile);
       setReady(true);
     })();
     return () => {
@@ -100,19 +88,55 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const signInWithPassword = useCallback(async (email: string, password: string) => {
-    const auth = getFirebaseAuth();
-    if (!auth) throw new Error("Firebase is not configured (set EXPO_PUBLIC_FIREBASE_* env).");
-    const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
-    const t = await cred.user.getIdToken();
-    await setAccessToken(t);
-    await apiClientBootstrap({});
-    setToken(t);
-    setMe(await apiGetClientMe());
+  useEffect(() => {
+    const sub = getSupabase()?.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT") {
+        setToken(null);
+        setMe(null);
+      } else if (event === "TOKEN_REFRESHED" && session) {
+        setToken(session.access_token);
+      }
+    });
+    return () => sub?.data.subscription.unsubscribe();
   }, []);
 
+  // Signed in but the profile didn't load (e.g. started offline): try again when the app is reopened.
+  useEffect(() => {
+    if (!token || me) return;
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state === "active") void refreshMe();
+    });
+    return () => sub.remove();
+  }, [token, me, refreshMe]);
+
+  /** Link the signed-in user to their coach; undo the sign-in if the API refuses. */
+  const enter = useCallback(async (body: { invite_code?: string; name?: string }) => {
+    try {
+      await apiClientBootstrap(body);
+      const profile = await apiGetClientMe();
+      setMe(profile);
+      setToken(await getAccessToken());
+    } catch (e) {
+      await clearSession();
+      throw e;
+    }
+  }, []);
+
+  const signInWithPassword = useCallback(
+    async (email: string, password: string) => {
+      const { data, error } = await requireSupabase().auth.signInWithPassword({ email: email.trim(), password });
+      if (error) throw error;
+      await clearDevToken();
+      // The first sign-in after confirming the email still has to join the coach; the
+      // invite code was kept in the user's metadata at sign-up.
+      const meta = data.user.user_metadata;
+      await enter({ invite_code: metadataString(meta, "invite_code"), name: metadataString(meta, "full_name") });
+    },
+    [enter],
+  );
+
   const signInDev = useCallback(async (inviteCode?: string) => {
-    await setAccessToken(DEV_CLIENT_TOKEN);
+    await setDevToken(DEV_CLIENT_TOKEN);
     const code = (inviteCode ?? devInviteCode()).trim();
     await apiClientBootstrap(code ? { invite_code: code } : {});
     setToken(DEV_CLIENT_TOKEN);
@@ -126,34 +150,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         throw new Error("Coach invite code is required.");
       }
       if (devAuthEnabled()) {
-        await setAccessToken(DEV_CLIENT_TOKEN);
+        await setDevToken(DEV_CLIENT_TOKEN);
         await apiClientBootstrap({ invite_code: code || undefined, name: name.trim() || undefined });
         setToken(DEV_CLIENT_TOKEN);
         setMe(await apiGetClientMe());
-        return;
+        return "signed-in" as const;
       }
-      const auth = getFirebaseAuth();
-      if (!auth) throw new Error("Firebase is not configured.");
-      const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
-      const t = await cred.user.getIdToken();
-      await setAccessToken(t);
-      await apiClientBootstrap({ invite_code: code, name: name.trim() || undefined });
-      setToken(t);
-      setMe(await apiGetClientMe());
+      const sb = requireSupabase();
+      // Check the code first: an account created with a wrong code could never join a coach.
+      await apiCoachPreview(code);
+      const fullName = name.trim();
+      const { data, error } = await sb.auth.signUp({
+        email: email.trim(),
+        password,
+        options: {
+          emailRedirectTo: `${webAppUrl()}/client/login?confirmed=1`,
+          data: { invite_code: code, ...(fullName ? { full_name: fullName } : {}) },
+        },
+      });
+      if (error) throw error;
+      if (!data.session) return "confirm-email" as const;
+      await enter({ invite_code: code, name: fullName || undefined });
+      return "signed-in" as const;
     },
-    [],
+    [enter],
   );
 
   const signOut = useCallback(async () => {
-    const auth = getFirebaseAuth();
-    if (auth?.currentUser) {
-      try {
-        await firebaseSignOut(auth);
-      } catch {
-        /* ignore */
-      }
-    }
-    await clearAccessToken();
+    await clearSession();
     setToken(null);
     setMe(null);
   }, []);

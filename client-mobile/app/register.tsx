@@ -30,7 +30,12 @@ export default function RegisterScreen() {
     }
     setBusy(true);
     try {
-      await register(email, password, name, inviteCode);
+      const result = await register(email, password, name, inviteCode);
+      if (result === "confirm-email") {
+        Alert.alert("Check your email", "Confirm your email address, then sign in to join your coach.");
+        router.replace("/login");
+        return;
+      }
       router.replace("/(tabs)/home");
     } catch (e) {
       Alert.alert("Sign up failed", e instanceof Error ? e.message : String(e));
