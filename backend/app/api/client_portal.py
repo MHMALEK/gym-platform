@@ -1,12 +1,17 @@
-from fastapi import APIRouter, HTTPException, Query, Response
+from typing import Annotated
+
+from fastapi import APIRouter, File, Form, HTTPException, Query, Response, UploadFile
 from sqlalchemy import func, select
 
 from app.api.deps import ActiveClient, CurrentClient, DbSession, client_access
+from app.api.payments import start_payment_response
+from app.models.client import Client
 from app.models.client_coaching_plan import ClientCoachingPlan
 from app.models.coach import Coach
 from app.models.invoice import Invoice
-from app.schemas.auth_session import ClientMeRead, ClientPortalInvoiceRead
+from app.schemas.auth_session import ClientMeRead, ClientMeUpdate, ClientPortalInvoiceRead
 from app.schemas.client import ClientCoachingPlanRead
+from app.schemas.invoice import StartPaymentResponse
 from app.schemas.client_chat import ChatMessageCreate, ChatMessageListResponse, ChatMessagePostResponse, ChatMessageRead
 from app.services.client_chat import (
     CHAT_MESSAGE_MAX_LEN,
@@ -18,6 +23,9 @@ from app.services.client_chat import (
 from app.services.client_workout import coaching_plan_read
 from app.services.client_feed import build_client_promotions, build_client_reminders
 from app.services.invoice_pdf import render_invoice_pdf
+from app.services.invoice_rules import unpaid_invoice_statuses
+from app.services.online_payments import can_pay_online, live_payment_state, sync_invoice
+from app.services.payment_providers import ProviderError
 from app.schemas.client_feed import ClientPromotionListResponse, ClientReminderListResponse
 from app.schemas.client_training import (
     ClientWorkoutSessionCreate,
@@ -26,6 +34,16 @@ from app.schemas.client_training import (
     ClientWorkoutSessionUpdate,
     WorkoutEntryLog,
 )
+from app.schemas.client_progress import (
+    ClientProgressRead,
+    PastDate,
+    PhotoPose,
+    ProgressEntryCreate,
+    ProgressEntryRead,
+    ProgressEntryUpdate,
+    ProgressPhotoRead,
+)
+from app.services import client_progress, private_photos
 from app.services.client_training import (
     create_client_session,
     entries_from_plan_items,
@@ -42,7 +60,19 @@ async def _coaching_plan_read(db: DbSession, client_id: int) -> ClientCoachingPl
     return await coaching_plan_read(db, result.scalar_one_or_none())
 
 
-def _client_invoice_read(inv: Invoice) -> ClientPortalInvoiceRead:
+async def _coach_of(db: DbSession, client: Client) -> Coach:
+    return (await db.execute(select(Coach).where(Coach.id == client.coach_id))).scalar_one()
+
+
+async def _own_invoice(db: DbSession, client: Client, invoice_id: int) -> Invoice:
+    result = await db.execute(select(Invoice).where(Invoice.id == invoice_id, Invoice.client_id == client.id))
+    inv = result.scalar_one_or_none()
+    if not inv:
+        raise HTTPException(status_code=404, detail="Invoice not found")
+    return inv
+
+
+def _client_invoice_read(inv: Invoice, coach: Coach, online_payment: str | None = None) -> ClientPortalInvoiceRead:
     return ClientPortalInvoiceRead(
         id=inv.id,
         reference=inv.reference,
@@ -55,13 +85,14 @@ def _client_invoice_read(inv: Invoice) -> ClientPortalInvoiceRead:
         notes=inv.notes,
         paid_at=inv.paid_at,
         payment_method=inv.payment_method if inv.status == "paid" else None,
+        can_pay_online=can_pay_online(inv, coach),
+        online_payment=online_payment,
         created_at=inv.created_at,
         updated_at=inv.updated_at,
     )
 
 
-@router.get("/me", response_model=ClientMeRead)
-async def read_client_me(client: CurrentClient, db: DbSession):
+async def _me_read(db: DbSession, client: Client) -> ClientMeRead:
     coach_result = await db.execute(select(Coach).where(Coach.id == client.coach_id))
     coach = coach_result.scalar_one()
     access = client_access(client, coach)
@@ -76,9 +107,29 @@ async def read_client_me(client: CurrentClient, db: DbSession):
         coach_payment_instructions=coach.payment_instructions,
         status=client.status,
         account_status=client.account_status,
+        phone=client.phone,
+        height_cm=client.height_cm,
+        weight_kg=client.weight_kg,
+        goal=client.goal,
         access=access,
         coaching_plan=coaching_plan,
     )
+
+
+@router.get("/me", response_model=ClientMeRead)
+async def read_client_me(client: CurrentClient, db: DbSession):
+    return await _me_read(db, client)
+
+
+@router.patch("/me", response_model=ClientMeRead)
+async def update_client_me(body: ClientMeUpdate, client: ActiveClient, db: DbSession):
+    data = body.model_dump(exclude_unset=True)
+    if "name" in data and data["name"] is None:
+        raise HTTPException(status_code=422, detail="Name is required")
+    for k, v in data.items():
+        setattr(client, k, v)
+    await db.commit()
+    return await _me_read(db, client)
 
 
 @router.get("/invoices", response_model=dict)
@@ -101,8 +152,9 @@ async def list_client_invoices(
         .limit(limit)
     )
     rows = result.scalars().all()
+    coach = await _coach_of(db, client)
     return {
-        "items": [_client_invoice_read(x) for x in rows],
+        "items": [_client_invoice_read(x, coach) for x in rows],
         "total": total,
         "limit": limit,
         "offset": offset,
@@ -111,13 +163,27 @@ async def list_client_invoices(
 
 @router.get("/invoices/{invoice_id}", response_model=ClientPortalInvoiceRead)
 async def get_client_invoice(invoice_id: int, client: ActiveClient, db: DbSession):
-    result = await db.execute(
-        select(Invoice).where(Invoice.id == invoice_id, Invoice.client_id == client.id)
-    )
-    inv = result.scalar_one_or_none()
-    if not inv:
-        raise HTTPException(status_code=404, detail="Invoice not found")
-    return _client_invoice_read(inv)
+    inv = await _own_invoice(db, client, invoice_id)
+    pending = await live_payment_state(db, inv.id) if inv.status in unpaid_invoice_statuses() else None
+    return _client_invoice_read(inv, await _coach_of(db, client), pending)
+
+
+@router.post("/invoices/{invoice_id}/pay", response_model=StartPaymentResponse)
+async def pay_client_invoice(invoice_id: int, client: ActiveClient, db: DbSession):
+    """Start (or continue) an online payment. The payer then goes to ``checkout_url``."""
+    inv = await _own_invoice(db, client, invoice_id)
+    return await start_payment_response(db, inv.id, await _coach_of(db, client))
+
+
+@router.post("/invoices/{invoice_id}/sync-payment", response_model=ClientPortalInvoiceRead)
+async def sync_client_invoice_payment(invoice_id: int, client: ActiveClient, db: DbSession):
+    """Ask the provider what became of a started payment (used when the payer comes back)."""
+    inv = await _own_invoice(db, client, invoice_id)
+    try:
+        await sync_invoice(db, inv.id)
+    except ProviderError as e:
+        raise HTTPException(status_code=502, detail="The payment provider can't be reached right now") from e
+    return await get_client_invoice(invoice_id, client, db)
 
 
 @router.get("/invoices/{invoice_id}/pdf")
@@ -198,6 +264,48 @@ async def patch_training_session(
     if not row:
         raise HTTPException(status_code=404, detail="Session not found")
     return await update_client_session(db, row, body)
+
+
+@router.get("/progress", response_model=ClientProgressRead)
+async def get_progress(client: ActiveClient, db: DbSession):
+    return await client_progress.read_progress(db, client.id)
+
+
+@router.post("/progress/entries", response_model=ProgressEntryRead, status_code=201)
+async def create_progress_entry(body: ProgressEntryCreate, client: ActiveClient, db: DbSession):
+    return await client_progress.create_entry(db, client, body)
+
+
+@router.patch("/progress/entries/{entry_id}", response_model=ProgressEntryRead)
+async def update_progress_entry(entry_id: int, body: ProgressEntryUpdate, client: ActiveClient, db: DbSession):
+    return await client_progress.update_entry(db, client, entry_id, body)
+
+
+@router.delete("/progress/entries/{entry_id}", status_code=204)
+async def delete_progress_entry(entry_id: int, client: ActiveClient, db: DbSession):
+    await client_progress.delete_entry(db, client, entry_id)
+
+
+@router.post("/progress/photos", response_model=ProgressPhotoRead, status_code=201)
+async def upload_progress_photo(
+    client: ActiveClient,
+    db: DbSession,
+    taken_on: Annotated[PastDate, Form()],
+    pose: Annotated[PhotoPose, Form()] = "front",
+    file: UploadFile = File(...),
+):
+    data = await file.read(private_photos.MAX_UPLOAD_BYTES + 1)
+    return await client_progress.add_photo(db, client, data, taken_on, pose)
+
+
+@router.get("/progress/photos/{photo_id}/image")
+async def get_progress_photo_image(photo_id: int, client: ActiveClient, db: DbSession):
+    return await client_progress.photo_response(db, client.id, photo_id)
+
+
+@router.delete("/progress/photos/{photo_id}", status_code=204)
+async def delete_progress_photo(photo_id: int, client: ActiveClient, db: DbSession):
+    await client_progress.delete_photo(db, client.id, photo_id)
 
 
 @router.get("/messages", response_model=ChatMessageListResponse)

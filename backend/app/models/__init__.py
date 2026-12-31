@@ -2,6 +2,7 @@ from app.models.base import Base
 from app.models.chat_thread import ChatMessage, ChatThread
 from app.models.client import Client
 from app.models.client_coaching_plan import ClientCoachingPlan
+from app.models.client_progress import ClientProgressEntry, ClientProgressPhoto
 from app.models.client_subscription import ClientSubscription
 from app.models.client_workout_session import ClientWorkoutSession
 from app.models.coach import Coach
@@ -15,6 +16,7 @@ from app.models.coach_invoice_sequence import CoachInvoiceSequence
 from app.models.invoice import Invoice
 from app.models.media_asset import ExerciseMedia, MediaAsset
 from app.models.nutrition_template import NutritionTemplate
+from app.models.payment_checkout import PaymentCheckout
 from app.models.plan_template import PlanTemplate
 from app.models.training_plan import TrainingPlan
 from app.models.training_plan_item import TrainingPlanItem
@@ -25,6 +27,8 @@ __all__ = [
     "ChatThread",
     "Client",
     "ClientCoachingPlan",
+    "ClientProgressEntry",
+    "ClientProgressPhoto",
     "ClientSubscription",
     "ClientWorkoutSession",
     "Coach",
@@ -40,6 +44,7 @@ __all__ = [
     "Invoice",
     "MediaAsset",
     "NutritionTemplate",
+    "PaymentCheckout",
     "PlanTemplate",
     "TrainingPlan",
     "TrainingPlanItem",

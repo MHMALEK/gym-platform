@@ -27,7 +27,7 @@ class Invoice(Base, TimestampMixin):
         ForeignKey("client_subscriptions.id", ondelete="SET NULL"), nullable=True, index=True
     )
     reference: Mapped[str | None] = mapped_column(String(128), nullable=True)
-    amount: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    amount: Mapped[Decimal | None] = mapped_column(Numeric(14, 2), nullable=True)
     currency: Mapped[str] = mapped_column(String(8), default="USD", nullable=False)
     due_date: Mapped[date | None] = mapped_column(Date, nullable=True)
     invoice_period_start: Mapped[date | None] = mapped_column(Date, nullable=True)
@@ -37,7 +37,7 @@ class Invoice(Base, TimestampMixin):
     internal_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     paid_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     payment_provider: Mapped[str | None] = mapped_column(String(64), nullable=True)
-    # How the coach was paid when recorded by hand: cash, bank_transfer, card_in_person, other.
+    # Recorded by hand: cash, bank_transfer, card_in_person, other. Set by the app: online.
     payment_method: Mapped[str | None] = mapped_column(String(32), nullable=True)
     payment_reference: Mapped[str | None] = mapped_column(String(128), nullable=True)
     payment_note: Mapped[str | None] = mapped_column(Text, nullable=True)

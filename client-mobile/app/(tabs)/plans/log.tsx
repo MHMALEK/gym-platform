@@ -1,5 +1,5 @@
-import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useEffect, useMemo, useState } from "react";
 import { Alert, StyleSheet, Text, TextInput, View } from "react-native";
 
 import { LogExerciseCard } from "@/components/training/LogExerciseCard";
@@ -10,7 +10,9 @@ import { Screen } from "@/components/ui/Screen";
 import { colors, spacing, typography } from "@/constants/theme";
 import { useAuth } from "@/contexts/AuthContext";
 import { apiCreateTrainingSession } from "@/lib/api";
+import { programDays } from "@/lib/programDays";
 import { buildEntriesFromPlanItems, type WorkoutEntryLog } from "@/lib/trainingLog";
+import { rememberLoggedDay, useNextProgramDay } from "@/lib/useNextProgramDay";
 
 export default function LogWorkoutScreen() {
   const router = useRouter();
@@ -20,11 +22,19 @@ export default function LogWorkoutScreen() {
   const [saving, setSaving] = useState(false);
   const [ready, setReady] = useState(false);
 
+  const plan = me?.coaching_plan;
+  const days = useMemo(() => (plan ? programDays(plan) : []), [plan]);
+  const multiDay = days.length > 1;
+  const { day: dayParam } = useLocalSearchParams<{ day?: string }>();
+  const nextDay = useNextProgramDay(me?.id, days);
+  // The home screen opens this without a day: log the next one in the program.
+  const day = dayParam != null && days[Number(dayParam)] ? days[Number(dayParam)] : nextDay != null ? days[nextDay] : undefined;
+
   useEffect(() => {
-    const items = me?.coaching_plan?.workout_items ?? [];
-    setEntries(buildEntriesFromPlanItems(items));
+    if (me && !day) return;
+    setEntries(buildEntriesFromPlanItems(day?.items ?? []));
     setReady(true);
-  }, [me?.coaching_plan?.workout_items]);
+  }, [me, day]);
 
   const onSave = async () => {
     if (entries.length === 0) {
@@ -36,8 +46,10 @@ export default function LogWorkoutScreen() {
       await apiCreateTrainingSession({
         entries,
         notes: notes.trim() || null,
+        title: multiDay ? day?.title : null,
         complete: true,
       });
+      if (me && day && multiDay) await rememberLoggedDay(me.id, day.index);
       router.replace("/(tabs)/plans/history");
     } catch (e) {
       Alert.alert("Save failed", e instanceof Error ? e.message : String(e));
@@ -54,7 +66,9 @@ export default function LogWorkoutScreen() {
         <EmptyState
           icon="barbell-outline"
           title="No exercises to log"
-          message="Ask your coach to assign a workout plan first."
+          message={
+            multiDay ? "This day has no exercises." : "Ask your coach to assign a workout plan first."
+          }
         />
         <Button label="Back to plan" variant="secondary" onPress={() => router.back()} />
       </Screen>
@@ -65,6 +79,7 @@ export default function LogWorkoutScreen() {
 
   return (
     <Screen safe={false} contentContainerStyle={styles.scroll}>
+      {multiDay && day ? <Text style={styles.dayTitle}>{day.title}</Text> : null}
       <View style={styles.progress}>
         <Text style={styles.progressText}>
           {done}/{entries.length} exercises completed
@@ -96,6 +111,7 @@ export default function LogWorkoutScreen() {
 
 const styles = StyleSheet.create({
   scroll: { padding: spacing.md, paddingBottom: spacing.xxl },
+  dayTitle: { ...typography.title, marginBottom: spacing.md },
   progress: {
     backgroundColor: colors.primaryLight,
     borderRadius: 12,

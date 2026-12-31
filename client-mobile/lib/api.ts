@@ -32,9 +32,21 @@ async function apiFetch(url: string, init?: RequestInit): Promise<Response> {
   }
 }
 
+/** FastAPI errors look like {"detail": "text"} or {"detail": {"code", "message"}}. */
+function errorDetail(body: string): string | null {
+  try {
+    const detail = (JSON.parse(body) as { detail?: unknown }).detail;
+    if (typeof detail === "string") return detail;
+    const message = (detail as { message?: unknown } | null | undefined)?.message;
+    return typeof message === "string" ? message : null;
+  } catch {
+    return null;
+  }
+}
+
 async function parseErr(res: Response): Promise<never> {
   const t = (await res.text()).trim();
-  throw new ApiError(t || res.statusText || `HTTP ${res.status}`, res.status);
+  throw new ApiError(errorDetail(t) || t || res.statusText || `HTTP ${res.status}`, res.status);
 }
 
 export async function authHeadersJson(): Promise<HeadersInit> {
@@ -53,11 +65,14 @@ export async function authBearerHeaders(): Promise<HeadersInit> {
 
 export type ClientWorkoutItem = {
   exercise_id: number;
+  day_index?: number;
   exercise_name?: string | null;
   sets?: number | null;
   reps?: number | null;
   weight_kg?: number | null;
   notes?: string | null;
+  row_type?: string | null;
+  exercise_instance_id?: string | null;
 };
 
 export type DietMeal = {
@@ -73,6 +88,7 @@ export type ClientCoachingPlan = {
   diet_plan: string | null;
   diet_meals: DietMeal[];
   workout_items: ClientWorkoutItem[];
+  workout_days?: { title: string; notes?: string | null }[];
   updated_at: string | null;
 };
 
@@ -106,6 +122,13 @@ export type ClientChatMessage = {
   body: string;
   created_at: string;
 };
+
+/** Public lookup; throws if no coach has this invite code. */
+export async function apiCoachPreview(inviteCode: string): Promise<void> {
+  const res = await apiFetch(`${apiPrefix()}/auth/coach-preview/${encodeURIComponent(inviteCode)}`);
+  if (res.status === 404) throw new ApiError("That invite code is not valid. Check it with your coach.", 404);
+  if (!res.ok) await parseErr(res);
+}
 
 export async function apiClientBootstrap(body: {
   invite_code?: string;
@@ -249,6 +272,7 @@ export async function apiGetTrainingSession(id: number): Promise<import("@/lib/t
 export async function apiCreateTrainingSession(body: {
   entries: import("@/lib/trainingLog").WorkoutEntryLog[];
   notes?: string | null;
+  title?: string | null;
   complete?: boolean;
 }): Promise<import("@/lib/trainingLog").ClientWorkoutSession> {
   const res = await apiFetch(`${apiPrefix()}/client/training/sessions`, {

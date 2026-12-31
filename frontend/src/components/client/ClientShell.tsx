@@ -1,3 +1,4 @@
+import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
 import LogoutIcon from "@mui/icons-material/Logout";
 import PauseCircleOutlineIcon from "@mui/icons-material/PauseCircleOutline";
 import Button from "@mui/material/Button";
@@ -9,11 +10,11 @@ import IconButton from "@mui/material/IconButton";
 import Paper from "@mui/material/Paper";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
-import { ClipboardList, FileText, Home, MessageCircle } from "lucide-react";
+import { ClipboardList, FileText, Home, MessageCircle, TrendingUp } from "lucide-react";
 import { useLogout } from "@refinedev/core";
 import { type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Link as RouterLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 
 import { ClientMeProvider, useClientMe } from "../../contexts/ClientMeContext";
 
@@ -29,6 +30,8 @@ function ClientShellInner({ children }: { children?: ReactNode }) {
     if (p.startsWith("/client/messages")) return "messages";
     if (p.startsWith("/client/plans")) return "plans";
     if (p.startsWith("/client/invoices")) return "invoices";
+    if (p.startsWith("/client/progress")) return "progress";
+    if (p.startsWith("/client/profile")) return false;
     return "home";
   })();
 
@@ -49,6 +52,16 @@ function ClientShellInner({ children }: { children?: ReactNode }) {
               {me?.name}
             </Typography>
           </Box>
+          {me?.access === "active" ? (
+            <IconButton
+              component={RouterLink}
+              to="/client/profile"
+              aria-label={t("clientProfile.title")}
+              size="small"
+            >
+              <AccountCircleOutlinedIcon fontSize="small" />
+            </IconButton>
+          ) : null}
           <IconButton
             aria-label={t("clientPortal.signOut")}
             onClick={() => logout()}
@@ -111,6 +124,7 @@ function ClientShellInner({ children }: { children?: ReactNode }) {
               value={navValue}
               onChange={(_, value: string) => {
                 if (value === "home") navigate("/client");
+                if (value === "progress") navigate("/client/progress");
                 if (value === "messages") navigate("/client/messages");
                 if (value === "plans") navigate("/client/plans/workout");
                 if (value === "invoices") navigate("/client/invoices");
@@ -125,6 +139,11 @@ function ClientShellInner({ children }: { children?: ReactNode }) {
                 label={t("clientPortal.nav.plans")}
                 value="plans"
                 icon={<ClipboardList size={20} strokeWidth={2} />}
+              />
+              <BottomNavigationAction
+                label={t("clientPortal.nav.progress")}
+                value="progress"
+                icon={<TrendingUp size={20} strokeWidth={2} />}
               />
               <BottomNavigationAction
                 label={t("clientPortal.nav.messages")}

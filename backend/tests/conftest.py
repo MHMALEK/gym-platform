@@ -29,6 +29,7 @@ os.environ.update(
         "DATABASE_URL": f"sqlite+aiosqlite:///{(_TMP / 'test.db').as_posix()}",
         "DEV_BYPASS_AUTH": "false",
         "MEDIA_UPLOAD_DIR": str(_TMP / "uploads"),
+        "PRIVATE_UPLOAD_DIR": str(_TMP / "private"),
         "OPENAI_API_KEY": "",
         "BILLING_CRON_SECRET": "",
         "CORS_ORIGINS": "http://testserver",

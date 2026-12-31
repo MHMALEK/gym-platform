@@ -15,6 +15,7 @@ export type TrainingPlanItem = {
   id: number;
   training_plan_id: number;
   exercise_id: number;
+  day_index?: number;
   sort_order: number;
   sets?: number | null;
   reps?: number | null;
@@ -35,8 +36,38 @@ export type TrainingPlanItem = {
 };
 
 export type TrainingPlanRead = TrainingPlanSummary & {
+  days?: { title: string; notes?: string | null }[];
   items: TrainingPlanItem[];
 };
+
+export type PlanExercise = { head: TrainingPlanItem; setRows: TrainingPlanItem[] };
+
+export type PlanDay = { index: number; title: string; notes: string | null; exercises: PlanExercise[] };
+
+/** The plan split into training days, with set rows grouped under their exercise. */
+export function planDays(plan: TrainingPlanRead): PlanDay[] {
+  const meta = plan.days ?? [];
+  const items = [...plan.items].sort((a, b) => a.sort_order - b.sort_order);
+  const count = Math.max(meta.length, ...items.map((it) => (it.day_index ?? 0) + 1), 1);
+  return Array.from({ length: count }, (_, index) => {
+    const exercises: PlanExercise[] = [];
+    for (const item of items) {
+      if ((item.day_index ?? 0) !== index) continue;
+      const last = exercises[exercises.length - 1];
+      if (item.row_type === "set" && last && item.exercise_instance_id === last.head.exercise_instance_id) {
+        last.setRows.push(item);
+      } else {
+        exercises.push({ head: item, setRows: [] });
+      }
+    }
+    return {
+      index,
+      title: meta[index]?.title?.trim() || `Day ${index + 1}`,
+      notes: meta[index]?.notes?.trim() || null,
+      exercises,
+    };
+  });
+}
 
 export type ClientCoachingPlan = {
   workout_plan?: string | null;

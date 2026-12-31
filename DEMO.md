@@ -205,7 +205,7 @@ Not included out of the box:
 
 - Hosted deployment (Docker / CI) — run locally or set up hosting manually
 - Demo seed script — data is created manually
-- Online payments — manual “mark paid” + PDF only
+- Online payments — off in the demo; needs provider keys (see `docs/operations.md`)
 - Coach view of client training logs — clients log; coaches don’t see history yet in UI
 
 ## Quick reference URLs

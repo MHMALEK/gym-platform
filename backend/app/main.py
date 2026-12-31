@@ -26,6 +26,7 @@ from app.api import (
     me,
     media,
     nutrition_templates,
+    payments,
     plan_templates,
     public_site,
     training_plans,
@@ -81,6 +82,7 @@ app.include_router(demo.router, prefix=v1)
 app.include_router(invoices.router, prefix=v1)
 app.include_router(finance.router, prefix=v1)
 app.include_router(billing.router, prefix=v1)
+app.include_router(payments.router, prefix=v1)
 app.include_router(plan_templates.router, prefix=v1)
 
 if _serve_local_uploads:

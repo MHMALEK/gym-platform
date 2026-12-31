@@ -12,7 +12,7 @@ Open the app, choose **Coach login** and sign up with the email address you were
 
 ## 3. Clients
 
-Clients who sign up through your page or with your invite code appear under **Clients**. You can also add a client yourself and send them your invite code (shown on **My website**). Open a client to see their profile, plan, workout history, invoices and messages.
+Clients who sign up through your page or with your invite code appear under **Clients**. You can also add a client yourself and send them your invite code (shown on **My website**). Open a client to see their profile, plan, progress (weight, measurements and private photos they logged), invoices and messages.
 
 ## 4. Plans
 
@@ -23,7 +23,7 @@ Clients who sign up through your page or with your invite code appear under **Cl
 
 ## 5. Invoices and payments
 
-Create an invoice from a client or from their membership. Clients see it in their portal and can download the PDF. When they pay, open the invoice and **Record payment**. **Accounting** shows what is paid, pending and overdue. Memberships with auto-renew create the next invoice by themselves.
+Create an invoice from a client or from their membership. Clients see it in their portal and can download the PDF. If online payment is set up for you, clients can pay from the invoice and it is marked paid by itself. When they pay you directly, open the invoice and **Record payment**. To refund an online payment, do it in your Stripe or ZarinPal account, then **Mark unpaid** on the invoice. **Accounting** shows what is paid, pending and overdue. Memberships with auto-renew create the next invoice by themselves.
 
 ## 6. AI assistant
 
@@ -34,7 +34,7 @@ Create an invoice from a client or from their membership. Clients see it in thei
 
 ## 7. What clients see
 
-Clients sign in at the client portal (or add it to their phone's home screen). They see their plan for today, log workouts, read and reply to messages, and see their invoices.
+Clients sign in at the client portal (or add it to their phone's home screen). They see their plan for today, log workouts, track weight, measurements and private progress photos, edit their own profile, read and reply to messages, and see their invoices.
 
 ## Help
 

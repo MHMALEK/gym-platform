@@ -98,6 +98,8 @@ class InvoiceRead(ORMBase):
 
 
 class StartPaymentResponse(BaseModel):
-    checkout_url: str | None
-    status: str
+    # "redirect": send the payer to checkout_url. "processing": already paid, the bank is still
+    # settling it. "paid": nothing left to pay.
+    status: Literal["redirect", "processing", "paid"]
+    checkout_url: str | None = None
     invoice_id: int

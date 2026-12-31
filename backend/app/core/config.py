@@ -60,6 +60,8 @@ class Settings(BaseSettings):
     # Server-side only. Enables Supabase Storage for media (signed direct uploads).
     supabase_service_role_key: str = ""
     supabase_storage_bucket: str = "media"
+    # Private bucket for clients' progress photos; only the API reads it.
+    supabase_private_bucket: str = "client-photos"
     # Public demo only: migrate + seed a SQLite database on startup (see services/demo_bootstrap.py).
     demo_auto_seed: bool = False
 
@@ -89,14 +91,29 @@ class Settings(BaseSettings):
     billing_cron_secret: str = ""
     cron_secret: str = ""
 
+    # --- Online invoice payments (services/online_payments.py). Off until all of these are set. ---
+    # Where clients open the web app, e.g. https://app.example.com. Providers send them back here.
+    public_app_url: str = ""
+    # Comma-separated coach emails whose clients may pay online. All payments go to the single
+    # provider account below, so list only the coach who owns it.
+    online_payment_coach_emails: str = ""
+    # Every currency except rial and toman.
+    stripe_secret_key: str = ""
+    stripe_webhook_secret: str = ""
+    # IRR and IRT invoices.
+    zarinpal_merchant_id: str = ""
+    zarinpal_sandbox: bool = False
+
     # Local media uploads (multipart POST /media/upload). Use object storage + register in production if preferred.
     media_upload_dir: Path = _BACKEND_ROOT / "uploads"
+    # Private files (progress photos) in local development. Never inside media_upload_dir, which is served publicly.
+    private_upload_dir: Path = _BACKEND_ROOT / "private_uploads"
     media_max_upload_bytes: int = 52_428_800  # 50 MiB
     # If set (e.g. https://api.example.com), public_url in API responses is absolute; else relative /uploads/...
     media_public_base_url: str = ""
     media_max_assets_per_exercise: int = 24
 
-    @field_validator("media_upload_dir", mode="after")
+    @field_validator("media_upload_dir", "private_upload_dir", mode="after")
     @classmethod
     def resolve_media_upload_dir(cls, v: Path) -> Path:
         if v.is_absolute():
@@ -137,6 +154,14 @@ class Settings(BaseSettings):
     @property
     def coach_signup_allowed_emails(self) -> set[str]:
         return {e.strip().lower() for e in self.coach_signup_allowlist.split(",") if e.strip()}
+
+    @property
+    def public_app_base(self) -> str:
+        return self.public_app_url.strip().rstrip("/")
+
+    @property
+    def online_payment_coaches(self) -> set[str]:
+        return {e.strip().lower() for e in self.online_payment_coach_emails.split(",") if e.strip()}
 
     @property
     def supabase_storage_enabled(self) -> bool:

@@ -13,6 +13,7 @@ from sqlalchemy.orm import selectinload
 from app.core.config import settings
 from app.models.client import Client
 from app.models.client_coaching_plan import ClientCoachingPlan
+from app.models.client_progress import ClientProgressEntry
 from app.models.client_workout_session import ClientWorkoutSession
 from app.models.coach import Coach
 from app.models.exercise import Exercise
@@ -23,6 +24,7 @@ from app.models.training_plan import TrainingPlan
 from app.models.training_plan_item import TrainingPlanItem
 from app.schemas.demo import DemoSeedSummary
 from app.services.client_chat import append_client_message, append_coach_message, ensure_thread
+from app.services.client_progress import delete_all_photos
 from app.services.client_training import entries_from_plan_items
 from app.services.invite_codes import ensure_coach_invite_code
 from app.services.workout_blocks import block_sequences_for_ordered_items, inject_block_sequences_into_item_dicts
@@ -46,6 +48,8 @@ async def ensure_dev_coach(db: AsyncSession) -> Coach:
 
 async def reset_coach_demo_data(db: AsyncSession, coach_id: int) -> None:
     """Remove coach-owned business rows. Catalog (coach_id NULL) is kept."""
+    client_ids = list(await db.scalars(select(Client.id).where(Client.coach_id == coach_id)))
+    await delete_all_photos(db, client_ids)
     await db.execute(delete(Client).where(Client.coach_id == coach_id))
     await db.execute(delete(TrainingPlan).where(TrainingPlan.coach_id == coach_id))
     await db.execute(delete(NutritionTemplate).where(NutritionTemplate.coach_id == coach_id))
@@ -302,6 +306,18 @@ async def seed_coach_demo_data(db: AsyncSession, coach: Coach) -> DemoSeedSummar
                     body="Thanks coach! Starting the program this week.",
                 )
                 message_count += 1
+
+        if spec.get("workout_log"):
+            for weeks_ago, weight, waist in ((8, "72.4", "84"), (6, "71.6", "83"), (4, "70.9", "81.5"), (2, "70.1", "80.5"), (0, "69.5", "79.5")):
+                db.add(
+                    ClientProgressEntry(
+                        client_id=client.id,
+                        recorded_on=today - timedelta(weeks=weeks_ago),
+                        weight_kg=Decimal(weight),
+                        waist_cm=Decimal(waist),
+                    )
+                )
+            client.weight_kg = Decimal("69.5")
 
         if spec.get("workout_log") and training_plan.items:
             from app.schemas.client import ClientWorkoutItemRead
