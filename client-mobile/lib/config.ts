@@ -21,26 +21,14 @@ export function devInviteCode(): string {
   return (process.env.EXPO_PUBLIC_DEV_INVITE_CODE ?? "").trim();
 }
 
-type FirebaseWebOpts = {
-  apiKey: string;
-  authDomain: string;
-  projectId: string;
-  storageBucket?: string;
-  messagingSenderId?: string;
-  appId?: string;
-};
+/** Same project as the web app (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY). */
+export function supabaseConfig(): { url: string; anonKey: string } | null {
+  const url = (process.env.EXPO_PUBLIC_SUPABASE_URL ?? "").trim();
+  const anonKey = (process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? "").trim();
+  return url && anonKey ? { url, anonKey } : null;
+}
 
-export function firebaseWebConfig(): FirebaseWebOpts | null {
-  const apiKey = process.env.EXPO_PUBLIC_FIREBASE_API_KEY ?? "";
-  const authDomain = process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN ?? "";
-  const projectId = process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID ?? "";
-  if (!apiKey || !authDomain || !projectId) return null;
-  const o: FirebaseWebOpts = { apiKey, authDomain, projectId };
-  const storageBucket = process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET;
-  if (storageBucket) o.storageBucket = storageBucket;
-  const messagingSenderId = process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID;
-  if (messagingSenderId) o.messagingSenderId = messagingSenderId;
-  const appId = process.env.EXPO_PUBLIC_FIREBASE_APP_ID;
-  if (appId) o.appId = appId;
-  return o;
+/** Web app origin, where the email-confirmation link lands. Production serves it from the API origin. */
+export function webAppUrl(): string {
+  return (process.env.EXPO_PUBLIC_WEB_URL || apiBaseUrl()).replace(/\/$/, "");
 }

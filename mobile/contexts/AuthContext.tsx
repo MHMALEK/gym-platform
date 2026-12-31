@@ -7,12 +7,12 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { signInWithEmailAndPassword, signOut as firebaseSignOut } from "firebase/auth";
+import { AppState } from "react-native";
 
-import { apiBootstrap, apiGetMe } from "../lib/api";
+import { ApiError, apiBootstrap, apiGetMe } from "../lib/api";
 import { devAuthEnabled } from "../lib/config";
-import { getFirebaseAuth } from "../lib/firebase";
-import { clearAccessToken, getAccessToken, setAccessToken } from "../lib/token";
+import { getSupabase, requireSupabase } from "../lib/supabase";
+import { clearDevToken, clearSession, getAccessToken, setDevToken } from "../lib/token";
 
 type AuthState = {
   ready: boolean;
@@ -28,15 +28,6 @@ type AuthContextValue = AuthState & {
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
-
-async function validateToken(token: string): Promise<boolean> {
-  try {
-    await apiGetMe();
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
@@ -61,33 +52,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     (async () => {
       let t = await getAccessToken();
-      const auth = getFirebaseAuth();
-      if (!t && auth?.currentUser) {
-        try {
-          t = await auth.currentUser.getIdToken();
-          await setAccessToken(t);
-        } catch {
-          t = null;
-        }
-      }
+      let profile: AuthState["me"] = null;
       if (t) {
-        const ok = await validateToken(t);
-        if (!ok) {
-          await clearAccessToken();
-          t = null;
+        try {
+          profile = await apiGetMe();
+        } catch (e) {
+          // Only a refusal ends the session; being offline must not sign the user out.
+          if (e instanceof ApiError && (e.status === 401 || e.status === 403)) {
+            await clearSession();
+            t = null;
+          }
         }
       }
       if (cancelled) return;
       setToken(t);
-      if (t) {
-        try {
-          setMe(await apiGetMe());
-        } catch {
-          setMe(null);
-        }
-      } else {
-        setMe(null);
-      }
+      setMe(profile);
       setReady(true);
     })();
     return () => {
@@ -95,34 +74,52 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  useEffect(() => {
+    const sub = getSupabase()?.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT") {
+        setToken(null);
+        setMe(null);
+      } else if (event === "TOKEN_REFRESHED" && session) {
+        setToken(session.access_token);
+      }
+    });
+    return () => sub?.data.subscription.unsubscribe();
+  }, []);
+
+  // Signed in but the profile didn't load (e.g. started offline): try again when the app is reopened.
+  useEffect(() => {
+    if (!token || me) return;
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state === "active") void refreshMe();
+    });
+    return () => sub.remove();
+  }, [token, me, refreshMe]);
+
   const signInWithPassword = useCallback(async (email: string, password: string) => {
-    const auth = getFirebaseAuth();
-    if (!auth) throw new Error("Firebase is not configured (set EXPO_PUBLIC_FIREBASE_* env).");
-    const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
-    const t = await cred.user.getIdToken();
-    await setAccessToken(t);
-    await apiBootstrap();
-    setToken(t);
-    setMe(await apiGetMe());
+    const { error } = await requireSupabase().auth.signInWithPassword({ email: email.trim(), password });
+    if (error) throw error;
+    await clearDevToken();
+    try {
+      await apiBootstrap();
+      const profile = await apiGetMe();
+      setMe(profile);
+      setToken(await getAccessToken());
+    } catch (e) {
+      // The API refused this account (e.g. a client, or not on the coach allowlist).
+      await clearSession();
+      throw e;
+    }
   }, []);
 
   const signInDev = useCallback(async () => {
-    await setAccessToken("dev");
+    await setDevToken("dev");
     await apiBootstrap();
     setToken("dev");
     setMe(await apiGetMe());
   }, []);
 
   const signOut = useCallback(async () => {
-    const auth = getFirebaseAuth();
-    if (auth?.currentUser) {
-      try {
-        await firebaseSignOut(auth);
-      } catch {
-        /* ignore */
-      }
-    }
-    await clearAccessToken();
+    await clearSession();
     setToken(null);
     setMe(null);
   }, []);
