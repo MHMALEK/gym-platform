@@ -3,14 +3,20 @@ import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { ApiError } from "@/lib/api";
-import { getTrainingPlan, type TrainingPlanRead } from "@/lib/planner";
+import { getTrainingPlan, planDays, type PlanExercise, type TrainingPlanRead } from "@/lib/planner";
 
-function rowSubtitle(item: TrainingPlanRead["items"][number]): string {
+function rowSubtitle({ head, setRows }: PlanExercise): string {
+  const sets = setRows.length || head.sets;
+  const reps = setRows.length ? setRows.map((s) => s.reps ?? head.reps) : [head.reps];
+  const duration = setRows[0]?.duration_sec ?? head.duration_sec;
+  const rest = setRows[0]?.rest_sec ?? head.rest_sec;
   const pieces = [];
-  if (item.sets != null) pieces.push(`${item.sets} sets`);
-  if (item.reps != null) pieces.push(`${item.reps} reps`);
-  if (item.duration_sec != null) pieces.push(`${item.duration_sec}s`);
-  if (item.rest_sec != null) pieces.push(`rest ${item.rest_sec}s`);
+  if (sets) pieces.push(`${sets} sets`);
+  if (reps.some((r) => r != null)) {
+    pieces.push(`${new Set(reps).size === 1 ? reps[0] : reps.map((r) => r ?? "–").join("/")} reps`);
+  }
+  if (duration != null) pieces.push(`${duration}s`);
+  if (rest != null) pieces.push(`rest ${rest}s`);
   return pieces.join(" · ") || "—";
 }
 
@@ -47,6 +53,8 @@ export default function PlannerDetailScreen() {
     );
   }
 
+  const days = planDays(plan);
+
   return (
     <ScrollView contentContainerStyle={styles.scroll}>
       <Text style={styles.h1}>{plan.name}</Text>
@@ -68,23 +76,27 @@ export default function PlannerDetailScreen() {
         <Text style={styles.assignBtnText}>Assign this plan</Text>
       </Pressable>
 
-      <Text style={styles.section}>Items ({plan.items.length})</Text>
-      {plan.items.length === 0 ? (
-        <Text style={styles.muted}>No items in this plan yet.</Text>
-      ) : (
-        plan.items
-          .slice()
-          .sort((a, b) => a.sort_order - b.sort_order)
-          .map((item, index) => (
-            <View key={item.id} style={styles.row}>
-              <Text style={styles.rowTitle}>
-                {index + 1}. {item.exercise?.name || `Exercise #${item.exercise_id}`}
-              </Text>
-              <Text style={styles.rowSub}>{rowSubtitle(item)}</Text>
-              {item.notes ? <Text style={styles.rowNotes}>{item.notes}</Text> : null}
-            </View>
-          ))
-      )}
+      <Text style={styles.section}>
+        Exercises ({days.reduce((n, d) => n + d.exercises.length, 0)})
+      </Text>
+      {plan.items.length === 0 ? <Text style={styles.muted}>No items in this plan yet.</Text> : null}
+      {plan.items.length > 0 &&
+        days.map((day) => (
+          <View key={day.index}>
+            {days.length > 1 ? <Text style={styles.dayTitle}>{day.title}</Text> : null}
+            {day.notes ? <Text style={styles.dayNotes}>{day.notes}</Text> : null}
+            {day.exercises.length === 0 ? <Text style={styles.dayNotes}>No exercises on this day.</Text> : null}
+            {day.exercises.map((exercise, index) => (
+              <View key={exercise.head.id} style={styles.row}>
+                <Text style={styles.rowTitle}>
+                  {index + 1}. {exercise.head.exercise?.name || `Exercise #${exercise.head.exercise_id}`}
+                </Text>
+                <Text style={styles.rowSub}>{rowSubtitle(exercise)}</Text>
+                {exercise.head.notes ? <Text style={styles.rowNotes}>{exercise.head.notes}</Text> : null}
+              </View>
+            ))}
+          </View>
+        ))}
     </ScrollView>
   );
 }
@@ -105,6 +117,8 @@ const styles = StyleSheet.create({
   },
   assignBtnText: { color: "#fff", fontSize: 15, fontWeight: "700" },
   section: { marginTop: 24, marginBottom: 12, fontSize: 18, fontWeight: "700", color: "#111827" },
+  dayTitle: { marginTop: 8, marginBottom: 8, fontSize: 16, fontWeight: "700", color: "#111827" },
+  dayNotes: { marginBottom: 10, fontSize: 14, color: "#374151" },
   muted: { color: "#9ca3af" },
   row: {
     backgroundColor: "#fff",
