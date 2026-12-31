@@ -9,6 +9,8 @@ export type CoachPublicPreview = {
   name: string;
   tagline: string | null;
   invite_code: string;
+  /** Set for a personal invite: whose record it opens. */
+  client_name: string | null;
 };
 
 export type ClientMe = {

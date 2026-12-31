@@ -30,6 +30,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { useCoachAiPageContext } from "../../hooks/useCoachAiPageContext";
 import { formatMoney } from "../../lib/money";
+import { ClientAccessPanel } from "./ClientAccessPanel";
 import { ClientCoachingPlanAssignmentPanel } from "./ClientCoachingPlanAssignmentPanel";
 import { ClientMessagesPanel } from "./ClientMessagesPanel";
 import { ClientPlansCta, clientPlanViewerPath, clientWorkoutDietPath } from "./ClientPlansCta";
@@ -366,6 +367,7 @@ export function ClientShow() {
             </Stack>
           </Alert>
         )}
+        {clientId != null ? <ClientAccessPanel clientId={clientId} /> : null}
         <Tabs
           value={activeTab}
           onChange={onTabChange}

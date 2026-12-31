@@ -12,7 +12,7 @@ Open the app, choose **Coach login** and sign up with the email address you were
 
 ## 3. Clients
 
-Clients who sign up through your page or with your invite code appear under **Clients**. You can also add a client yourself and send them your invite code (shown on **My website**). Open a client to see their profile, plan, progress (weight, measurements and private photos they logged), invoices and messages.
+Clients who sign up through your page or with your invite code appear under **Clients**. You can also add a client yourself: prepare their plan and invoices, then open the client, choose **Create invite link** under **App access** and send them that link. They can sign up with any email or Google account and land on what you prepared. The link works once and expires after 14 days. If the wrong person used it, **Disconnect account** locks them out and keeps the client's data. Open a client to see their profile, plan, progress (weight, measurements and private photos they logged), invoices and messages.
 
 ## 4. Plans
 

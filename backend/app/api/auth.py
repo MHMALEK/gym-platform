@@ -14,6 +14,7 @@ from app.schemas.auth_session import (
     CoachPublicPreview,
 )
 from app.schemas.coach import CoachBootstrapResponse
+from app.services.client_invites import find_invited_client, redeem_invite
 from app.services.invite_codes import ensure_coach_invite_code
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -62,7 +63,11 @@ async def coach_preview(invite_code: str, db: DbSession):
     result = await db.execute(select(Coach).where(func.lower(Coach.invite_code) == code))
     coach = result.scalar_one_or_none()
     if not coach:
-        raise HTTPException(status_code=404, detail="Coach not found")
+        invited = await find_invited_client(db, code)
+        if not invited:
+            raise HTTPException(status_code=404, detail="Coach not found")
+        coach = (await db.execute(select(Coach).where(Coach.id == invited.coach_id))).scalar_one()
+        return CoachPublicPreview(name=coach.name, tagline=coach.tagline, invite_code=code, client_name=invited.name)
     return CoachPublicPreview(name=coach.name, tagline=coach.tagline, invite_code=coach.invite_code or code)
 
 
@@ -127,6 +132,9 @@ async def client_bootstrap(
             detail="This account is registered as a coach.",
         )
 
+    invite_code = _normalize_invite_code(body.invite_code)
+    invited = await find_invited_client(db, invite_code)
+
     existing_result = await db.execute(
         select(Client, Coach.name)
         .join(Coach, Client.coach_id == Coach.id)
@@ -135,6 +143,16 @@ async def client_bootstrap(
     existing_row = existing_result.one_or_none()
     if existing_row:
         client, coach_name = existing_row
+        if invited:
+            # Don't drop them into the old profile as if the link had worked.
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="This account is already connected to another client profile. "
+                "Ask your coach to disconnect it from that profile, then open the link again.",
+            )
+        if email and client.auth_email != email:
+            client.auth_email = email
+            await db.commit()
         return ClientBootstrapResponse(
             id=client.id,
             coach_id=client.coach_id,
@@ -145,11 +163,24 @@ async def client_bootstrap(
             coach_name=coach_name,
         )
 
-    invite_code = _normalize_invite_code(body.invite_code)
     if not invite_code:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="invite_code is required for new client signup",
+        )
+
+    if invited:
+        if not await redeem_invite(db, invited, invite_code, uid, email):
+            raise HTTPException(status_code=404, detail="This invite link has already been used")
+        coach = (await db.execute(select(Coach).where(Coach.id == invited.coach_id))).scalar_one()
+        return ClientBootstrapResponse(
+            id=invited.id,
+            coach_id=invited.coach_id,
+            name=invited.name,
+            email=invited.email,
+            auth_uid=uid,
+            created=False,
+            coach_name=coach.name,
         )
 
     coach_lookup = await db.execute(select(Coach).where(func.lower(Coach.invite_code) == invite_code))
@@ -170,6 +201,9 @@ async def client_bootstrap(
         linkable = link_result.scalar_one_or_none()
         if linkable:
             linkable.auth_uid = uid
+            linkable.auth_email = email
+            linkable.invite_code = None
+            linkable.invite_expires_at = None
             if not linkable.name.strip():
                 linkable.name = display_name
             await db.commit()
@@ -187,6 +221,7 @@ async def client_bootstrap(
     client = Client(
         coach_id=coach.id,
         auth_uid=uid,
+        auth_email=email,
         name=display_name,
         email=email,
         status="active",

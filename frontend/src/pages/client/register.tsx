@@ -90,6 +90,9 @@ export function ClientRegisterPage() {
         </Box>
       ) : null}
       {previewError ? <Alert severity="error">{previewError}</Alert> : null}
+      {coachPreview?.client_name ? (
+        <Alert severity="info">{t("clientAuth.personalInvite", { name: coachPreview.client_name })}</Alert>
+      ) : null}
       {coachPreview && !inviteLocked ? (
         <Alert severity="success">{t("clientAuth.joiningCoach", { name: coachPreview.name })}</Alert>
       ) : null}
@@ -123,7 +126,10 @@ export function ClientRegisterPage() {
               });
             }}
           >
-            <TextField name="name" label={t("register.name")} required fullWidth margin="normal" autoComplete="name" />
+            {/* A personal invite opens a record the coach already named. */}
+            {coachPreview?.client_name ? null : (
+              <TextField name="name" label={t("register.name")} required fullWidth margin="normal" autoComplete="name" />
+            )}
             <TextField name="email" label={t("login.email")} type="email" required fullWidth margin="normal" autoComplete="email" />
             <TextField
               name="password"
