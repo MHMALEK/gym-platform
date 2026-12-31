@@ -17,7 +17,7 @@ const fail = (name: string, error: unknown) => ({
   error: { name, message: apiErrorDetail(error) ?? authErrorMessage(error) },
 });
 
-/** Create or load the coach profile; sign out again if the API refuses (e.g. invite-only signup). */
+/** Create or load the coach profile; sign out again if the API refuses (e.g. a client account). */
 async function bootstrapCoach() {
   try {
     await apiBootstrap();

@@ -4,7 +4,7 @@
 
 | | Vercel project | Database | Auth |
 |---|---|---|---|
-| Production | `gym-platform` | Supabase `gym-platform-prod` | Supabase Auth, coach sign-up allowlisted |
+| Production | `gym-platform` | Supabase `gym-platform-prod` | Supabase Auth, coach sign-up open to anyone |
 | Public demo | `gym-platform-demo` | its own database | dev login, auto-seeded |
 | Previews | off (only `main` deploys) | — | — |
 
@@ -27,10 +27,10 @@ Migrations must stay backward compatible with the previous deployment for one re
 cd backend
 BASE_URL=https://gym-platform-mhmaleks-projects.vercel.app \
 SUPABASE_URL=https://<ref>.supabase.co SUPABASE_ANON_KEY=... SUPABASE_SERVICE_ROLE_KEY=... \
-SMOKE_COACH_EMAIL=<allowlisted address> python scripts/smoke_prod.py
+SMOKE_COACH_EMAIL=<address> python scripts/smoke_prod.py
 ```
 
-`SMOKE_COACH_EMAIL` must be in `COACH_SIGNUP_ALLOWLIST`. Pass `--no-ai` to skip the paid AI calls.
+Pass `--no-ai` to skip the paid AI calls.
 
 ## Backups
 
@@ -92,7 +92,7 @@ If you turn on "Enhanced security for push notifications" at expo.dev, set `EXPO
 - RLS is on for every public table with no policies, so the anon and authenticated keys cannot read tables directly; the API connects as the database owner.
 - `SUPABASE_SERVICE_ROLE_KEY` is server-only. The frontend only gets the anon/publishable key.
 - The `client-photos` bucket must stay private (body photos). Uploads fail if it is public.
-- `COACH_SIGNUP_ALLOWLIST` limits who can create a coach account. Suspend or reactivate a coach with `scripts/coach_status.py`.
+- Anyone can create a coach account. Suspend or reactivate a coach with `scripts/coach_status.py`.
 - `CRON_SECRET` protects `/api/v1/billing/run-renewals` and `/api/v1/notifications/run-daily` (Vercel Cron sends it automatically).
 
 ## Email

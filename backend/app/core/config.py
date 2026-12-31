@@ -65,10 +65,6 @@ class Settings(BaseSettings):
     # Public demo only: migrate + seed a SQLite database on startup (see services/demo_bootstrap.py).
     demo_auto_seed: bool = False
 
-    # Comma-separated emails allowed to create a coach account. Empty = anyone.
-    # Client signup (via a coach invite) is not affected.
-    coach_signup_allowlist: str = ""
-
     # HMAC-pepper for hashing coach API keys (MCP / machine clients). Set in production.
     api_key_pepper: str = "change-me-in-production"
 
@@ -153,10 +149,6 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.environment.strip().lower() == "production"
-
-    @property
-    def coach_signup_allowed_emails(self) -> set[str]:
-        return {e.strip().lower() for e in self.coach_signup_allowlist.split(",") if e.strip()}
 
     @property
     def public_app_base(self) -> str:
