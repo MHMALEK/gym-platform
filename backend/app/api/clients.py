@@ -31,7 +31,7 @@ from app.schemas.client_chat import (
     ChatMessageRead,
 )
 from app.schemas.client_progress import ClientProgressRead
-from app.services import client_progress
+from app.services import client_progress, push
 from app.services.client_chat import (
     CHAT_MESSAGE_MAX_LEN,
     append_coach_message,
@@ -443,6 +443,7 @@ async def upsert_coaching_plans(
     if not row:
         row = ClientCoachingPlan(client_id=client_id)
         db.add(row)
+    previous = (row.assigned_training_plan_id, row.assigned_nutrition_template_id)
     if "workout_plan" in dump:
         row.workout_plan = body.workout_plan
     if "workout_rich_html" in dump:
@@ -490,6 +491,11 @@ async def upsert_coaching_plans(
         await _mark_in_sync_if_unchanged(db, row)
     await db.commit()
     await db.refresh(row)
+    # Only a newly assigned plan; the editor also saves here on every small change.
+    if row.assigned_training_plan_id not in (None, previous[0]):
+        await push.notify_clients([client_id], push.NEW_TRAINING_PLAN)
+    elif row.assigned_nutrition_template_id not in (None, previous[1]):
+        await push.notify_clients([client_id], push.NEW_NUTRITION_PLAN)
     return await coaching_plan_read(db, row)
 
 
@@ -638,4 +644,7 @@ async def post_client_chat_message(
     thread = await ensure_thread(db, coach_id=coach.id, client_id=client_id)
     msg = await append_coach_message(db, thread_id=thread.id, body=body.body)
     await db.commit()
+    await push.notify_clients(
+        [client_id], push.Push(title=coach.name, body=push.preview(body.body), kind="message", url="/messages")
+    )
     return ChatMessagePostResponse(message=ChatMessageRead.model_validate(msg))

@@ -17,6 +17,7 @@ import {
   type ClientMe,
 } from "../lib/api";
 import { DEV_CLIENT_TOKEN, devAuthEnabled, devInviteCode, webAppUrl } from "../lib/config";
+import { unregisterPush } from "../lib/push";
 import { getSupabase, requireSupabase } from "../lib/supabase";
 import { clearDevToken, clearSession, getAccessToken, setDevToken } from "../lib/token";
 
@@ -177,6 +178,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const signOut = useCallback(async () => {
+    await unregisterPush();
     await clearSession();
     setToken(null);
     setMe(null);

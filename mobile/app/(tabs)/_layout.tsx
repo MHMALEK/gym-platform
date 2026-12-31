@@ -7,6 +7,7 @@ import { useClientOnlyValue } from "@/components/useClientOnlyValue";
 import { useColorScheme } from "@/components/useColorScheme";
 import Colors from "@/constants/Colors";
 import { useAuth } from "@/contexts/AuthContext";
+import { usePushNotifications } from "@/lib/push";
 
 function TabBarIcon(props: { name: React.ComponentProps<typeof FontAwesome>["name"]; color: string }) {
   return <FontAwesome size={24} style={{ marginBottom: -2 }} {...props} />;
@@ -15,6 +16,7 @@ function TabBarIcon(props: { name: React.ComponentProps<typeof FontAwesome>["nam
 export default function TabLayout() {
   const colorScheme = useColorScheme();
   const { ready, token } = useAuth();
+  usePushNotifications(ready && !!token);
 
   if (!ready) {
     return (

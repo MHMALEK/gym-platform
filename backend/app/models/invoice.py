@@ -42,6 +42,8 @@ class Invoice(Base, TimestampMixin):
     payment_reference: Mapped[str | None] = mapped_column(String(128), nullable=True)
     payment_note: Mapped[str | None] = mapped_column(Text, nullable=True)
     external_payment_id: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    # Last push reminder sent, as "<stage>:<due date>" (services/invoice_reminders.py).
+    reminder_mark: Mapped[str | None] = mapped_column(String(32), nullable=True)
 
     client = relationship("Client", back_populates="invoices")
     subscription = relationship("ClientSubscription", back_populates="invoices")

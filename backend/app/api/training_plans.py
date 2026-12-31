@@ -21,6 +21,7 @@ from app.services.workout_item_tree import validate_training_plan_items_sequence
 from app.schemas.workout_days import days_to_json
 from app.models.client import Client
 from app.models.client_coaching_plan import ClientCoachingPlan
+from app.services import push
 from app.services.client_workout import apply_plan, edited_since_assignment
 from pydantic import BaseModel, Field
 
@@ -324,6 +325,7 @@ async def assign_plan(plan_id: int, body: PlanAssignRequest, coach: CurrentCoach
             db.add(row)
         apply_plan(row, plan)
     await db.commit()
+    await push.notify_clients(ids, push.NEW_TRAINING_PLAN)
     return PlanSyncResult(updated=ids, skipped_edited=[])
 
 

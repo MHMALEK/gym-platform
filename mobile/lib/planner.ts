@@ -1,4 +1,4 @@
-import { apiGetList, apiGetOne, apiGetPath, apiPutPath, type ListResponse } from "./api";
+import { apiGetList, apiGetOne, apiGetPath, apiPost, type ListResponse } from "./api";
 import type { ClientRow } from "./clients";
 
 export type TrainingPlanSummary = {
@@ -103,11 +103,7 @@ export async function getClientCoachingPlan(clientId: number): Promise<ClientCoa
   return apiGetPath<ClientCoachingPlan>(`clients/${clientId}/coaching-plans`);
 }
 
-export async function assignTrainingPlanToClient(
-  clientId: number,
-  assignedTrainingPlanId: number | null,
-): Promise<ClientCoachingPlan> {
-  return apiPutPath<ClientCoachingPlan>(`clients/${clientId}/coaching-plans`, {
-    assigned_training_plan_id: assignedTrainingPlanId,
-  });
+/** Copies the plan into the client's workout and links it, like the web app does. */
+export async function assignTrainingPlanToClient(clientId: number, trainingPlanId: number): Promise<void> {
+  await apiPost(`training-plans/${trainingPlanId}/assign`, { client_ids: [clientId] });
 }

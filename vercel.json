@@ -16,6 +16,10 @@
     {
       "path": "/api/v1/billing/run-renewals",
       "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/v1/notifications/run-daily",
+      "schedule": "0 9 * * *"
     }
   ]
 }
