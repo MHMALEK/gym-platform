@@ -190,6 +190,10 @@ export function isMergeDragRoot(items: WorkoutLine[], index: number): boolean {
   return false;
 }
 
+/**
+ * Turn flat rows into exercise + set rows. Flat rows come in two shapes: one row
+ * per set, or one row with a `sets` count (AI drafts, the catalog, the API).
+ */
 export function consolidateLegacyPlanRows(lines: WorkoutLine[]): WorkoutLine[] {
   const out: WorkoutLine[] = [];
   let i = 0;
@@ -203,15 +207,17 @@ export function consolidateLegacyPlanRows(lines: WorkoutLine[]): WorkoutLine[] {
     let j = i;
     const bid = row.block_id ?? null;
     const eid = row.exercise_id;
+    const day = row.day_index ?? 0;
     while (
       j < lines.length &&
       lines[j].row_type === "legacy_line" &&
+      (lines[j].day_index ?? 0) === day &&
       lines[j].exercise_id === eid &&
       (lines[j].block_id ?? null) === bid
     ) {
       j += 1;
     }
-    const run = lines.slice(i, j);
+    const run = lines.slice(i, j).flatMap((r) => Array.from({ length: Math.max(1, r.sets ?? 1) }, () => r));
     const iid = newLocalId();
     const headSrc = run[0];
     const head: WorkoutLine = {
