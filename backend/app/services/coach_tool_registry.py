@@ -19,6 +19,7 @@ from app.services.ai_coach_chat import COACH_CHAT_TOOLS, _TOOL_DISPATCH as _READ
 from app.services.invoice_billing import mark_paid_timestamp
 from app.services.invoice_events import emit_invoice_event
 from app.services.invoice_numbering import allocate_next_reference
+from app.services.online_payments import PaymentInProgress, close_before_change
 
 
 def _json_safe(obj: Any) -> Any:
@@ -261,6 +262,11 @@ async def _tool_update_invoice(db: AsyncSession, coach: Coach, args: dict[str, A
     inv = await _get_invoice_for_coach(db, coach.id, iid)
     if not inv:
         return {"error": "invoice_not_found"}
+    if args.get("status") is not None or args.get("amount") is not None:
+        try:
+            await close_before_change(db, inv.id)
+        except PaymentInProgress:
+            return {"error": "client_just_paid_online"}
     if "status" in args and args["status"] is not None:
         inv.status = str(args["status"]).strip()
     if "amount" in args and args["amount"] is not None:

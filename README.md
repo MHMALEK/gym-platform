@@ -124,7 +124,12 @@ Model per feature: `OPENAI_MODEL` (plan draft), `OPENAI_CHAT_MODEL` (assistant),
 
 ## Payments
 
-Online/card payments are **not implemented** (`NoOpPaymentProvider`). Invoices support manual status updates and **PDF download**.
+Coaches can record payments by hand, and clients can pay an invoice online from the client portal:
+
+- **Stripe** for every currency except rial and toman.
+- **ZarinPal** for `IRR` and `IRT` invoices.
+
+Online payment stays off until it is configured; see [Online payments](docs/operations.md#online-payments). The two mobile apps don't have the pay button yet.
 
 ## Tests
 

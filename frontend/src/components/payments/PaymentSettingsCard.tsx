@@ -19,6 +19,7 @@ export function PaymentSettingsCard() {
   const message = useAppMessage();
   const [currency, setCurrency] = useState("");
   const [instructions, setInstructions] = useState("");
+  const [online, setOnline] = useState<string[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [saving, setSaving] = useState(false);
 
@@ -26,10 +27,11 @@ export function PaymentSettingsCard() {
     let cancelled = false;
     void fetch(`${apiPrefix}/me`, { headers: authBearerHeaders() })
       .then((r) => (r.ok ? r.json() : null))
-      .then((me: { default_currency?: string; payment_instructions?: string | null } | null) => {
+      .then((me: { default_currency?: string; payment_instructions?: string | null; online_payment_currencies?: string[] } | null) => {
         if (cancelled || !me) return;
         setCurrency(me.default_currency ?? "USD");
         setInstructions(me.payment_instructions ?? "");
+        setOnline(me.online_payment_currencies ?? []);
         setLoaded(true);
       });
     return () => {
@@ -58,7 +60,16 @@ export function PaymentSettingsCard() {
       <CardContent>
         <Typography variant="h6">{t("payments.settingsTitle")}</Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-          {t("payments.settingsIntro")}
+          {online.length === 0
+            ? t("payments.settingsIntro")
+            : t("payments.settingsIntroOnline", {
+                providers: [
+                  online.includes("*") ? t("payments.providers.stripe") : null,
+                  online.includes("IRR") ? t("payments.providers.zarinpal") : null,
+                ]
+                  .filter(Boolean)
+                  .join(t("payments.providers.separator")),
+              })}
         </Typography>
         <Stack spacing={2} sx={{ maxWidth: 560 }}>
           <TextField

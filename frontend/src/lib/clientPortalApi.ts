@@ -13,6 +13,9 @@ export type ClientPortalInvoice = {
   notes: string | null;
   paid_at: string | null;
   payment_method?: string | null;
+  can_pay_online?: boolean;
+  /** "open": a checkout was started. "processing": paid, the bank is still settling it. */
+  online_payment?: "open" | "processing" | null;
   created_at: string;
   updated_at: string;
 };
@@ -43,6 +46,26 @@ export async function apiClientInvoices(params?: {
 
 export async function apiClientInvoice(id: number): Promise<ClientPortalInvoice> {
   const res = await fetch(`${apiPrefix}/client/invoices/${id}`, { headers: authHeaders() });
+  if (!res.ok) throw httpErrorFromResponse(res, await res.text());
+  return res.json();
+}
+
+export type StartPaymentResult = {
+  status: "redirect" | "processing" | "paid";
+  checkout_url: string | null;
+  invoice_id: number;
+};
+
+/** Start (or continue) an online payment; on "redirect", send the browser to checkout_url. */
+export async function apiClientPayInvoice(id: number): Promise<StartPaymentResult> {
+  const res = await fetch(`${apiPrefix}/client/invoices/${id}/pay`, { method: "POST", headers: authHeaders() });
+  if (!res.ok) throw httpErrorFromResponse(res, await res.text());
+  return res.json();
+}
+
+/** Ask the payment provider what became of a started payment. */
+export async function apiClientSyncInvoicePayment(id: number): Promise<ClientPortalInvoice> {
+  const res = await fetch(`${apiPrefix}/client/invoices/${id}/sync-payment`, { method: "POST", headers: authHeaders() });
   if (!res.ok) throw httpErrorFromResponse(res, await res.text());
   return res.json();
 }

@@ -104,5 +104,8 @@ class ClientPortalInvoiceRead(BaseModel):
     notes: str | None
     paid_at: datetime | None
     payment_method: str | None = None
+    can_pay_online: bool = False
+    # Single-invoice reads only: "open" (a checkout was started) or "processing" (bank still settling).
+    online_payment: str | None = None
     created_at: datetime
     updated_at: datetime

@@ -4,12 +4,14 @@ from fastapi import APIRouter, File, Form, HTTPException, Query, Response, Uploa
 from sqlalchemy import func, select
 
 from app.api.deps import ActiveClient, CurrentClient, DbSession, client_access
+from app.api.payments import start_payment_response
 from app.models.client import Client
 from app.models.client_coaching_plan import ClientCoachingPlan
 from app.models.coach import Coach
 from app.models.invoice import Invoice
 from app.schemas.auth_session import ClientMeRead, ClientMeUpdate, ClientPortalInvoiceRead
 from app.schemas.client import ClientCoachingPlanRead
+from app.schemas.invoice import StartPaymentResponse
 from app.schemas.client_chat import ChatMessageCreate, ChatMessageListResponse, ChatMessagePostResponse, ChatMessageRead
 from app.services.client_chat import (
     CHAT_MESSAGE_MAX_LEN,
@@ -21,6 +23,9 @@ from app.services.client_chat import (
 from app.services.client_workout import coaching_plan_read
 from app.services.client_feed import build_client_promotions, build_client_reminders
 from app.services.invoice_pdf import render_invoice_pdf
+from app.services.invoice_rules import unpaid_invoice_statuses
+from app.services.online_payments import can_pay_online, live_payment_state, sync_invoice
+from app.services.payment_providers import ProviderError
 from app.schemas.client_feed import ClientPromotionListResponse, ClientReminderListResponse
 from app.schemas.client_training import (
     ClientWorkoutSessionCreate,
@@ -55,7 +60,19 @@ async def _coaching_plan_read(db: DbSession, client_id: int) -> ClientCoachingPl
     return await coaching_plan_read(db, result.scalar_one_or_none())
 
 
-def _client_invoice_read(inv: Invoice) -> ClientPortalInvoiceRead:
+async def _coach_of(db: DbSession, client: Client) -> Coach:
+    return (await db.execute(select(Coach).where(Coach.id == client.coach_id))).scalar_one()
+
+
+async def _own_invoice(db: DbSession, client: Client, invoice_id: int) -> Invoice:
+    result = await db.execute(select(Invoice).where(Invoice.id == invoice_id, Invoice.client_id == client.id))
+    inv = result.scalar_one_or_none()
+    if not inv:
+        raise HTTPException(status_code=404, detail="Invoice not found")
+    return inv
+
+
+def _client_invoice_read(inv: Invoice, coach: Coach, online_payment: str | None = None) -> ClientPortalInvoiceRead:
     return ClientPortalInvoiceRead(
         id=inv.id,
         reference=inv.reference,
@@ -68,6 +85,8 @@ def _client_invoice_read(inv: Invoice) -> ClientPortalInvoiceRead:
         notes=inv.notes,
         paid_at=inv.paid_at,
         payment_method=inv.payment_method if inv.status == "paid" else None,
+        can_pay_online=can_pay_online(inv, coach),
+        online_payment=online_payment,
         created_at=inv.created_at,
         updated_at=inv.updated_at,
     )
@@ -133,8 +152,9 @@ async def list_client_invoices(
         .limit(limit)
     )
     rows = result.scalars().all()
+    coach = await _coach_of(db, client)
     return {
-        "items": [_client_invoice_read(x) for x in rows],
+        "items": [_client_invoice_read(x, coach) for x in rows],
         "total": total,
         "limit": limit,
         "offset": offset,
@@ -143,13 +163,27 @@ async def list_client_invoices(
 
 @router.get("/invoices/{invoice_id}", response_model=ClientPortalInvoiceRead)
 async def get_client_invoice(invoice_id: int, client: ActiveClient, db: DbSession):
-    result = await db.execute(
-        select(Invoice).where(Invoice.id == invoice_id, Invoice.client_id == client.id)
-    )
-    inv = result.scalar_one_or_none()
-    if not inv:
-        raise HTTPException(status_code=404, detail="Invoice not found")
-    return _client_invoice_read(inv)
+    inv = await _own_invoice(db, client, invoice_id)
+    pending = await live_payment_state(db, inv.id) if inv.status in unpaid_invoice_statuses() else None
+    return _client_invoice_read(inv, await _coach_of(db, client), pending)
+
+
+@router.post("/invoices/{invoice_id}/pay", response_model=StartPaymentResponse)
+async def pay_client_invoice(invoice_id: int, client: ActiveClient, db: DbSession):
+    """Start (or continue) an online payment. The payer then goes to ``checkout_url``."""
+    inv = await _own_invoice(db, client, invoice_id)
+    return await start_payment_response(db, inv.id, await _coach_of(db, client))
+
+
+@router.post("/invoices/{invoice_id}/sync-payment", response_model=ClientPortalInvoiceRead)
+async def sync_client_invoice_payment(invoice_id: int, client: ActiveClient, db: DbSession):
+    """Ask the provider what became of a started payment (used when the payer comes back)."""
+    inv = await _own_invoice(db, client, invoice_id)
+    try:
+        await sync_invoice(db, inv.id)
+    except ProviderError as e:
+        raise HTTPException(status_code=502, detail="The payment provider can't be reached right now") from e
+    return await get_client_invoice(invoice_id, client, db)
 
 
 @router.get("/invoices/{invoice_id}/pdf")
