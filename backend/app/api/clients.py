@@ -30,6 +30,8 @@ from app.schemas.client_chat import (
     ChatMessagePostResponse,
     ChatMessageRead,
 )
+from app.schemas.client_progress import ClientProgressRead
+from app.services import client_progress
 from app.services.client_chat import (
     CHAT_MESSAGE_MAX_LEN,
     append_coach_message,
@@ -358,6 +360,7 @@ async def delete_client(client_id: int, coach: CurrentCoach, db: DbSession):
     c = result.scalar_one_or_none()
     if not c:
         raise HTTPException(status_code=404, detail="Client not found")
+    await client_progress.delete_all_photos(db, [c.id])
     await db.delete(c)
     await db.commit()
 
@@ -404,6 +407,19 @@ async def _mark_in_sync_if_unchanged(db: DbSession, row: ClientCoachingPlan) -> 
     apply_plan(fresh, plan)
     if workout_fingerprint(row) == fresh.workout_source_hash:
         row.workout_source_hash = fresh.workout_source_hash
+
+
+@router.get("/{client_id}/progress", response_model=ClientProgressRead)
+async def get_client_progress(client_id: int, coach: CurrentCoach, db: DbSession):
+    """Read-only for the coach: the client owns their measurements and photos."""
+    await _require_client(db, coach.id, client_id)
+    return await client_progress.read_progress(db, client_id)
+
+
+@router.get("/{client_id}/progress/photos/{photo_id}/image")
+async def get_client_progress_photo_image(client_id: int, photo_id: int, coach: CurrentCoach, db: DbSession):
+    await _require_client(db, coach.id, client_id)
+    return await client_progress.photo_response(db, client_id, photo_id)
 
 
 @router.get("/{client_id}/coaching-plans", response_model=ClientCoachingPlanRead)

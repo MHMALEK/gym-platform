@@ -1,14 +1,14 @@
 """Online payment attempts, and room for rial-sized invoice amounts.
 
 Revision ID: j1k2_payment_checkouts
-Revises: i0j1_subscription_auto_renew
+Revises: j1k2_client_progress
 """
 
 import sqlalchemy as sa
 from alembic import op
 
 revision = "j1k2_payment_checkouts"
-down_revision = "i0j1_subscription_auto_renew"
+down_revision = "j1k2_client_progress"
 branch_labels = None
 depends_on = None
 

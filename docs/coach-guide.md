@@ -12,7 +12,7 @@ Open the app, choose **Coach login** and sign up with the email address you were
 
 ## 3. Clients
 
-Clients who sign up through your page or with your invite code appear under **Clients**. You can also add a client yourself and send them your invite code (shown on **My website**). Open a client to see their profile, plan, workout history, invoices and messages.
+Clients who sign up through your page or with your invite code appear under **Clients**. You can also add a client yourself and send them your invite code (shown on **My website**). Open a client to see their profile, plan, progress (weight, measurements and private photos they logged), invoices and messages.
 
 ## 4. Plans
 
@@ -34,7 +34,7 @@ Create an invoice from a client or from their membership. Clients see it in thei
 
 ## 7. What clients see
 
-Clients sign in at the client portal (or add it to their phone's home screen). They see their plan for today, log workouts, read and reply to messages, and see their invoices.
+Clients sign in at the client portal (or add it to their phone's home screen). They see their plan for today, log workouts, track weight, measurements and private progress photos, edit their own profile, read and reply to messages, and see their invoices.
 
 ## Help
 

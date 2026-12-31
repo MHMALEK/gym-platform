@@ -9,6 +9,7 @@
 # Local databases, uploads and build/tool caches
 backend/*.db
 backend/uploads/
+backend/private_uploads/
 backend/spa/
 backend/.venv/
 backend/.pip_vendor/
