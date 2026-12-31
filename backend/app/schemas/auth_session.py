@@ -12,13 +12,15 @@ class CoachPublicPreview(BaseModel):
     name: str
     tagline: str | None = None
     invite_code: str
+    # Set for a personal invite: whose record it opens.
+    client_name: str | None = None
 
 
 class ClientBootstrapRequest(BaseModel):
     invite_code: str | None = Field(
         default=None,
         max_length=32,
-        description="Required on first signup; links the client to a coach.",
+        description="Required on first signup: the coach's general code, or a client's personal one.",
     )
     name: str | None = Field(default=None, max_length=255)
 

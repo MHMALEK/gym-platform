@@ -1,6 +1,7 @@
 import type { AuthProvider } from "@refinedev/core";
 
 import { apiClientBootstrap, clearUserRole, DEV_CLIENT_TOKEN, setUserRole } from "./lib/authApi";
+import { registerPath } from "./components/coachSite/siteLinks";
 import i18n from "./i18n";
 import { apiErrorDetail, apiPrefix, authHeaders } from "./lib/api";
 import {
@@ -36,10 +37,16 @@ async function bootstrapClient(body: { invite_code?: string; name?: string }) {
     setUserRole("client");
     return { success: true as const, redirectTo: "/client" };
   } catch (e) {
+    const status = (e as { statusCode?: number } | null)?.statusCode ?? 0;
+    if (status === 409 && body.invite_code) {
+      // A working account, but the personal invite is for another profile: SignedInInvitePage explains.
+      setUserRole("client");
+      return { success: true as const, redirectTo: registerPath(body.invite_code) };
+    }
     if (!devAuth) await requireSupabase().auth.signOut();
     storeSession(null);
     clearUserRole();
-    const key = REFUSED[(e as { statusCode?: number } | null)?.statusCode ?? 0];
+    const key = REFUSED[status];
     return fail("Sign-in refused", key ? new Error(i18n.t(key)) : e);
   }
 }

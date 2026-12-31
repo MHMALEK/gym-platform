@@ -1,6 +1,7 @@
+from datetime import datetime
 from decimal import Decimal
 
-from sqlalchemy import ForeignKey, Numeric, String, Text
+from sqlalchemy import DateTime, ForeignKey, Numeric, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, TimestampMixin
@@ -12,6 +13,11 @@ class Client(Base, TimestampMixin):
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     coach_id: Mapped[int] = mapped_column(ForeignKey("coaches.id", ondelete="CASCADE"), index=True)
     auth_uid: Mapped[str | None] = mapped_column(String(128), unique=True, index=True, nullable=True)
+    # Sign-in email of the connected account; `email` is the contact address the coach keeps.
+    auth_email: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    # Unused personal invite (see services/client_invites.py).
+    invite_code: Mapped[str | None] = mapped_column(String(32), unique=True, index=True, nullable=True)
+    invite_expires_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     email: Mapped[str | None] = mapped_column(String(255), nullable=True)
     phone: Mapped[str | None] = mapped_column(String(64), nullable=True)

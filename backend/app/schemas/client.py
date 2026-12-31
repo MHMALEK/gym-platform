@@ -319,6 +319,19 @@ class ClientUpdate(BaseModel):
         raise ValueError("billing_preference must be a string or null")
 
 
+class ClientPortalAccessRead(ORMBase):
+    """Whether the client has an account connected, or the personal invite that connects one."""
+
+    connected: bool
+    account_email: str | None = None
+    invite_code: str | None = None
+    invite_expires_at: datetime | None = None
+
+
+class ClientInviteCreate(BaseModel):
+    renew: bool = Field(default=False, description="Replace the current link; the old one stops working.")
+
+
 class ClientRead(ORMBase):
     id: int
     coach_id: int

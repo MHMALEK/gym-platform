@@ -15,6 +15,7 @@ import QRCode from "qrcode";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { copyText } from "../../lib/copyText";
 import { mediaSrc } from "../../lib/exerciseMediaApi";
 import { useAppMessage } from "../../lib/useAppMessage";
 import { brandColor, registerPath } from "./siteLinks";
@@ -47,29 +48,6 @@ function download(href: string, filename: string) {
   document.body.appendChild(a);
   a.click();
   a.remove();
-}
-
-/** Clipboard API first; the textarea fallback covers non-secure origins and older browsers. */
-async function copyText(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
-    document.body.appendChild(ta);
-    ta.select();
-    let ok: boolean;
-    try {
-      ok = document.execCommand("copy");
-    } catch {
-      ok = false;
-    }
-    ta.remove();
-    return ok;
-  }
 }
 
 function escapeHtml(s: string): string {

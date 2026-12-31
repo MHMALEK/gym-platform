@@ -18,6 +18,8 @@ from app.schemas.client import (
     ClientCoachingPlanRead,
     ClientCoachingPlanUpsert,
     ClientCreate,
+    ClientInviteCreate,
+    ClientPortalAccessRead,
     ClientRead,
     ClientUpdate,
     LastInvoiceListSummary,
@@ -31,7 +33,7 @@ from app.schemas.client_chat import (
     ChatMessageRead,
 )
 from app.schemas.client_progress import ClientProgressRead
-from app.services import client_progress, push
+from app.services import client_invites, client_progress, push
 from app.services.client_chat import (
     CHAT_MESSAGE_MAX_LEN,
     append_coach_message,
@@ -407,6 +409,37 @@ async def _mark_in_sync_if_unchanged(db: DbSession, row: ClientCoachingPlan) -> 
     apply_plan(fresh, plan)
     if workout_fingerprint(row) == fresh.workout_source_hash:
         row.workout_source_hash = fresh.workout_source_hash
+
+
+def _portal_access(c: Client) -> ClientPortalAccessRead:
+    if c.auth_uid:
+        return ClientPortalAccessRead(connected=True, account_email=c.auth_email)
+    if c.invite_code and c.invite_expires_at and c.invite_expires_at > datetime.utcnow():
+        return ClientPortalAccessRead(
+            connected=False, invite_code=c.invite_code, invite_expires_at=c.invite_expires_at
+        )
+    return ClientPortalAccessRead(connected=False)
+
+
+@router.get("/{client_id}/portal-access", response_model=ClientPortalAccessRead)
+async def get_portal_access(client_id: int, coach: CurrentCoach, db: DbSession):
+    return _portal_access(await _require_client(db, coach.id, client_id))
+
+
+@router.post("/{client_id}/invite", response_model=ClientPortalAccessRead)
+async def create_personal_invite(client_id: int, body: ClientInviteCreate, coach: CurrentCoach, db: DbSession):
+    """Personal sign-up link for this client; returns the current one unless `renew`."""
+    client = await _require_client(db, coach.id, client_id)
+    await client_invites.issue_invite(db, client, renew=body.renew)
+    return _portal_access(client)
+
+
+@router.delete("/{client_id}/account", response_model=ClientPortalAccessRead)
+async def disconnect_client_account(client_id: int, coach: CurrentCoach, db: DbSession):
+    """Disconnect the signed-in account from this client. The client's data is kept."""
+    client = await _require_client(db, coach.id, client_id)
+    await client_invites.disconnect_account(db, client)
+    return _portal_access(client)
 
 
 @router.get("/{client_id}/progress", response_model=ClientProgressRead)

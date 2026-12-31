@@ -86,6 +86,7 @@ import { ClientTrainingSessionPage } from "./pages/client/training/show";
 import { ClientProfilePage } from "./pages/client/profile";
 import { ClientProgressPage } from "./pages/client/progress";
 import { ClientPromotionsPage } from "./pages/client/promotions";
+import { SignedInInvitePage } from "./pages/client/SignedInInvitePage";
 import { ClientRegisterPage } from "./pages/client/register";
 import { BrandingSettingsPage } from "./pages/settings/branding";
 import { FinancePage } from "./pages/finance";
@@ -156,7 +157,7 @@ function ClientApp() {
           path="login"
           element={
             <Authenticated key="client-login-gate" fallback={<ClientLoginPage />}>
-              <Navigate to="/client" replace />
+              <SignedInInvitePage />
             </Authenticated>
           }
         />
@@ -164,7 +165,7 @@ function ClientApp() {
           path="register"
           element={
             <Authenticated key="client-register-gate" fallback={<ClientRegisterPage />}>
-              <Navigate to="/client" replace />
+              <SignedInInvitePage />
             </Authenticated>
           }
         />

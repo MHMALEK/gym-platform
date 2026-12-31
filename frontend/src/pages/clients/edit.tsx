@@ -23,6 +23,7 @@ import { type SyntheticEvent, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 
+import { ClientAccessPanel } from "./ClientAccessPanel";
 import { ClientCoachingPlanAssignmentPanel } from "./ClientCoachingPlanAssignmentPanel";
 import { ClientMessagesPanel } from "./ClientMessagesPanel";
 import { ClientPlansCta, clientWorkoutDietPath } from "./ClientPlansCta";
@@ -160,6 +161,7 @@ export function ClientEdit() {
             </Stack>
           </Alert>
         ) : null}
+        {validId ? <ClientAccessPanel clientId={clientId} /> : null}
 
         <Tabs value={activeTab} onChange={onTabChange} variant="scrollable" scrollButtons="auto" sx={clientDetailTabsSx}>
           <Tab
