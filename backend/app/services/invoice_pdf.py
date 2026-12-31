@@ -16,6 +16,7 @@ PAYMENT_METHOD_LABELS = {
     "cash": "Cash",
     "bank_transfer": "Bank transfer",
     "card_in_person": "Card (in person)",
+    "online": "Online",
     "other": "Other",
 }
 

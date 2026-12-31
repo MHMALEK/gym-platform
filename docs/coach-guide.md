@@ -23,7 +23,7 @@ Clients who sign up through your page or with your invite code appear under **Cl
 
 ## 5. Invoices and payments
 
-Create an invoice from a client or from their membership. Clients see it in their portal and can download the PDF. When they pay, open the invoice and **Record payment**. **Accounting** shows what is paid, pending and overdue. Memberships with auto-renew create the next invoice by themselves.
+Create an invoice from a client or from their membership. Clients see it in their portal and can download the PDF. If online payment is set up for you, clients can pay from the invoice and it is marked paid by itself. When they pay you directly, open the invoice and **Record payment**. To refund an online payment, do it in your Stripe or ZarinPal account, then **Mark unpaid** on the invoice. **Accounting** shows what is paid, pending and overdue. Memberships with auto-renew create the next invoice by themselves.
 
 ## 6. AI assistant
 

@@ -7,6 +7,7 @@ from sqlalchemy import Date, cast, func, or_, select
 from sqlalchemy.orm import selectinload
 
 from app.api.deps import CurrentCoach, DbSession
+from app.api.payments import start_payment_response
 from app.models.client import Client
 from app.models.coach import Coach
 from app.models.invoice import Invoice
@@ -23,7 +24,8 @@ from app.services.invoice_billing import create_invoice_from_subscription, mark_
 from app.services.invoice_events import emit_invoice_event
 from app.services.invoice_numbering import allocate_next_reference
 from app.services.invoice_pdf import render_invoice_pdf
-from app.services.payment_placeholder import NoOpPaymentProvider
+from app.services.online_payments import PaymentInProgress, close_before_change
+from app.services.payment_providers import PROVIDERS
 
 router = APIRouter(prefix="/invoices", tags=["invoices"])
 
@@ -211,13 +213,16 @@ async def start_payment(invoice_id: int, coach: CurrentCoach, db: DbSession):
     inv = await _get_invoice_for_coach(db, coach.id, invoice_id)
     if not inv:
         raise HTTPException(status_code=404, detail="Invoice not found")
-    provider = NoOpPaymentProvider()
-    out = await provider.create_checkout_session(invoice_id, coach.id)
-    return StartPaymentResponse(
-        checkout_url=out.get("checkout_url"),
-        status=str(out.get("status", "not_configured")),
-        invoice_id=invoice_id,
-    )
+    return await start_payment_response(db, inv.id, coach)
+
+
+async def _close_online_payments(db: DbSession, invoice_id: int, *, deleting: bool = False) -> None:
+    try:
+        await close_before_change(db, invoice_id, deleting=deleting)
+    except PaymentInProgress as e:
+        raise HTTPException(
+            status_code=409, detail="The client has just paid this invoice online. Reload it to see the payment."
+        ) from e
 
 
 @router.post("/{invoice_id}/record-payment", response_model=InvoiceRead)
@@ -231,6 +236,7 @@ async def record_payment(invoice_id: int, body: RecordPayment, coach: CurrentCoa
     paid_on = body.paid_on or date.today()
     if paid_on > date.today():
         raise HTTPException(status_code=422, detail="Payment date can't be in the future")
+    await _close_online_payments(db, inv.id)
     inv.status = "paid"
     inv.paid_at = datetime.combine(paid_on, time(12, 0), tzinfo=timezone.utc)
     inv.payment_method = body.method
@@ -265,7 +271,11 @@ def clear_payment(inv: Invoice) -> None:
     inv.payment_method = None
     inv.payment_reference = None
     inv.payment_note = None
-    if inv.payment_provider == "manual":
+    if inv.payment_provider in PROVIDERS:
+        # The payment itself stays on record in payment_checkouts.
+        inv.external_payment_id = None
+        inv.payment_provider = None
+    elif inv.payment_provider == "manual":
         inv.payment_provider = None
 
 
@@ -322,6 +332,8 @@ async def update_invoice(
     if not inv:
         raise HTTPException(status_code=404, detail="Invoice not found")
     data = body.model_dump(exclude_unset=True)
+    if any(k in data and data[k] != getattr(inv, k) for k in ("status", "amount", "currency")):
+        await _close_online_payments(db, inv.id)
     for k, v in data.items():
         setattr(inv, k, v)
     if inv.status != "paid":
@@ -347,5 +359,6 @@ async def delete_invoice(invoice_id: int, coach: CurrentCoach, db: DbSession):
     inv = await _get_invoice_for_coach(db, coach.id, invoice_id)
     if not inv:
         raise HTTPException(status_code=404, detail="Invoice not found")
+    await _close_online_payments(db, inv.id, deleting=True)
     await db.delete(inv)
     await db.commit()

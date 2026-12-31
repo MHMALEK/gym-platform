@@ -16,6 +16,7 @@ from app.schemas.coach_api_key import CoachApiKeyCreated, CoachApiKeyCreate, Coa
 from app.services.coach_api_keys import generate_api_key_pair
 from app.schemas.common import Message
 from app.schemas.dashboard import DashboardSummary
+from app.services.online_payments import online_payment_currencies
 from app.services.media_orphans import delete_asset_if_unreferenced
 
 router = APIRouter(prefix="/me", tags=["me"])
@@ -99,7 +100,13 @@ async def _coach_read(db: DbSession, coach: Coach, insights: DashboardSummary | 
         if asset:
             logo_url = asset_public_url(asset.storage_provider, asset.storage_path)
     base = CoachRead.model_validate(coach, from_attributes=True)
-    return base.model_copy(update={"logo_url": logo_url, "insights": insights})
+    return base.model_copy(
+        update={
+            "logo_url": logo_url,
+            "insights": insights,
+            "online_payment_currencies": online_payment_currencies(coach),
+        }
+    )
 
 
 @router.get("", response_model=CoachRead)

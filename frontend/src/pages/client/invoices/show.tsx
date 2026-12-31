@@ -1,6 +1,7 @@
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import PictureAsPdfIcon from "@mui/icons-material/PictureAsPdf";
 import LoadingButton from "@mui/lab/LoadingButton";
+import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
@@ -12,10 +13,12 @@ import Typography from "@mui/material/Typography";
 import dayjs from "dayjs";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link as RouterLink, useParams } from "react-router-dom";
+import { Link as RouterLink, useParams, useSearchParams } from "react-router-dom";
 
 import {
   apiClientInvoice,
+  apiClientPayInvoice,
+  apiClientSyncInvoicePayment,
   downloadClientInvoicePdf,
   type ClientPortalInvoice,
   clientInvoiceState,
@@ -36,12 +39,28 @@ export function ClientInvoiceShowPage() {
   const [inv, setInv] = useState<ClientPortalInvoice | null>(null);
   const [loading, setLoading] = useState(true);
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [paying, setPaying] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  // Set when the client has just come back from the payment page.
+  const [returned] = useState(() => searchParams.get("payment") === "return");
+  const [syncFailed, setSyncFailed] = useState(false);
 
   useEffect(() => {
     if (!Number.isFinite(invoiceId)) return;
     let cancelled = false;
     setLoading(true);
-    apiClientInvoice(invoiceId)
+    const load = async () => {
+      const data = await apiClientInvoice(invoiceId);
+      // A payment was started: check how it ended, in case the provider's notice hasn't arrived.
+      if (!data.online_payment) return data;
+      try {
+        return await apiClientSyncInvoicePayment(invoiceId);
+      } catch {
+        if (!cancelled) setSyncFailed(true);
+        return data;
+      }
+    };
+    load()
       .then((data) => {
         if (!cancelled) setInv(data);
       })
@@ -55,6 +74,35 @@ export function ClientInvoiceShowPage() {
       cancelled = true;
     };
   }, [invoiceId, message]);
+
+  useEffect(() => {
+    if (searchParams.has("payment")) setSearchParams({}, { replace: true });
+  }, [searchParams, setSearchParams]);
+
+  // The browser's Back button can restore this page as it was left, with the button still spinning.
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) window.location.reload();
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
+
+  const onPay = async () => {
+    if (!inv) return;
+    setPaying(true);
+    try {
+      const out = await apiClientPayInvoice(inv.id);
+      if (out.checkout_url) {
+        window.location.assign(out.checkout_url);
+        return;
+      }
+      setInv(await apiClientInvoice(inv.id));
+    } catch {
+      message.error(t("payments.startFailed"));
+    }
+    setPaying(false);
+  };
 
   const onPdf = async () => {
     if (!inv) return;
@@ -99,6 +147,8 @@ export function ClientInvoiceShowPage() {
     );
   }
 
+  const instructions = me?.coach_payment_instructions?.trim();
+
   return (
     <Stack spacing={2}>
       <Button component={RouterLink} to="/client/invoices" startIcon={<ArrowBackIcon />} sx={{ alignSelf: "flex-start" }}>
@@ -119,6 +169,16 @@ export function ClientInvoiceShowPage() {
           {t("clientPortal.downloadPdf")}
         </LoadingButton>
       </Stack>
+
+      {inv.status === "paid" ? (
+        returned ? <Alert severity="success">{t("payments.onlineThanks")}</Alert> : null
+      ) : inv.online_payment === "processing" ? (
+        <Alert severity="info">{t("payments.onlineProcessing")}</Alert>
+      ) : syncFailed ? (
+        <Alert severity="warning">{t("payments.onlineUnknown")}</Alert>
+      ) : returned ? (
+        <Alert severity="info">{t("payments.onlineNotCompleted")}</Alert>
+      ) : null}
 
       <Card variant="outlined">
         <CardContent>
@@ -161,12 +221,23 @@ export function ClientInvoiceShowPage() {
               <Typography variant="subtitle1" fontWeight={700}>
                 {t("clientPortal.payCoachDirectly")}
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: "pre-wrap" }}>
-                {me?.coach_payment_instructions?.trim() || t("clientPortal.payCoachDirectlyDefault", { coach: me?.coach_name ?? "" })}
-              </Typography>
-              <Box>
-                <PayOnlineComingSoon />
-              </Box>
+              {inv.can_pay_online && inv.online_payment !== "processing" ? (
+                <Box>
+                  <LoadingButton variant="contained" loading={paying} onClick={() => void onPay()}>
+                    {t("payments.payAmountOnline", { amount: formatMoney(inv.amount, inv.currency, i18n.language) })}
+                  </LoadingButton>
+                </Box>
+              ) : null}
+              {instructions || !inv.can_pay_online ? (
+                <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: "pre-wrap" }}>
+                  {instructions || t("clientPortal.payCoachDirectlyDefault", { coach: me?.coach_name ?? "" })}
+                </Typography>
+              ) : null}
+              {inv.can_pay_online ? null : (
+                <Box>
+                  <PayOnlineComingSoon />
+                </Box>
+              )}
             </Stack>
           </CardContent>
         </Card>

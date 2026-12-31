@@ -11,11 +11,11 @@ import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs, { type Dayjs } from "dayjs";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { apiPrefix, authHeaders } from "../../lib/api";
-import { PAYMENT_METHODS, paymentSummary, type PaymentInvoice } from "../../lib/payments";
+import { apiPrefix, authBearerHeaders, authHeaders } from "../../lib/api";
+import { fetchCanPayOnline, ONLINE_PAYMENT_PROVIDERS, PAYMENT_METHODS, paymentSummary, type PaymentInvoice } from "../../lib/payments";
 import { useAppMessage } from "../../lib/useAppMessage";
 
 
@@ -128,7 +128,7 @@ export function RecordPaymentDialog({
   );
 }
 
-/** "Pay online" stays visible but disabled until a payment provider is connected. */
+/** "Pay online" stays visible but disabled where no payment provider is connected. */
 export function PayOnlineComingSoon({ size = "medium" }: { size?: "small" | "medium" }) {
   const { t } = useTranslation();
   return (
@@ -143,16 +143,29 @@ export function PayOnlineComingSoon({ size = "medium" }: { size?: "small" | "med
 }
 
 
-/** Status, record/revert actions and the disabled online-payment button for one invoice. */
+/** Status, record/revert actions and whether the client can pay online, for one invoice. */
 export function InvoicePaymentPanel({ invoice, onChanged }: { invoice: PaymentInvoice; onChanged: () => void }) {
   const { t } = useTranslation();
   const message = useAppMessage();
   const [open, setOpen] = useState(false);
   const paid = invoice.status === "paid";
   const cancelled = invoice.status === "cancelled";
+  const paidOnline = paid && ONLINE_PAYMENT_PROVIDERS.includes(invoice.payment_provider ?? "");
+  const currency = invoice.currency ?? "USD";
+  const [online, setOnline] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let ignore = false;
+    void fetchCanPayOnline(apiPrefix, authBearerHeaders(), currency).then((v) => {
+      if (!ignore) setOnline(v);
+    });
+    return () => {
+      ignore = true;
+    };
+  }, [currency]);
 
   const revert = async () => {
-    if (!window.confirm(t("payments.revertConfirm"))) return;
+    if (!window.confirm(t(paidOnline ? "payments.revertOnlineConfirm" : "payments.revertConfirm"))) return;
     const err = await post(`/invoices/${invoice.id}/revert-payment`);
     if (err) {
       message.error(err);
@@ -179,7 +192,13 @@ export function InvoicePaymentPanel({ invoice, onChanged }: { invoice: PaymentIn
             {t("payments.record")}
           </Button>
         )}
-        <PayOnlineComingSoon size="small" />
+        {paid || cancelled ? null : online ? (
+          <Typography variant="body2" color="text.secondary">
+            {t("payments.clientCanPayOnline")}
+          </Typography>
+        ) : online === false ? (
+          <PayOnlineComingSoon size="small" />
+        ) : null}
       </Stack>
       {paid && (invoice.payment_reference || invoice.payment_note) ? (
         <Typography variant="body2" color="text.secondary">

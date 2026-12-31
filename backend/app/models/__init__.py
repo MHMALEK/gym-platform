@@ -15,6 +15,7 @@ from app.models.coach_invoice_sequence import CoachInvoiceSequence
 from app.models.invoice import Invoice
 from app.models.media_asset import ExerciseMedia, MediaAsset
 from app.models.nutrition_template import NutritionTemplate
+from app.models.payment_checkout import PaymentCheckout
 from app.models.plan_template import PlanTemplate
 from app.models.training_plan import TrainingPlan
 from app.models.training_plan_item import TrainingPlanItem
@@ -40,6 +41,7 @@ __all__ = [
     "Invoice",
     "MediaAsset",
     "NutritionTemplate",
+    "PaymentCheckout",
     "PlanTemplate",
     "TrainingPlan",
     "TrainingPlanItem",

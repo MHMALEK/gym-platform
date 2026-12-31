@@ -20,6 +20,8 @@ class CoachRead(ORMBase):
     logo_url: str | None = None
     payment_instructions: str | None = None
     default_currency: str = "USD"
+    # Currencies clients can pay online in; "*" means any currency not listed. Empty: not set up.
+    online_payment_currencies: list[str] = []
     insights: DashboardSummary | None = None
 
 

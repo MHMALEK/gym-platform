@@ -89,6 +89,19 @@ class Settings(BaseSettings):
     billing_cron_secret: str = ""
     cron_secret: str = ""
 
+    # --- Online invoice payments (services/online_payments.py). Off until all of these are set. ---
+    # Where clients open the web app, e.g. https://app.example.com. Providers send them back here.
+    public_app_url: str = ""
+    # Comma-separated coach emails whose clients may pay online. All payments go to the single
+    # provider account below, so list only the coach who owns it.
+    online_payment_coach_emails: str = ""
+    # Every currency except rial and toman.
+    stripe_secret_key: str = ""
+    stripe_webhook_secret: str = ""
+    # IRR and IRT invoices.
+    zarinpal_merchant_id: str = ""
+    zarinpal_sandbox: bool = False
+
     # Local media uploads (multipart POST /media/upload). Use object storage + register in production if preferred.
     media_upload_dir: Path = _BACKEND_ROOT / "uploads"
     media_max_upload_bytes: int = 52_428_800  # 50 MiB
@@ -137,6 +150,14 @@ class Settings(BaseSettings):
     @property
     def coach_signup_allowed_emails(self) -> set[str]:
         return {e.strip().lower() for e in self.coach_signup_allowlist.split(",") if e.strip()}
+
+    @property
+    def public_app_base(self) -> str:
+        return self.public_app_url.strip().rstrip("/")
+
+    @property
+    def online_payment_coaches(self) -> set[str]:
+        return {e.strip().lower() for e in self.online_payment_coach_emails.split(",") if e.strip()}
 
     @property
     def supabase_storage_enabled(self) -> bool:

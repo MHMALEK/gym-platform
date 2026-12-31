@@ -11,6 +11,7 @@ export type PaymentInvoice = {
   payment_method?: string | null;
   payment_reference?: string | null;
   payment_note?: string | null;
+  payment_provider?: string | null;
 };
 
 export function paymentSummary(t: (k: string, o?: Record<string, unknown>) => string, inv: PaymentInvoice): string | null {
@@ -20,17 +21,31 @@ export function paymentSummary(t: (k: string, o?: Record<string, unknown>) => st
   return [date ? t("payments.paidOnDate", { date }) : t("payments.paid"), method].filter(Boolean).join(" · ");
 }
 
-let cachedCurrency: Promise<string> | null = null;
+export const ONLINE_PAYMENT_PROVIDERS = ["stripe", "zarinpal"];
 
-/** The coach's default currency from /me, fetched once per page load. */
-export function fetchCoachDefaultCurrency(apiPrefix: string, headers: HeadersInit): Promise<string> {
-  cachedCurrency ??= fetch(`${apiPrefix}/me`, { headers })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((me: { default_currency?: string } | null) => me?.default_currency || "USD")
-    .catch(() => "USD");
-  return cachedCurrency;
+type CoachPaymentInfo = { default_currency?: string; online_payment_currencies?: string[] };
+
+let cachedInfo: Promise<CoachPaymentInfo | null> | null = null;
+
+/** The coach's payment settings from /me, fetched once per page load. */
+function fetchCoachPaymentInfo(apiPrefix: string, headers: HeadersInit): Promise<CoachPaymentInfo | null> {
+  cachedInfo ??= fetch(`${apiPrefix}/me`, { headers })
+    .then((r) => (r.ok ? (r.json() as Promise<CoachPaymentInfo>) : null))
+    .catch(() => null);
+  return cachedInfo;
+}
+
+export async function fetchCoachDefaultCurrency(apiPrefix: string, headers: HeadersInit): Promise<string> {
+  return (await fetchCoachPaymentInfo(apiPrefix, headers))?.default_currency || "USD";
+}
+
+/** Whether clients can pay an invoice in this currency online. "*" covers all but rial and toman. */
+export async function fetchCanPayOnline(apiPrefix: string, headers: HeadersInit, currency: string): Promise<boolean> {
+  const enabled = (await fetchCoachPaymentInfo(apiPrefix, headers))?.online_payment_currencies ?? [];
+  const cur = currency.toUpperCase();
+  return enabled.includes(cur === "IRR" || cur === "IRT" ? cur : "*");
 }
 
 export function resetCoachDefaultCurrencyCache(): void {
-  cachedCurrency = null;
+  cachedInfo = null;
 }
