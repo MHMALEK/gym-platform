@@ -39,7 +39,7 @@ export const authProvider: AuthProvider = {
     }
     try {
       if (resume) {
-        // Arrived from the email-confirmation link: the session is already in the URL.
+        // Arrived from the email-confirmation link or Google: the session is already in the URL.
         if (!(await currentSession())) return fail("Sign-in failed", new Error("Please sign in."));
         return bootstrapCoach();
       }
