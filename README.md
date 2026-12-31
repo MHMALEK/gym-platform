@@ -86,7 +86,7 @@ npm install
 npm run start
 ```
 
-Basic clients and invoices only. Use **Continue (dev login)** when `EXPO_PUBLIC_DEV_AUTH=true`.
+Clients, messages, invoices and assigning plans. Use **Continue (dev login)** when `EXPO_PUBLIC_DEV_AUTH=true`.
 
 ## Client portal features
 
@@ -98,6 +98,7 @@ Clients (web `/client/*` or `client-mobile/`) can:
 - **Message** their coach (bidirectional chat)
 - Track **progress** (web only): weight, body measurements and private photos, visible to their coach
 - Edit their own **profile** (web only): name, phone, height and goal
+- Get **push notifications** on the phone for new messages, new plans and invoice reminders (`client-mobile/` only, after [setup](docs/operations.md#push-notifications-mobile-apps))
 - See **reminders** (e.g. overdue invoices) and **promotions** (discounted membership plans)
 
 Training log API (client auth):

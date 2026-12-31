@@ -76,6 +76,10 @@ lib/
 
 Set `EXPO_PUBLIC_DEV_AUTH=false`, `EXPO_PUBLIC_API_URL` and `EXPO_PUBLIC_SUPABASE_*` in `.env`. Clients register with the coach **invite code** via Supabase email/password. If email confirmation is on, the link opens the web portal; the client then signs in here.
 
+## Push notifications
+
+Off until the one-time setup in [`docs/operations.md`](../docs/operations.md#push-notifications-mobile-apps) is done, and never on in Expo Go or on the web. The code is in `lib/push.ts`, which is the same file as in `mobile/`.
+
 ## Notes
 
 - UI strings are **English only** (web client portal has en/fa i18n).

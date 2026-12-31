@@ -79,8 +79,9 @@ class CoachBootstrapResponse(ORMBase):
 
 
 class DeviceTokenCreate(BaseModel):
-    token: str
-    platform: str | None = None
+    # One malformed token makes Expo reject the whole batch, so refuse it here.
+    token: str = Field(max_length=512, pattern=r"^Expo(nent)?PushToken\[[^\[\]\s]+\]$")
+    platform: str | None = Field(None, max_length=64)
 
 
 class DeviceTokenRead(ORMBase):

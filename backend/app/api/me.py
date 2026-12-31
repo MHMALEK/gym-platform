@@ -13,6 +13,7 @@ from app.models.media_asset import MediaAsset
 from app.api.dashboard import build_dashboard_summary
 from app.schemas.coach import CoachRead, CoachUpdate, DeviceTokenCreate, DeviceTokenRead
 from app.schemas.coach_api_key import CoachApiKeyCreated, CoachApiKeyCreate, CoachApiKeyRead
+from app.services import push
 from app.services.coach_api_keys import generate_api_key_pair
 from app.schemas.common import Message
 from app.schemas.dashboard import DashboardSummary
@@ -150,49 +151,24 @@ async def update_me(coach: CurrentCoach, db: DbSession, body: CoachUpdate):
 
 
 @router.post("/device-tokens", response_model=DeviceTokenRead, status_code=status.HTTP_201_CREATED)
-async def register_device_token(
-    body: DeviceTokenCreate,
-    coach: CurrentCoach,
-    db: DbSession,
-):
-    result = await db.execute(
-        select(CoachDeviceToken).where(
-            CoachDeviceToken.coach_id == coach.id,
-            CoachDeviceToken.token == body.token,
-        )
-    )
-    existing = result.scalar_one_or_none()
-    if existing:
-        existing.platform = body.platform
-        await db.commit()
-        await db.refresh(existing)
-        return existing
-    row = CoachDeviceToken(coach_id=coach.id, token=body.token, platform=body.platform)
-    db.add(row)
-    await db.commit()
-    await db.refresh(row)
-    return row
+async def register_device_token(body: DeviceTokenCreate, coach: CurrentCoach, db: DbSession):
+    return await push.register_device(db, CoachDeviceToken, coach.id, token=body.token, platform=body.platform)
 
 
 @router.delete("/device-tokens/{token:path}", response_model=Message)
-async def remove_device_token(
-    token: str,
-    coach: CurrentCoach,
-    db: DbSession,
-):
-    await db.execute(
-        delete(CoachDeviceToken).where(
-            CoachDeviceToken.coach_id == coach.id,
-            CoachDeviceToken.token == token,
-        )
-    )
-    await db.commit()
+async def remove_device_token(token: str, coach: CurrentCoach, db: DbSession):
+    await push.unregister_device(db, CoachDeviceToken, coach.id, token)
     return Message(message="removed")
 
 
 @router.post("/notifications/test", response_model=Message)
 async def send_test_notification(coach: CurrentCoach, db: DbSession):
-    result = await db.execute(select(CoachDeviceToken).where(CoachDeviceToken.coach_id == coach.id))
-    if not result.scalars().first():
+    result = await db.execute(select(CoachDeviceToken.id).where(CoachDeviceToken.coach_id == coach.id).limit(1))
+    if result.first() is None:
         raise HTTPException(status_code=400, detail="No device tokens registered")
-    raise HTTPException(status_code=501, detail="Push notifications are not configured yet")
+    sent = await push.notify_coach(
+        coach.id, push.Push(title="Test notification", body="Notifications are working.", kind="test", url="/clients")
+    )
+    if not sent.sent:
+        raise HTTPException(status_code=502, detail=f"Could not send: {'; '.join(sent.errors) or 'no devices'}")
+    return Message(message="sent")

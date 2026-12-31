@@ -66,6 +66,26 @@ Try it first with a Stripe test key (`sk_test_…`) and `ZARINPAL_SANDBOX=true`.
 - Every attempt is kept in `payment_checkouts`. If a client pays online after the coach already recorded cash or changed the amount, the invoice's internal notes say so and the log has an error.
 - If a client pays with ZarinPal but never gets back to the app, and doesn't reopen the invoice soon, the payment is not confirmed and ZarinPal returns the money.
 
+## Push notifications (mobile apps)
+
+| Who | When |
+|---|---|
+| Client | the coach sends a message; a training or nutrition plan is newly assigned; an unpaid invoice is due within 3 days, is due today, or became overdue (once each) |
+| Coach | a client sends a message |
+
+Messages and plans are sent right away. Invoice reminders go out from the daily Vercel Cron `/api/v1/notifications/run-daily` (09:00 UTC, needs `CRON_SECRET`), which also forgets phones that uninstalled the app. Paused clients get nothing. The server sends through Expo's push service and needs no key.
+
+The apps need a one-time setup before phones can receive anything. Do it in both `client-mobile/` and `mobile/`:
+
+1. Create a free account at expo.dev, then run `npx eas-cli@latest init` in the app folder. It writes the project id to `app.json`; commit that. Without it the apps run normally and skip notifications.
+2. **Android:** create a Firebase project, add an Android app with the same package name, save its `google-services.json` in the app folder and point `expo.android.googleServicesFile` in `app.json` at it. Then upload a service account key (FCM V1) with `npx eas-cli@latest credentials`. See [Expo's guide](https://docs.expo.dev/push-notifications/fcm-credentials/). Never commit the service account key.
+3. **iPhone:** needs a paid Apple Developer account. `eas build` offers to create the push key; answer yes.
+4. Build and install the app with `npx eas-cli@latest build`. Expo Go cannot receive these notifications.
+
+To check a coach's phone, sign in to the coach app on it, then call `POST /api/v1/me/notifications/test` as that coach. A 502 answer carries Expo's reason.
+
+If you turn on "Enhanced security for push notifications" at expo.dev, set `EXPO_ACCESS_TOKEN` in Vercel. The token must be able to send for both apps.
+
 ## Security checklist
 
 - `DEV_BYPASS_AUTH=false` and `ENVIRONMENT=production`; the API refuses to start otherwise.
@@ -73,7 +93,7 @@ Try it first with a Stripe test key (`sk_test_…`) and `ZARINPAL_SANDBOX=true`.
 - `SUPABASE_SERVICE_ROLE_KEY` is server-only. The frontend only gets the anon/publishable key.
 - The `client-photos` bucket must stay private (body photos). Uploads fail if it is public.
 - `COACH_SIGNUP_ALLOWLIST` limits who can create a coach account. Suspend or reactivate a coach with `scripts/coach_status.py`.
-- `CRON_SECRET` protects `/api/v1/billing/run-renewals` (Vercel Cron sends it automatically).
+- `CRON_SECRET` protects `/api/v1/billing/run-renewals` and `/api/v1/notifications/run-daily` (Vercel Cron sends it automatically).
 
 ## Email
 

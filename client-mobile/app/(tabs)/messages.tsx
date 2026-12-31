@@ -22,6 +22,7 @@ import {
   apiSendClientMessage,
   type ClientChatMessage,
 } from "@/lib/api";
+import { usePushRefresh } from "@/lib/push";
 
 function fmtTime(iso: string) {
   const d = new Date(iso);
@@ -54,6 +55,8 @@ export default function MessagesScreen() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  usePushRefresh("message", load);
 
   useEffect(() => {
     if (items.length > 0) {

@@ -11,6 +11,7 @@ import { AppState } from "react-native";
 
 import { ApiError, apiBootstrap, apiGetMe } from "../lib/api";
 import { devAuthEnabled } from "../lib/config";
+import { unregisterPush } from "../lib/push";
 import { getSupabase, requireSupabase } from "../lib/supabase";
 import { clearDevToken, clearSession, getAccessToken, setDevToken } from "../lib/token";
 
@@ -119,6 +120,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
+    await unregisterPush();
     await clearSession();
     setToken(null);
     setMe(null);

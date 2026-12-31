@@ -7,10 +7,13 @@ from app.api.deps import ActiveClient, CurrentClient, DbSession, client_access
 from app.api.payments import start_payment_response
 from app.models.client import Client
 from app.models.client_coaching_plan import ClientCoachingPlan
+from app.models.client_device_token import ClientDeviceToken
 from app.models.coach import Coach
 from app.models.invoice import Invoice
 from app.schemas.auth_session import ClientMeRead, ClientMeUpdate, ClientPortalInvoiceRead
 from app.schemas.client import ClientCoachingPlanRead
+from app.schemas.coach import DeviceTokenCreate, DeviceTokenRead
+from app.schemas.common import Message
 from app.schemas.invoice import StartPaymentResponse
 from app.schemas.client_chat import ChatMessageCreate, ChatMessageListResponse, ChatMessagePostResponse, ChatMessageRead
 from app.services.client_chat import (
@@ -43,7 +46,7 @@ from app.schemas.client_progress import (
     ProgressEntryUpdate,
     ProgressPhotoRead,
 )
-from app.services import client_progress, private_photos
+from app.services import client_progress, private_photos, push
 from app.services.client_training import (
     create_client_session,
     entries_from_plan_items,
@@ -335,4 +338,21 @@ async def post_client_message(
     thread = await ensure_thread(db, coach_id=client.coach_id, client_id=client.id)
     msg = await append_client_message(db, thread_id=thread.id, body=body.body)
     await db.commit()
+    await push.notify_coach(
+        client.coach_id,
+        push.Push(title=client.name, body=push.preview(body.body), kind="message", url=f"/clients/messages/{client.id}"),
+    )
     return ChatMessagePostResponse(message=ChatMessageRead.model_validate(msg))
+
+
+# CurrentClient, not ActiveClient: a paused client can still sign out of a phone, and gets
+# notifications again when the coach reactivates them.
+@router.post("/device-tokens", response_model=DeviceTokenRead, status_code=201)
+async def register_client_device(body: DeviceTokenCreate, client: CurrentClient, db: DbSession):
+    return await push.register_device(db, ClientDeviceToken, client.id, token=body.token, platform=body.platform)
+
+
+@router.delete("/device-tokens/{token:path}", response_model=Message)
+async def remove_client_device(token: str, client: CurrentClient, db: DbSession):
+    await push.unregister_device(db, ClientDeviceToken, client.id, token)
+    return Message(message="removed")

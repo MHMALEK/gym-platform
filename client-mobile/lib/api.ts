@@ -283,3 +283,20 @@ export async function apiCreateTrainingSession(body: {
   if (!res.ok) await parseErr(res);
   return res.json();
 }
+
+export async function apiRegisterDevice(token: string, platform: string): Promise<void> {
+  const res = await apiFetch(`${apiPrefix()}/client/device-tokens`, {
+    method: "POST",
+    headers: await authHeadersJson(),
+    body: JSON.stringify({ token, platform }),
+  });
+  if (!res.ok) await parseErr(res);
+}
+
+export async function apiRemoveDevice(token: string): Promise<void> {
+  const res = await apiFetch(`${apiPrefix()}/client/device-tokens/${encodeURIComponent(token)}`, {
+    method: "DELETE",
+    headers: await authHeadersJson(),
+  });
+  if (!res.ok) await parseErr(res);
+}

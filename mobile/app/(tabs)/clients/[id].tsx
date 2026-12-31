@@ -108,6 +108,9 @@ export default function ClientDetailScreen() {
       </View>
 
       <View style={styles.actions}>
+        <Pressable style={styles.btn} onPress={() => router.push(`/(tabs)/clients/messages/${id}`)}>
+          <Text style={styles.btnText}>Messages</Text>
+        </Pressable>
         <Pressable style={styles.btn} onPress={() => router.push(`/(tabs)/clients/edit/${id}`)}>
           <Text style={styles.btnText}>Edit</Text>
         </Pressable>

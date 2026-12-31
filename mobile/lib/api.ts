@@ -149,3 +149,11 @@ export async function apiDelete(path: string, id: string | number): Promise<void
   });
   if (!res.ok) await parseErr(res);
 }
+
+export async function apiRegisterDevice(token: string, platform: string): Promise<void> {
+  await apiPost("me/device-tokens", { token, platform });
+}
+
+export async function apiRemoveDevice(token: string): Promise<void> {
+  await apiDelete("me/device-tokens", encodeURIComponent(token));
+}

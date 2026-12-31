@@ -1,3 +1,4 @@
+import hmac
 from datetime import datetime
 from typing import Annotated
 
@@ -238,3 +239,26 @@ CurrentClient = Annotated[Client, Depends(get_current_client)]
 # Signed-in client allowed to use the portal.
 ActiveClient = Annotated[Client, Depends(get_active_client)]
 DbSession = Annotated[AsyncSession, Depends(get_db)]
+
+
+def _cron_authorized(x_billing_secret: str | None, authorization: str | None) -> bool:
+    if settings.billing_cron_secret and x_billing_secret:
+        if hmac.compare_digest(x_billing_secret, settings.billing_cron_secret):
+            return True
+    if settings.cron_secret and authorization:
+        if hmac.compare_digest(authorization, f"Bearer {settings.cron_secret}"):
+            return True
+    return False
+
+
+async def require_cron_secret(
+    x_billing_secret: Annotated[str | None, Header(alias="X-Billing-Secret")] = None,
+    authorization: Annotated[str | None, Header()] = None,
+) -> None:
+    if not settings.billing_cron_secret and not settings.cron_secret:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Cron is not configured (set CRON_SECRET or BILLING_CRON_SECRET)",
+        )
+    if not _cron_authorized(x_billing_secret, authorization):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Invalid cron secret")

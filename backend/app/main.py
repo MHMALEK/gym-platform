@@ -25,6 +25,7 @@ from app.api import (
     mcp,
     me,
     media,
+    notifications,
     nutrition_templates,
     payments,
     plan_templates,
@@ -82,6 +83,7 @@ app.include_router(demo.router, prefix=v1)
 app.include_router(invoices.router, prefix=v1)
 app.include_router(finance.router, prefix=v1)
 app.include_router(billing.router, prefix=v1)
+app.include_router(notifications.router, prefix=v1)
 app.include_router(payments.router, prefix=v1)
 app.include_router(plan_templates.router, prefix=v1)
 

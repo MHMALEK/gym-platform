@@ -104,6 +104,9 @@ class Settings(BaseSettings):
     zarinpal_merchant_id: str = ""
     zarinpal_sandbox: bool = False
 
+    # Optional. Only needed after turning on "Enhanced security for push notifications" at expo.dev.
+    expo_access_token: str = ""
+
     # Local media uploads (multipart POST /media/upload). Use object storage + register in production if preferred.
     media_upload_dir: Path = _BACKEND_ROOT / "uploads"
     # Private files (progress photos) in local development. Never inside media_upload_dir, which is served publicly.
