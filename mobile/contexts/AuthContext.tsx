@@ -106,7 +106,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setMe(profile);
       setToken(await getAccessToken());
     } catch (e) {
-      // The API refused this account (e.g. a client, or not on the coach allowlist).
+      // The API refused this account (e.g. it belongs to a client).
       await clearSession();
       throw e;
     }

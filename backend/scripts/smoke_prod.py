@@ -3,7 +3,7 @@
 Walks the launch checklist: coach sign-in -> site publish -> invite code -> client
 signup -> assign plan -> client sees it and logs a workout -> invoice -> mark paid
 -> AI chat and plan draft. The smoke client is deleted at the end; the smoke coach
-is kept and reused, so its email must be in COACH_SIGNUP_ALLOWLIST.
+is kept and reused.
 
     BASE_URL=https://... SUPABASE_URL=https://<ref>.supabase.co \
     SUPABASE_ANON_KEY=... SUPABASE_SERVICE_ROLE_KEY=... \

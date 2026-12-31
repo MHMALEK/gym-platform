@@ -1,27 +1,18 @@
-"""Coach signup allowlist and production config guard."""
+"""Open coach signup and production config guard."""
 
 import pytest
 
-from app.core.config import Settings, settings
-from tests.conftest import bearer, create_portal_client, make_token
+from app.core.config import Settings
+from tests.conftest import bearer, make_token
 
 
-async def test_allowlist_blocks_unlisted_coach_emails(http, monkeypatch):
-    monkeypatch.setattr(settings, "coach_signup_allowlist", "Owner@Gym.test, second@gym.test")
-    r = await http.post("/auth/bootstrap", headers=bearer(make_token(email="stranger@example.test")))
-    assert r.status_code == 403
-    assert "invite-only" in r.json()["detail"]
-    r = await http.post("/auth/bootstrap", headers=bearer(make_token(email="owner@gym.test")))
+async def test_anyone_can_create_a_coach_account(http):
+    headers = bearer(make_token(email="stranger@example.test"))
+    r = await http.post("/auth/bootstrap", headers=headers)
     assert r.status_code == 200, r.text
-
-
-async def test_allowlist_keeps_existing_coaches_and_client_signup(http, coach, monkeypatch):
-    monkeypatch.setattr(settings, "coach_signup_allowlist", "only@gym.test")
-    r = await http.post("/auth/bootstrap", headers=coach.headers)
-    assert r.status_code == 200
+    assert r.json()["created"] is True
+    r = await http.post("/auth/bootstrap", headers=headers)
     assert r.json()["created"] is False
-    client = await create_portal_client(http, coach)
-    assert client.coach_id == coach.id
 
 
 def _prod(**overrides):

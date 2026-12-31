@@ -3,7 +3,6 @@ from sqlalchemy import func, select
 
 from app.api.deps import DbSession
 from app.api.utils import get_auth_claims
-from app.core.config import settings
 from app.models.client import Client
 from app.models.coach import Coach
 from app.schemas.auth_session import (
@@ -91,12 +90,6 @@ async def bootstrap(
             name=existing.name,
             auth_uid=existing.auth_uid,
             created=False,
-        )
-    allowed = settings.coach_signup_allowed_emails
-    if allowed and (claims.get("email") or "").strip().lower() not in allowed:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Coach sign-up is invite-only. Ask the platform owner to add your email.",
         )
     coach = Coach(
         auth_uid=uid,
