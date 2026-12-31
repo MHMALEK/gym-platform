@@ -547,6 +547,9 @@ export function LandingPage() {
               <Button component={RouterLink} to="/client/login" size="small" color="inherit">
                 {t("clientAuth.clientPortal")}
               </Button>
+              <Button component={RouterLink} to="/privacy" size="small" color="inherit">
+                {t("privacy.title")}
+              </Button>
             </Stack>
           </Stack>
         </Container>
