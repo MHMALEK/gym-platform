@@ -17,6 +17,8 @@ export default function TabLayout() {
   const colorScheme = useColorScheme();
   const { ready, token } = useAuth();
   usePushNotifications(ready && !!token);
+  // Must run before the early returns below: on web this is a real hook.
+  const headerShown = useClientOnlyValue(false, true);
 
   if (!ready) {
     return (
@@ -33,7 +35,7 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: Colors[colorScheme ?? "light"].tint,
-        headerShown: useClientOnlyValue(false, true),
+        headerShown,
       }}
     >
       <Tabs.Screen
