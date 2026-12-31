@@ -2,6 +2,9 @@ version: 2
 updates:
   - package-ecosystem: pip
     directory: /backend
+    # requirements.txt uses open ">=" ranges, so every install already gets the
+    # newest release. Only open a PR when a range blocks an update.
+    versioning-strategy: increase-if-necessary
     schedule: { interval: weekly, day: monday }
     open-pull-requests-limit: 5
     groups:
@@ -17,13 +20,18 @@ updates:
         update-types: [minor, patch]
       vite:
         patterns: ["vite", "@vitejs/*"]
+      i18next:
+        patterns: ["i18next", "react-i18next"]
     ignore:
       # typescript-eslint supports TypeScript below 6.1 only.
       - dependency-name: typescript
         versions: [">=6.1"]
-      # @refinedev/mui 6 needs data grid 7 and MUI 6. Upgrade them together.
-      - dependency-name: "@mui/x-data-grid"
-        versions: [">=8"]
+      # Refine 4, MUI 6 and the MUI X 7 packages only work together. Their major
+      # versions need one planned upgrade.
+      - dependency-name: "@refinedev/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@mui/*"
+        update-types: ["version-update:semver-major"]
       # Must match the exact version @emotion/cache uses, or RTL styles can break.
       - dependency-name: stylis
 

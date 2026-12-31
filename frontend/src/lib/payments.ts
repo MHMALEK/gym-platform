@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import dayjs from "dayjs";
 
 export const PAYMENT_METHODS = ["cash", "bank_transfer", "card_in_person", "other"] as const;
@@ -14,7 +15,7 @@ export type PaymentInvoice = {
   payment_provider?: string | null;
 };
 
-export function paymentSummary(t: (k: string, o?: Record<string, unknown>) => string, inv: PaymentInvoice): string | null {
+export function paymentSummary(t: TFunction, inv: PaymentInvoice): string | null {
   if (inv.status !== "paid") return null;
   const date = inv.paid_at ? dayjs(inv.paid_at).format("MMM D, YYYY") : null;
   const method = inv.payment_method ? t(`payments.methods.${inv.payment_method}`) : null;
